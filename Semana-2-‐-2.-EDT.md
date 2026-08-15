@@ -1,6 +1,4 @@
-# Estructura de Desglose del Trabajo - EDT
-
-La Estructura de Desglose del Trabajo (EDT) presenta la descomposición de los principales entregables del Proyecto Final I de Solventa.
+# Estructura de Desglose del Trabajo - EDT - Formato árbol
 
 La EDT contempla el refinamiento de requisitos, el diseño y validación de la arquitectura, la experimentación, la construcción del prototipo de navegación y la preparación de los elementos necesarios para dar inicio al Proyecto Final II.
 
@@ -245,3 +243,96 @@ flowchart TB
     class F1,F2,F3,F4,F5,F6,F7 grupo;
     class F11,F12,F13 detalle;
 ```
+
+
+# Estructura de Desglose del Trabajo - EDT - Formato tabular
+
+
+Código EDT | Elemento de la EDT
+-- | --
+1.0 | Proyecto Final I – Solventa
+1.1 | Refinamiento de requisitos
+1.1.1 | Requisitos funcionales priorizados
+1.1.2 | Requisitos de calidad detallados
+1.1.2.1 | Escenario de escalabilidad
+1.1.2.2 | Escenario de latencia
+1.1.2.3 | Escenario de facilidad de modificación
+1.1.3 | Plan general de pruebas
+1.1.4 | Video explicativo de avance
+1.2 | Diseño inicial de arquitectura
+1.2.1 | Modelos iniciales de arquitectura
+1.2.1.1 | Vista funcional
+1.2.1.2 | Vista de despliegue
+1.2.1.3 | Vista de información
+1.2.2 | Estilos arquitectónicos seleccionados
+1.2.3 | Patrones de diseño aplicados
+1.2.4 | Hipótesis de diseño iniciales
+1.2.4.1 | Hipótesis de escalabilidad
+1.2.4.2 | Hipótesis de latencia
+1.2.4.3 | Hipótesis de facilidad de modificación
+1.2.5 | Estrategia inicial de experimentación
+1.2.5.1 | Propósito de los experimentos
+1.2.5.2 | Resultados esperados y criterios de interpretación
+1.2.5.3 | Tecnología y esfuerzo requerido
+1.2.6 | Estrategia de pruebas refinada
+1.2.7 | Video explicativo de avance
+1.3 | Diseño detallado de arquitectura y experimentación
+1.3.1 | Modelos detallados de arquitectura
+1.3.1.1 | Vista funcional detallada
+1.3.1.2 | Vista de despliegue detallada
+1.3.1.3 | Vista de información detallada
+1.3.2 | Diseño de comunicación entre componentes
+1.3.2.1 | Flujos de control
+1.3.2.2 | Conectores síncronos
+1.3.2.3 | Conectores asíncronos
+1.3.3 | Patrones de diseño detallados
+1.3.4 | Diseño final de experimentos
+1.3.4.1 | Experimento de escalabilidad
+1.3.4.2 | Experimento de latencia
+1.3.4.3 | Experimento de facilidad de modificación
+1.3.5 | Criterios de validación de hipótesis
+1.3.6 | Video explicativo de avance
+1.4 | Prueba de concepto y prototipo de navegación
+1.4.1 | Prueba de concepto para experimentación
+1.4.2 | Ejecución inicial de experimentos
+1.4.2.1 | Experimento de escalabilidad
+1.4.2.2 | Experimento de latencia
+1.4.2.3 | Experimento de facilidad de modificación
+1.4.3 | Resultados preliminares de experimentación
+1.4.4 | Primera versión del prototipo de navegación
+1.4.4.1 | Navegación y funcionalidad
+1.4.4.2 | Interacción y experiencia de usuario
+1.4.4.3 | Accesibilidad
+1.4.4.4 | Localización e internacionalización
+1.4.5 | Ajustes preliminares de arquitectura
+1.4.6 | Video explicativo de avance
+1.5 | Validación de arquitectura y definición del Proyecto Final II
+1.5.1 | Resultados finales de experimentación
+1.5.1.1 | Resultado de escalabilidad
+1.5.1.2 | Resultado de latencia
+1.5.1.3 | Resultado de facilidad de modificación
+1.5.2 | Hipótesis de diseño validadas o refutadas
+1.5.3 | Modelos de arquitectura ajustados
+1.5.4 | Prototipo de navegación final
+1.5.4.1 | Prototipo web
+1.5.4.2 | Prototipo móvil
+1.5.5 | Plan de trabajo del Proyecto Final II
+1.5.5.1 | Distribución de historias – Sprint 1
+1.5.5.2 | Distribución de historias – Sprint 2
+1.5.5.3 | Distribución de historias – Sprint 3
+1.5.6 | Sprint Backlog del Sprint 1
+1.5.6.1 | Historias de usuario detalladas
+1.5.6.2 | Criterios de aceptación
+1.5.7 | Video explicativo de avance
+1.6 | Cierre del Proyecto Final I
+1.6.1 | Sprint Backlog del Sprint 1 – versión final
+1.6.1.1 | Historias de usuario revisadas
+1.6.1.2 | Historias de usuario validadas
+1.6.1.3 | Historias seleccionadas para el Sprint 1
+1.6.2 | Evidencias finales del Proyecto Final I
+1.6.3 | Validación de entregables con el tutor
+1.6.4 | Preparación del cierre del proyecto
+1.6.5 | Video de presentación final
+1.6.6 | Presentación final del Proyecto Final I
+1.6.7 | Condiciones de inicio del Proyecto Final II
+
