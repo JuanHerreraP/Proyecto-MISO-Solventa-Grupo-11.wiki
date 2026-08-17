@@ -11,3 +11,4 @@ Cada sección agrupa los documentos, análisis y evidencias correspondientes a l
 - [[Semana 2 ‐ 1. Documento del alcance]]
 - [[Semana 2 ‐ 2. Hoja de trabajo]]
 - [[Semana 2 ‐ 3. Documento de estrategia de pruebas]]
+- [[Semana 2 ‐ 4. Visión de arquitectura]]
