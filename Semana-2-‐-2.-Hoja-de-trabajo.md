@@ -16,3 +16,4 @@ Presenta los requisitos de calidad priorizados para Solventa, los cuales servir�
 ## Backlog de arquitectura
 
 Consolida los elementos de trabajo relacionados con la definición, evolución y validación de la arquitectura de Solventa durante el desarrollo del proyecto.
+[Backlog de arquitectura](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/list?jql=project%20%3D%20BPM%20AND%20labels%20%3D%20ASR%20ORDER%20BY%20cf%5B10019%5D%20ASC)
