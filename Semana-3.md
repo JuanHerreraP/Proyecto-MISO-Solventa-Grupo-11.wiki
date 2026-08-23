@@ -15,7 +15,7 @@
 
 ## 2. Historias de usuario — priorización y story points 
 
-documento pendiente de subir a SharePoint/wiki.
+[[Semana 3 ‐ 2. Historias de Usuario]]
 
 
 ## 3. Estrategia de pruebas 
