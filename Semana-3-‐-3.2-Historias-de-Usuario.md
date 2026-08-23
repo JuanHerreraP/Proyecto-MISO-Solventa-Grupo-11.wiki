@@ -27,7 +27,9 @@ El equipo realizó la estimación del backlog completo de Historias de Usuario (
 * **Total de HUs Seleccionadas:** Se seleccionaron únicamente **25 Historias de Usuario** para ser implementadas en esta fase.
 * **Razón de Selección:** El límite estricto de puntos de historia obligó a dejar fuera del alcance actual aquellas HUs secundarias o de menor impacto.
 
-El Backlog de historias de usuario se puede encontrar en el siguiente enlace: [Backlog de HUs](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?jql=type%20%3D%20Story%20AND%20labels%20%3D%20Seleccionado)
+El Backlog de historias de usuario se puede encontrar en el siguiente enlace: 
+[Backlog de HUs](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?jql=type%20%3D%20Story%20AND%20labels%20%3D%20Seleccionado)
+
 ---
 
 ## Priorización del Backlog y Escenarios de Calidad
