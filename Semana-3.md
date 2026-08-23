@@ -26,6 +26,6 @@ Componentes a probar, alcance y tipos de prueba.
 
 ## 4. Frameworks y ambientes
 
-[Framework de pruebas, framework web (test + i18n), framework móvil (test + i18n), ambiente cloud para backend.](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-3.4-Frameworks-y-ambientes)
+[Framework de pruebas, framework web (test + i18n), framework móvil (test + i18n), ambiente cloud para backend.](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-3-%E2%80%90-4.-Frameworks-y-Ambientes)
 
 
