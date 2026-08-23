@@ -15,3 +15,4 @@ Cada sección agrupa los documentos, análisis y evidencias correspondientes a l
 - [[Semana 2 ‐ 5. Video consolidado]]
 
 ## Semana 3
+- [Semana 3](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-3)
