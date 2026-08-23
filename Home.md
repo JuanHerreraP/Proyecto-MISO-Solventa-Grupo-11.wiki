@@ -13,3 +13,6 @@ Cada sección agrupa los documentos, análisis y evidencias correspondientes a l
 - [[Semana 2 ‐ 3. Documento de estrategia de pruebas]]
 - [[Semana 2 ‐ 4. Visión de arquitectura]]
 - [[Semana 2 ‐ 5. Video consolidado]]
+
+## Semana 3
+- [[Semana 3 ‐ 3. Documento de estrategia de pruebas]]
