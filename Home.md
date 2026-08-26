@@ -19,4 +19,4 @@ Cada sección agrupa los documentos, análisis y evidencias correspondientes a l
 
 ## Semana 4
 - [PLAN DE TRABAJO](https://github.com/users/JuanHerreraP/projects/2)
-- [VIDEO SEMANA $](PENDIENTE)
+- [VIDEO SEMANA - PENDIENTE](PENDIENTE)
