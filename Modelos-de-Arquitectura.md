@@ -177,7 +177,7 @@ classDiagram
     ClienteAsegurado "1" --> "*" Notificacion : Recibe
 ```
 ---
-## [Patrón 1: API Gateway para centralizar el acceso](Patrón 1: API Gateway para centralizar el acceso)
+## [Patrón 1: API Gateway para centralizar el acceso](patron-1)
 
 
 
