@@ -177,7 +177,7 @@ classDiagram
     ClienteAsegurado "1" --> "*" Notificacion : Recibe
 ```
 ---
-## [Patrón 1: API Gateway para centralizar el acceso](Patrón-1:-API-Gateway-para-centralizar-el-acceso)
+## [Patrón 1: API Gateway para centralizar el acceso](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-1:-API-Gateway-para-centralizar-el-acceso)
 
 
 
