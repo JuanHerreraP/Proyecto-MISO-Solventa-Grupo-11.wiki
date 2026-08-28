@@ -7,7 +7,7 @@ La vista funcional general muestra cómo se divide Solventa en componentes y có
 Los tres canales ingresan mediante un API Gateway. Desde allí, las solicitudes se dirigen al BFF Web, al BFF Móvil o al componente de Distribución y Socios. Estos componentes utilizan los mismos servicios de dominio para evitar duplicar las reglas de cotización, perfilamiento, suscripción, pólizas, pagos y siniestros.
 
 **diagrama de la vista funcional general**.
-```
+```mermaid
 classDiagram
     direction TB
 
@@ -176,8 +176,8 @@ classDiagram
     EventoExterno "1" --> "0..1" Siniestro : Gatilla automaticamente
     ClienteAsegurado "1" --> "*" Notificacion : Recibe
 ```
-
 ---
+## [Patrón 1: API Gateway para centralizar el acceso](patron-1)
 
 
 
