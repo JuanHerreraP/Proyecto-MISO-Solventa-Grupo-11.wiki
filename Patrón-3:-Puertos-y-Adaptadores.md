@@ -37,15 +37,6 @@ Aislarlos detrás de interfaces estables permite sustituir proveedores, incorpor
 
 También reduce el riesgo de que cambios regulatorios o tecnológicos se propaguen por toda la aplicación.
 
-### Tácticas aplicadas
-
-- **Reducir acoplamiento:** los servicios dependen de interfaces y no de proveedores concretos.
-- **Encapsular cambios:** cada contrato externo queda aislado dentro de su adaptador.
-- **Mantener interfaces estables:** el modelo interno no cambia cuando cambia un proveedor.
-- **Realizar sustitución:** un adaptador puede reemplazarse por otro.
-- **Normalizar información:** las respuestas externas se convierten a un formato común.
-- **Utilizar simuladores:** los puertos permiten adaptadores falsos para pruebas y experimentos.
-
 ### Relación con los ASR
 
 - **EC06 – Facilidad de modificación:** permite cambiar el proveedor de KYC o pagos sin modificar los componentes consumidores.
@@ -82,3 +73,64 @@ El patrón soporta especialmente:
 - Las interfaces deben diseñarse cuidadosamente para mantenerse estables.
 
 Para controlar estos riesgos, los puertos tendrán operaciones pequeñas y orientadas a las necesidades del negocio, no a las características particulares de cada proveedor.
+
+### Diagrama
+
+```mermaid
+flowchart LR
+    subgraph Domain["Servicios del dominio"]
+        Identity["Identidad y Consentimiento"]
+        Risk["Perfilamiento"]
+        Payments["Cobros y Pagos"]
+        Policies["Pólizas"]
+        Claims["Siniestros"]
+    end
+
+    subgraph Ports["Puertos internos"]
+        KYC_P["IdentityVerificationProvider"]
+        Finance_P["FinancialDataProvider"]
+        Data_P["PublicDataProvider"]
+        Payment_P["PaymentProvider"]
+        Signature_P["ElectronicSignatureProvider"]
+        Telemetry_P["TelemetryProvider"]
+    end
+
+    subgraph Adapters["Adaptadores"]
+        KYC_A["Adaptador KYC"]
+        Finance_A["Adaptador Open Finance"]
+        Data_A["Adaptador Open Data"]
+        Payment_A["Adaptador de Pagos"]
+        Signature_A["Adaptador de Firma"]
+        Telemetry_A["Adaptador de Telemetría"]
+    end
+
+    subgraph External["Proveedores externos"]
+        KYC_E["Proveedor KYC"]
+        Finance_E["Open Finance"]
+        Data_E["Open Data"]
+        Payment_E["Pasarela de Pagos"]
+        Signature_E["Firma Electrónica"]
+        Telemetry_E["Telemetría / IoT"]
+    end
+
+    Identity --> KYC_P
+    Risk --> Finance_P
+    Risk --> Data_P
+    Payments --> Payment_P
+    Policies --> Signature_P
+    Claims --> Telemetry_P
+
+    KYC_P --> KYC_A
+    Finance_P --> Finance_A
+    Data_P --> Data_A
+    Payment_P --> Payment_A
+    Signature_P --> Signature_A
+    Telemetry_P --> Telemetry_A
+
+    KYC_A --> KYC_E
+    Finance_A --> Finance_E
+    Data_A --> Data_E
+    Payment_A --> Payment_E
+    Signature_A --> Signature_E
+    Telemetry_A --> Telemetry_E
+```
