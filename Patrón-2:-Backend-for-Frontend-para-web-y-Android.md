@@ -16,3 +16,21 @@ Se utiliza el patrón **Backend for Frontend**, creando una fachada especializad
 Los BFF reciben las solicitudes, consultan los servicios del dominio y adaptan las respuestas a las necesidades del canal.
 
 No contienen reglas del negocio asegurador. Las reglas de cotización, perfilamiento, suscripción, pólizas, pagos y siniestros permanecen en los servicios compartidos.
+
+### Aplicación en Solventa
+
+El BFF Web puede atender operaciones completas como:
+
+- Cotización asistida.
+- Suscripción.
+- Administración de pólizas.
+- Gestión de socios.
+- Gestión de siniestros.
+
+El BFF Móvil puede entregar respuestas adaptadas para:
+
+- Consulta resumida de pólizas.
+- Reporte de siniestros.
+- Cotización móvil.
+- Autenticación biométrica.
+- Sincronización offline.
