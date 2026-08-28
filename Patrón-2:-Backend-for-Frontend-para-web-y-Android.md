@@ -74,3 +74,48 @@ No se seleccionaron backends completamente independientes porque duplicarían re
 - Se deben mantener dos fachadas.
 - Existe riesgo de duplicar lógica entre los BFF.
 - Puede aumentar el número de componentes.
+
+### Diagrama
+
+```mermaid
+flowchart TD
+    Web["Portal Web"]
+    Mobile["Aplicación Android"]
+    Gateway["API Gateway"]
+
+    BFFWeb["BFF Web"]
+    BFFMobile["BFF Móvil"]
+
+    subgraph Domain["Servicios de dominio compartidos"]
+        Identity["Identidad y Consentimiento"]
+        Risk["Perfilamiento"]
+        Rating["Cotización"]
+        Underwriting["Suscripción"]
+        Policy["Pólizas"]
+        Payments["Pagos"]
+        Claims["Siniestros"]
+    end
+
+    Web -->|HTTPS| Gateway
+    Mobile -->|HTTPS| Gateway
+
+    Gateway --> BFFWeb
+    Gateway --> BFFMobile
+
+    BFFWeb --> Identity
+    BFFWeb --> Rating
+    BFFWeb --> Underwriting
+    BFFWeb --> Policy
+    BFFWeb --> Payments
+    BFFWeb --> Claims
+
+    BFFMobile --> Identity
+    BFFMobile --> Rating
+    BFFMobile --> Policy
+    BFFMobile --> Payments
+    BFFMobile --> Claims
+
+    Rating --> Risk
+    Rating --> Underwriting
+    Underwriting --> Policy
+```
