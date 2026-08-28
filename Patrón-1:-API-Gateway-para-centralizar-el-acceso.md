@@ -35,3 +35,41 @@ Además, AWS API Gateway es un servicio administrado, por lo cual reduce el esfu
 - **EC08 – Control de acceso:** permite validar roles y scopes antes de acceder al sistema.
 - **EC13 – Facilidad de integración:** proporciona contratos versionados para nuevos socios.
 - **EC03 – Escalabilidad:** permite controlar tráfico y aplicar límites de consumo durante picos.
+
+
+### Ventajas:
+
+- Punto único de acceso.
+- Seguridad centralizada.
+- APIs versionadas.
+- Control del tráfico.
+- Ocultamiento de los servicios internos.
+
+### Limitaciones:
+
+- El gateway se convierte en un componente crítico.
+- Una configuración incorrecta puede bloquear todos los canales.
+- No debe acumular reglas del negocio.
+
+### Diagrama
+
+```mermaid
+flowchart TD
+    Web["Portal Web"]
+    Mobile["Aplicación Android"]
+    Partners["Sistemas de Socios"]
+
+    Gateway["API Gateway<br/>Autenticación, autorización,<br/>rate limiting, versionamiento y ruteo"]
+
+    BFFWeb["BFF Web"]
+    BFFMobile["BFF Móvil"]
+    PartnerService["Distribución y Socios"]
+
+    Web -->|HTTPS| Gateway
+    Mobile -->|HTTPS| Gateway
+    Partners -->|HTTPS / API versionada| Gateway
+
+    Gateway -->|Rutas web| BFFWeb
+    Gateway -->|Rutas móviles| BFFMobile
+    Gateway -->|Rutas de socios| PartnerService
+```
