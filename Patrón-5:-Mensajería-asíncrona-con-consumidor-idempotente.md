@@ -13,3 +13,17 @@ Cada evento tendrá un identificador único. Antes de realizar un pago, el consu
 El servicio de Siniestros publica el evento paramétrico en SNS. SNS lo envía a la cola SQS de pagos y el servicio de Cobros y Pagos lo procesa cuando tenga capacidad.
 
 Los mensajes fallidos se reintentan y, después del límite definido, se envían a una cola de mensajes fallidos o DLQ.
+
+### Razonamiento
+
+El patrón permite absorber picos de eventos sin exigir que todos sean procesados al mismo tiempo. La idempotencia protege las operaciones financieras frente a reintentos o mensajes duplicados.
+
+
+### Relación con los ASR
+
+- **EC04 – Escalabilidad:** permite absorber eventos masivos sin perder mensajes.
+- **EC09 – Integridad:** evita pagos duplicados o alterados.
+- **EC10 – Trazabilidad:** registra el evento que originó cada operación.
+- **EC11 – Disponibilidad:** los mensajes permanecen en la cola durante fallas temporales.
+
+También soporta HU12, HU13, HU15 y HU20.
