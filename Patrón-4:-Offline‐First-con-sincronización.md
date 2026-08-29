@@ -40,3 +40,28 @@ También soporta HU27, HU31 y especialmente HU32.
 - Deben resolverse posibles conflictos.
 - Es necesario proteger los datos del dispositivo.
 - No todas las operaciones pueden ejecutarse offline.
+
+### Diagrama
+
+```mermaid
+flowchart LR
+    UI["Interfaz Android"]
+    Repository["Repositorio"]
+    LocalDB[("Almacenamiento local cifrado")]
+    Pending["Operaciones pendientes"]
+    Sync["Sincronizador"]
+    Gateway["API Gateway"]
+    BFF["BFF Móvil"]
+
+    UI --> Repository
+    Repository -->|Consulta inmediata| LocalDB
+    Repository -->|Guarda borrador| Pending
+
+    LocalDB --> UI
+    Pending --> Sync
+
+    Sync -.->|Al recuperar conexión| Gateway
+    Gateway --> BFF
+    BFF -->|Datos actualizados| Sync
+    Sync --> LocalDB
+```
