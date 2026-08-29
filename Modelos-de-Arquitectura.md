@@ -6,7 +6,7 @@ La vista funcional general muestra cómo se divide Solventa en componentes y có
 
 Los tres canales ingresan mediante un API Gateway. Desde allí, las solicitudes se dirigen al BFF Web, al BFF Móvil o al componente de Distribución y Socios. Estos componentes utilizan los mismos servicios de dominio para evitar duplicar las reglas de cotización, perfilamiento, suscripción, pólizas, pagos y siniestros.
 
-**Diagrama**.
+**Diagrama**
 ```mermaid
 classDiagram
     direction TB
@@ -176,14 +176,14 @@ classDiagram
     EventoExterno "1" --> "0..1" Siniestro : Gatilla automaticamente
     ClienteAsegurado "1" --> "*" Notificacion : Recibe
 ```
----
+
 ### [Patrón 1: API Gateway para centralizar el acceso](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-1:-API-Gateway-para-centralizar-el-acceso)
 ### [Patrón 2: Backend for Frontend para web y Android](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-2:-Backend-for-Frontend-para-web-y-Android)
 ### [Patrón 3: Puertos y Adaptadores](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-3:-Puertos-y-Adaptadores)
 
 ---
 
-# Vista funcional móvil
+# 2. Vista funcional móvil
 
 ## Descripción
 
@@ -237,4 +237,4 @@ flowchart TD
 ```
 
 
-
+### [Patrón 4: Offline-First con sincronización](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-4:-Offline%E2%80%90First-con-sincronización)
