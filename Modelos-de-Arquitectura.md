@@ -357,3 +357,15 @@ flowchart TB
 ### [Patrón 6: Cache-Aside](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-6:-Cache%E2%80%90Aside)
 
 ### [Patrón 7: Redundancia Multi-AZ y Autoescalado](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-7:-Redundancia-Multi%E2%80%90AZ-y-Autoescalado)
+
+---
+
+# Vista de información
+
+## Descripción
+
+La vista de información muestra las principales entidades de Solventa, sus atributos y las relaciones existentes entre clientes, cotizaciones, suscripciones, pólizas, pagos y siniestros.
+
+El modelo permite identificar cómo se genera y relaciona la información durante el ciclo de vida del seguro, desde el consentimiento y perfilamiento del cliente hasta la emisión de la póliza y el pago de una indemnización.
+
+También permite reconocer los datos sensibles que requieren cifrado, control de acceso, integridad y trazabilidad.
