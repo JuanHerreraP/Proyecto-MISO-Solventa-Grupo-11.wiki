@@ -44,7 +44,7 @@ También soporta HU27, HU31 y especialmente HU32.
 ### Diagrama
 
 ```mermaid
-flowchart LR
+flowchart TB
     UI["Interfaz Android"]
     Repository["Repositorio"]
     LocalDB[("Almacenamiento local cifrado")]
