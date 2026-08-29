@@ -24,3 +24,25 @@ Aurora PostgreSQL utiliza una réplica Multi-AZ para permitir la conmutación au
 El patrón aprovecha servicios administrados de AWS y evita construir manualmente mecanismos de recuperación.
 
 Permite mejorar disponibilidad y escalabilidad sin adoptar Kubernetes ni una infraestructura más compleja.
+
+### Relación con los ASR
+
+- **EC03 – Escalabilidad:** permite aumentar capacidad durante campañas masivas.
+- **EC04 – Escalabilidad:** permite añadir consumidores para procesar las colas.
+- **EC11 – Disponibilidad:** permite continuar ante la falla de una zona y soportar los objetivos de RTO y RPO.
+
+### Ventajas
+
+- Recuperación automática.
+- Escalamiento según demanda.
+- Menor intervención manual.
+- Aprovecha servicios administrados.
+- Evita un punto único de falla dentro de la región.
+
+### Limitaciones
+
+- Aumenta el costo de infraestructura.
+- Requiere monitoreo y alarmas.
+- El escalamiento no es instantáneo.
+- Multi-AZ no protege frente a la caída de una región completa.
+- Los servicios deben diseñarse sin estado local.
