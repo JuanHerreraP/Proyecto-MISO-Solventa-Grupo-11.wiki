@@ -23,3 +23,25 @@ Los servicios de Perfilamiento y Cotización administran la caché:
 El patrón reduce llamadas externas, mejora los tiempos de respuesta y permite continuar temporalmente cuando un proveedor presenta fallas.
 
 Solo se almacenará la información necesaria y asociada a un consentimiento vigente.
+
+### Relación con los ASR
+
+- **EC01 – Latencia:** reduce el tiempo de cotización.
+- **EC02 – Latencia:** acelera la generación del perfil de riesgo.
+- **EC12 – Disponibilidad:** permite continuar el journey cuando falla un proveedor externo.
+
+También soporta HU10 y HU11.
+
+### Ventajas
+
+- Menor latencia.
+- Menos llamadas a proveedores.
+- Mejor disponibilidad.
+- Reducción de costos de integración.
+
+### Limitaciones
+
+- Los datos pueden quedar desactualizados.
+- Se debe controlar la expiración.
+- La información sensible debe protegerse.
+- No todos los datos pueden reutilizarse durante una falla.
