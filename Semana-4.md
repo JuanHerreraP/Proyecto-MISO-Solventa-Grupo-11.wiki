@@ -1,4 +1,4 @@
-# Modelos de arquitectura, patrones detallados y experimento
+# 1. Modelos de arquitectura, patrones detallados y experimento
 
 ## 1.a Modelos de Arquitectura
 
