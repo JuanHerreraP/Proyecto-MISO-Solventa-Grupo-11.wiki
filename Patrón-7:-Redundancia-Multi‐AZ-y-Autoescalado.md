@@ -46,3 +46,43 @@ Permite mejorar disponibilidad y escalabilidad sin adoptar Kubernetes ni una inf
 - El escalamiento no es instantáneo.
 - Multi-AZ no protege frente a la caída de una región completa.
 - Los servicios deben diseñarse sin estado local.
+
+### Diagrama
+
+```mermaid
+flowchart TD
+    Users["Web, Android y Socios"]
+    Gateway["API Gateway"]
+    ALB["Application Load Balancer"]
+    Scaling["ECS Auto Scaling"]
+
+    subgraph VPC["VPC Solventa"]
+        subgraph AZA["Zona de disponibilidad A"]
+            TaskA["ECS Fargate<br/>Réplica A"]
+            DBPrimary[("Aurora PostgreSQL<br/>Instancia principal")]
+        end
+
+        subgraph AZB["Zona de disponibilidad B"]
+            TaskB["ECS Fargate<br/>Réplica B"]
+            DBReplica[("Aurora PostgreSQL<br/>Réplica Multi-AZ")]
+        end
+    end
+
+    Monitoring["CloudWatch<br/>Métricas y health checks"]
+
+    Users --> Gateway
+    Gateway --> ALB
+
+    ALB --> TaskA
+    ALB --> TaskB
+
+    TaskA --> DBPrimary
+    TaskB --> DBPrimary
+
+    DBPrimary -.->|Replicación| DBReplica
+    DBReplica -.->|Failover| DBPrimary
+
+    Monitoring --> Scaling
+    Scaling -.->|Crear o eliminar réplicas| TaskA
+    Scaling -.->|Crear o eliminar réplicas| TaskB
+```
