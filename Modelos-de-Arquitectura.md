@@ -236,7 +236,6 @@ flowchart TD
 
 ```
 
-
 ### [Patrón 4: Offline-First con sincronización](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-4:-Offline%E2%80%90First-con-sincronización)
 
 ---
@@ -352,3 +351,5 @@ flowchart TB
     class Lambda_OF,Lambda_OD,Lambda_KYC,Lambda_Pay,Lambda_Sign adapter;
     class ExtOF,ExtOD,ExtKYC,ExtPay,ExtSign,ExtTelemetry ext;
 ```
+
+### [Patrón 5: Mensajería asíncrona con consumidor idempotente](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-5:-Mensajería-asíncrona-con-consumidor-idempotente)
