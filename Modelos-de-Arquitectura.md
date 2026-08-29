@@ -360,7 +360,7 @@ flowchart TB
 
 ---
 
-# Vista de información
+# 4. Vista de información
 
 ## Descripción
 
@@ -369,3 +369,173 @@ La vista de información muestra las principales entidades de Solventa, sus atri
 El modelo permite identificar cómo se genera y relaciona la información durante el ciclo de vida del seguro, desde el consentimiento y perfilamiento del cliente hasta la emisión de la póliza y el pago de una indemnización.
 
 También permite reconocer los datos sensibles que requieren cifrado, control de acceso, integridad y trazabilidad.
+
+```mermaid
+classDiagram
+    direction TB
+
+    class SocioDistribucion {
+        +String idSocio
+        +String nombre
+        +String categoria
+        +Double comisionPorcentaje
+        +Boolean activo
+    }
+
+    class ClienteAsegurado {
+        +String idCliente
+        +String nombreCompleto
+        +String tipoIdentificacion
+        +String numeroIdentificacion
+        +String correoElectronico
+        +String numeroCelular
+        +String hashHuellaBiometrica
+        +DateTime fechaRegistro
+    }
+
+    class ConsentimientoHabeasData {
+        +String idConsentimiento
+        +String idCliente
+        +DateTime fechaOtorgado
+        +DateTime fechaVencimiento
+        +String ambitosAutorizadosJson
+        +String estadoConsentimiento
+    }
+
+    class PerfilRiesgoIndividual {
+        +String idPerfil
+        +String idCliente
+        +String idConsentimiento
+        +String clasificacionRiesgo
+        +Integer puntajeRiesgo
+        +String señalesOpenFinanceCifradas
+        +String señalesOpenDataCifradas
+        +DateTime fechaCalculo
+    }
+
+    class Cotizacion {
+        +String idCotizacion
+        +String idSocio
+        +String idCliente
+        +String idPerfil
+        +Double primaCalculada
+        +String codigoRamo
+        +String coberturasSolicitadasJson
+        +DateTime fechaCreacion
+        +String estado
+    }
+
+    class Suscripcion {
+        +String idSuscripcion
+        +String idCotizacion
+        +String dictamenSuscripcion
+        +DateTime fechaEvaluacion
+        +String justificacionExplicable
+        +String evaluadorResponsable
+    }
+
+    class Poliza {
+        +String numeroPoliza
+        +String idSuscripcion
+        +DateTime fechaEmision
+        +DateTime inicioVigencia
+        +DateTime finVigencia
+        +String estadoContrato
+    }
+
+    class Endoso {
+        +String idEndoso
+        +String numeroPoliza
+        +DateTime fechaEndoso
+        +String tipoModificacion
+        +String coberturasAjustadasJson
+        +String estado
+    }
+
+    class Factura {
+        +String idFactura
+        +String numeroPoliza
+        +Double valorTotal
+        +DateTime fechaEmision
+        +DateTime fechaVencimiento
+        +String estadoPago
+    }
+
+    class Recaudo {
+        +String idRecaudo
+        +String idFactura
+        +Double valorPagado
+        +String claveIdempotencia
+        +String idTransaccionPasarela
+        +DateTime fechaPago
+        +String estadoTransaccion
+    }
+
+    class Siniestro {
+        +String radicadoSiniestro
+        +String numeroPoliza
+        +DateTime fechaOcurrencia
+        +String descripcionHechos
+        +Double estimacionDañosPreliminar
+        +String tipoSiniestro
+        +String estadoSiniestro
+    }
+
+    class EvidenciaDigital {
+        +String idEvidencia
+        +String radicadoSiniestro
+        +String urlArchivoSeguro
+        +String metadataGeoetiquetado
+        +DateTime fechaCarga
+        +String tipoArchivo
+    }
+
+    class EventoExterno {
+        +String idEvento
+        +String fuenteProveedor
+        +String tipoEvento
+        +Double parametroMedido
+        +Double umbralDefinido
+        +DateTime fechaEvento
+        +String numeroPolizaAfectada
+    }
+
+    class Indemnizacion {
+        +String idIndemnizacion
+        +String radicadoSiniestro
+        +Double valorIndemnizado
+        +String cuentaDestinoTokenizada
+        +String idTransaccionDispersora
+        +DateTime fechaDispersión
+        +String estadoPago
+    }
+
+    class Notificacion {
+        +String idNotificacion
+        +String idCliente
+        +String tipoCanal
+        +String contenidoCifrado
+        +DateTime fechaEnvio
+        +String estadoEntrega
+    }
+
+    %% Relaciones de Dominio Lineales y Limpias
+    SocioDistribucion "1" --> "*" Cotizacion : Origina
+    ClienteAsegurado "1" --> "*" ConsentimientoHabeasData : Otorga
+    ConsentimientoHabeasData "1" --> "1" PerfilRiesgoIndividual : Habilita
+    PerfilRiesgoIndividual "1" --> "1" Cotizacion : Alimenta
+    ClienteAsegurado "1" --> "*" Cotizacion : Solicita
+
+    Cotizacion "1" --> "0..1" Suscripcion : Se evalua en
+    Suscripcion "1" --> "1" Poliza : Emite
+    Poliza "1" --> "*" Endoso : Registra cambios con
+    Poliza "1" --> "*" Factura : Ampara cobros de
+    Factura "1" --> "*" Recaudo : Liquidada por
+
+    Poliza "1" --> "*" Siniestro : Registra reclamacion de
+    Siniestro "1" --> "*" EvidenciaDigital : Soportado por
+    Siniestro "1" --> "0..1" Indemnizacion : Genera pago de
+
+    EventoExterno "1" --> "0..1" Siniestro : Gatilla automaticamente
+    ClienteAsegurado "1" --> "*" Notificacion : Recibe
+```
