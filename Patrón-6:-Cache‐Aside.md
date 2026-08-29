@@ -45,3 +45,31 @@ También soporta HU10 y HU11.
 - Se debe controlar la expiración.
 - La información sensible debe protegerse.
 - No todos los datos pueden reutilizarse durante una falla.
+
+### Diagrama
+
+```mermaid
+flowchart TD
+    Request["Solicitud de cotización"]
+    Profiling["Servicio de Perfilamiento"]
+    Cache[("ElastiCache Redis")]
+    Found{"¿Perfil vigente?"}
+    Adapter["Adaptador Open Finance / Open Data"]
+    Provider["Proveedor externo"]
+    Rating["Servicio de Cotización"]
+    Audit["Registro de uso de caché"]
+
+    Request --> Profiling
+    Profiling --> Cache
+    Cache --> Found
+
+    Found -->|Sí| Rating
+    Found -->|No| Adapter
+    Adapter --> Provider
+    Provider --> Adapter
+    Adapter --> Cache
+    Cache --> Rating
+
+    Found -.->|Perfil anterior permitido| Audit
+    Audit --> Rating
+```
