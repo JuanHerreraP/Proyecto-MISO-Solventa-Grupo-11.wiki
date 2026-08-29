@@ -46,7 +46,7 @@ También soporta HU12, HU13, HU15 y HU20.
 ### Diagrama
 
 ```mermaid
-flowchart LR
+flowchart TB
     External["Evento externo"]
     Claims["Servicio de Siniestros"]
     SNS["Amazon SNS<br/>Eventos de negocio"]
