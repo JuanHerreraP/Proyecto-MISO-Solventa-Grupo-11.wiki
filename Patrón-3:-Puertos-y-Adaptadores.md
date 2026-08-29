@@ -77,7 +77,7 @@ Para controlar estos riesgos, los puertos tendrán operaciones pequeñas y orien
 ### Diagrama
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Domain["Servicios del dominio"]
         Identity["Identidad y Consentimiento"]
         Risk["Perfilamiento"]
