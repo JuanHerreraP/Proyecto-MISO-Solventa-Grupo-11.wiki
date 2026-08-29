@@ -14,3 +14,29 @@ La app guarda localmente:
 - Fecha de la última actualización.
 - Borradores de evidencias.
 - Operaciones pendientes de sincronización.
+
+### Razonamiento
+
+Este patrón permite utilizar funciones importantes de Android en lugares con conexión inestable. También evita que el usuario pierda información mientras reporta un siniestro.
+
+### Relación con los ASR
+
+- **EC11 – Disponibilidad:** permite continuar con funciones limitadas cuando no existe conexión.
+- **EC08 – Seguridad:** protege el acceso a información almacenada localmente.
+- **EC10 – Integridad:** mantiene trazabilidad sobre evidencias y operaciones pendientes.
+
+También soporta HU27, HU31 y especialmente HU32.
+
+### Ventajas
+
+- Consulta de pólizas sin conexión.
+- No se pierden borradores.
+- Mejor experiencia con redes inestables.
+- Sincronización automática.
+
+### Limitaciones
+
+- La información local puede estar desactualizada.
+- Deben resolverse posibles conflictos.
+- Es necesario proteger los datos del dispositivo.
+- No todas las operaciones pueden ejecutarse offline.
