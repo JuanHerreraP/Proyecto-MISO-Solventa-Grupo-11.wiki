@@ -6,7 +6,7 @@ La vista funcional general muestra cómo se divide Solventa en componentes y có
 
 Los tres canales ingresan mediante un API Gateway. Desde allí, las solicitudes se dirigen al BFF Web, al BFF Móvil o al componente de Distribución y Socios. Estos componentes utilizan los mismos servicios de dominio para evitar duplicar las reglas de cotización, perfilamiento, suscripción, pólizas, pagos y siniestros.
 
-**diagrama de la vista funcional general**.
+**Diagrama**.
 ```mermaid
 classDiagram
     direction TB
@@ -181,6 +181,60 @@ classDiagram
 ### [Patrón 2: Backend for Frontend para web y Android](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-2:-Backend-for-Frontend-para-web-y-Android)
 ### [Patrón 3: Puertos y Adaptadores](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-3:-Puertos-y-Adaptadores)
 
+---
+
+# Vista funcional móvil
+
+## Descripción
+
+La vista funcional móvil muestra cómo se organizan los componentes de la aplicación Android y cómo se comunican con los servicios de Solventa.
+
+La aplicación utiliza capacidades locales como cámara, GPS, biometría, notificaciones y almacenamiento offline. Las operaciones en línea ingresan mediante el API Gateway y son atendidas por el BFF Móvil.
+
+Cuando no existe conexión, la información se guarda localmente y se sincroniza automáticamente al recuperar el acceso a internet.
+
+```mermaid
+flowchart TD
+
+    ApiGW["API Gateway"]
+    BFF_Movil["BFF Móvil"]
+
+    subgraph AppMovil["App Móvil Nativa (Android)"]
+        UI["Interfaz de Usuario"]
+
+        subgraph OnDevice["Capacidades locales (on-device)"]
+            Cam["Cámara"]
+            GPS["Geolocalización / GPS"]
+            Bio["Biometría (Face ID / Touch ID)"]
+            Push["Notificaciones push"]
+        end
+
+        DB_Off["Almacenamiento local (modo offline)"]
+        Sync["Sincronizador offline"]
+    end
+
+    UI --> OnDevice
+    UI --> DB_Off
+    DB_Off --> Sync
+
+    UI -->|"operación en línea"| ApiGW
+    Sync -.->|"sincroniza al reconectar"| ApiGW
+    ApiGW --> BFF_Movil
+
+    Cam -.->|"evidencia de siniestro"| BFF_Movil
+    GPS -.->|"asistencia y prestadores cercanos"| BFF_Movil
+    Bio -.->|"onboarding y autenticación"| BFF_Movil
+    Push -.->|"aviso de pago / estado de siniestro"| BFF_Movil
+
+    classDef canal fill:#eef2f8,stroke:#5b6b8c,stroke-width:1.5px,color:#233047;
+    classDef ondevice fill:#f4f7fb,stroke:#7c8aa8,stroke-width:1.5px,color:#2d3752;
+    classDef gateway fill:#eaf1fb,stroke:#3866a3,stroke-width:1.5px,color:#173252;
+
+    class UI,DB_Off,Sync canal;
+    class Cam,GPS,Bio,Push ondevice;
+    class ApiGW,BFF_Movil gateway;
+
+```
 
 
 
