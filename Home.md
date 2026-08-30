@@ -18,6 +18,4 @@ Cada sección agrupa los documentos, análisis y evidencias correspondientes a l
 - [Semana 3](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-3)
 
 ## Semana 4
-- [Plan de Trabajo](https://github.com/users/JuanHerreraP/projects/2)
-- [Video Semana 4 - Pendiente](PENDIENTE)
 - [Semana 4](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-4)
