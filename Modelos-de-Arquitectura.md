@@ -8,173 +8,110 @@ Los tres canales ingresan mediante un API Gateway. Desde allí, las solicitudes 
 
 **Diagrama**
 ```mermaid
-classDiagram
-    direction TB
+flowchart TD
 
-    class SocioDistribucion {
-        +String idSocio
-        +String nombre
-        +String categoria
-        +Double comisionPorcentaje
-        +Boolean activo
-    }
+    subgraph Canales["Canales"]
+        Web["Portal Web"]
+        Movil["App Móvil (cámara, GPS, biometría, modo offline)"]
+        Socios["Sistemas de socios (embedded)"]
+    end
 
-    class ClienteAsegurado {
-        +String idCliente
-        +String nombreCompleto
-        +String tipoIdentificacion
-        +String numeroIdentificacion
-        +String correoElectronico
-        +String numeroCelular
-        +String hashHuellaBiometrica
-        +DateTime fechaRegistro
-    }
+    subgraph Gateway["API y Ruteo"]
+        ApiGW["API Gateway (auth, rate limiting, scopes)"]
+        BFF_Web["BFF Web"]
+        BFF_Movil["BFF Móvil"]
+    end
 
-    class ConsentimientoHabeasData {
-        +String idConsentimiento
-        +String idCliente
-        +DateTime fechaOtorgado
-        +DateTime fechaVencimiento
-        +String ambitosAutorizadosJson
-        +String estadoConsentimiento
-    }
+    subgraph Core["Servicios de Dominio"]
+        MS_Auth["Identidad, KYC y Consentimiento"]
+        MS_Risk["Perfilamiento de Riesgo"]
+        MS_Rating["Cotización y Precio"]
+        MS_Under["Suscripción"]
+        MS_Policy["Emisión y Ciclo de Vida"]
+        MS_Pay["Cobros y Pagos"]
+        MS_Claims["Siniestros"]
+        MS_Partners["Distribución y Socios"]
+    end
 
-    class PerfilRiesgoIndividual {
-        +String idPerfil
-        +String idCliente
-        +String idConsentimiento
-        +String clasificacionRiesgo
-        +Integer puntajeRiesgo
-        +String señalesOpenFinanceCifradas
-        +String señalesOpenDataCifradas
-        +DateTime fechaCalculo
-    }
+    EventBus["Event Bus"]
 
-    class Cotizacion {
-        +String idCotizacion
-        +String idSocio
-        +String idCliente
-        +String idPerfil
-        +Double primaCalculada
-        +String codigoRamo
-        +String coberturasSolicitadasJson
-        +DateTime fechaCreacion
-        +String estado
-    }
+    subgraph Adaptadores["Adaptadores (aislamiento de terceros)"]
+        Ad_OF["Adaptador Open Finance"]
+        Ad_OD["Adaptador Open Data"]
+        Ad_KYC["Adaptador KYC / AML"]
+        Ad_Pay["Adaptador Pagos"]
+        Ad_Sign["Adaptador Firma Electrónica"]
+        Ad_Tele["Adaptador Telemetría"]
+    end
 
-    class Suscripcion {
-        +String idSuscripcion
-        +String idCotizacion
-        +String dictamenSuscripcion
-        +DateTime fechaEvaluacion
-        +String justificacionExplicable
-        +String evaluadorResponsable
-    }
+    subgraph Externos["Proveedores Externos"]
+        Ext_OF["Open Finance"]
+        Ext_OD["Open Data"]
+        Ext_KYC["Proveedor KYC / AML"]
+        Ext_Pay["Pasarela de Pagos"]
+        Ext_Sign["Firma Electrónica"]
+        Ext_Tele["Telemetría / IoT"]
+    end
 
-    class Poliza {
-        +String numeroPoliza
-        +String idSuscripcion
-        +DateTime fechaEmision
-        +DateTime inicioVigencia
-        +DateTime finVigencia
-        +String estadoContrato
-    }
+    Web --> ApiGW
+    Movil --> ApiGW
+    Socios --> ApiGW
 
-    class Endoso {
-        +String idEndoso
-        +String numeroPoliza
-        +DateTime fechaEndoso
-        +String tipoModificacion
-        +String coberturasAjustadasJson
-        +String estado
-    }
+    ApiGW --> BFF_Web
+    ApiGW --> BFF_Movil
 
-    class Factura {
-        +String idFactura
-        +String numeroPoliza
-        +Double valorTotal
-        +DateTime fechaEmision
-        +DateTime fechaVencimiento
-        +String estadoPago
-    }
+    BFF_Web --> MS_Policy
+    BFF_Web --> MS_Under
+    BFF_Web --> MS_Rating
+    BFF_Web --> MS_Partners
 
-    class Recaudo {
-        +String idRecaudo
-        +String idFactura
-        +Double valorPagado
-        +String claveIdempotencia
-        +String idTransaccionPasarela
-        +DateTime fechaPago
-        +String estadoTransaccion
-    }
+    BFF_Movil --> MS_Claims
+    BFF_Movil --> MS_Auth
+    BFF_Movil --> MS_Rating
+    BFF_Movil --> MS_Policy
 
-    class Siniestro {
-        +String radicadoSiniestro
-        +String numeroPoliza
-        +DateTime fechaOcurrencia
-        +String descripcionHechos
-        +Double estimacionDañosPreliminar
-        +String tipoSiniestro
-        +String estadoSiniestro
-    }
+    MS_Partners --> MS_Rating
+    MS_Risk --> MS_Rating
+    MS_Rating --> MS_Under
+    MS_Under --> MS_Policy
+    MS_Policy --> MS_Pay
+    MS_Claims --> MS_Pay
 
-    class EvidenciaDigital {
-        +String idEvidencia
-        +String radicadoSiniestro
-        +String urlArchivoSeguro
-        +String metadataGeoetiquetado
-        +DateTime fechaCarga
-        +String tipoArchivo
-    }
+    MS_Claims -.->|evento paramétrico| EventBus
+    EventBus -.->|pago automático| MS_Pay
 
-    class EventoExterno {
-        +String idEvento
-        +String fuenteProveedor
-        +String tipoEvento
-        +Double parametroMedido
-        +Double umbralDefinido
-        +DateTime fechaEvento
-        +String numeroPolizaAfectada
-    }
+    MS_Risk --> Ad_OF
+    MS_Rating --> Ad_OF
+    Ad_OF --> Ext_OF
 
-    class Indemnizacion {
-        +String idIndemnizacion
-        +String radicadoSiniestro
-        +Double valorIndemnizado
-        +String cuentaDestinoTokenizada
-        +String idTransaccionDispersora
-        +DateTime fechaDispersión
-        +String estadoPago
-    }
+    MS_Risk --> Ad_OD
+    Ad_OD --> Ext_OD
 
-    class Notificacion {
-        +String idNotificacion
-        +String idCliente
-        +String tipoCanal
-        +String contenidoCifrado
-        +DateTime fechaEnvio
-        +String estadoEntrega
-    }
+    MS_Auth --> Ad_KYC
+    Ad_KYC --> Ext_KYC
 
-    %% Relaciones de Dominio Lineales y Limpias
-    SocioDistribucion "1" --> "*" Cotizacion : Origina
-    ClienteAsegurado "1" --> "*" ConsentimientoHabeasData : Otorga
-    ConsentimientoHabeasData "1" --> "1" PerfilRiesgoIndividual : Habilita
-    PerfilRiesgoIndividual "1" --> "1" Cotizacion : Alimenta
-    ClienteAsegurado "1" --> "*" Cotizacion : Solicita
+    MS_Pay --> Ad_Pay
+    Ad_Pay --> Ext_Pay
 
-    Cotizacion "1" --> "0..1" Suscripcion : Se evalua en
-    Suscripcion "1" --> "1" Poliza : Emite
-    Poliza "1" --> "*" Endoso : Registra cambios con
-    Poliza "1" --> "*" Factura : Ampara cobros de
-    Factura "1" --> "*" Recaudo : Liquidada por
+    MS_Policy --> Ad_Sign
+    Ad_Sign --> Ext_Sign
 
-    Poliza "1" --> "*" Siniestro : Registra reclamacion de
-    Siniestro "1" --> "*" EvidenciaDigital : Soportado por
-    Siniestro "1" --> "0..1" Indemnizacion : Genera pago de
+    MS_Claims --> Ad_Tele
+    Ad_Tele --> Ext_Tele
 
-    EventoExterno "1" --> "0..1" Siniestro : Gatilla automaticamente
-    ClienteAsegurado "1" --> "*" Notificacion : Recibe
+    classDef canal fill:#eef2f8,stroke:#5b6b8c,stroke-width:1.5px,color:#233047;
+    classDef gateway fill:#eaf1fb,stroke:#3866a3,stroke-width:1.5px,color:#173252;
+    classDef core fill:#eefaf1,stroke:#2f8f52,stroke-width:1.5px,color:#144d28;
+    classDef msg fill:#fdf3e7,stroke:#c98a2b,stroke-width:1.5px,color:#5c3d0e,stroke-dasharray: 4 3;
+    classDef adapter fill:#f3eefb,stroke:#7a52b8,stroke-width:1.5px,color:#3b1f66;
+    classDef ext fill:#f7f7f8,stroke:#8a8f98,stroke-width:1.5px,color:#3a3d42;
+
+    class Web,Movil,Socios canal;
+    class ApiGW,BFF_Web,BFF_Movil gateway;
+    class MS_Auth,MS_Risk,MS_Rating,MS_Under,MS_Policy,MS_Pay,MS_Claims,MS_Partners core;
+    class EventBus msg;
+    class Ad_OF,Ad_OD,Ad_KYC,Ad_Pay,Ad_Sign,Ad_Tele adapter;
+    class Ext_OF,Ext_OD,Ext_KYC,Ext_Pay,Ext_Sign,Ext_Tele ext;
 ```
 
 ### [Patrón 1: API Gateway para centralizar el acceso](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-1:-API-Gateway-para-centralizar-el-acceso)
