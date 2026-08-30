@@ -1,7 +1,3 @@
-# Experimentos de Arquitectura
-
----
-
 # Experimento 1 - Latencia del perfilamiento mediante Cache-Aside
 
 ## Descripción del experimento
@@ -320,4 +316,4 @@
 ---
 ## Referencias Tácticas de Arquitectura
 
-Software Architecture in Practice. 4th Edition. Len Bass, Paul Clements, Rick Kazman . SEI Series in Software Engineering. Adisson- Wesley. 2022.  ISBN-13: 978-0-13-688609-9 
+Software Architecture in Practice. 4th Edition. Len Bass, Paul Clements, Rick Kazman. SEI Series in Software Engineering. Adisson- Wesley. 2022.  ISBN-13: 978-0-13-688609-9 
