@@ -19,7 +19,7 @@
 * [[Experimentos de arquitectura]]
 
 
-## 2. Estrategia de pruebas 
+# 2. Estrategia de pruebas 
 
 📄 [Estrategia-Pruebas-S4](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDIvkKzJb-WSbHKIotKOaBMASUZ3S9qYnZHLK9lCSleQwY?e=qFZmt3)
 
