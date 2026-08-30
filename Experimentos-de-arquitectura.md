@@ -72,7 +72,7 @@
 |---|---|
 | **Lenguajes de programación** | **Python**, definido para los servicios backend de Solventa. |
 | **Plataforma de despliegue** | **AWS ECS Fargate** para los servicios de dominio y **AWS Lambda** para los adaptadores externos, de acuerdo con la vista de despliegue. |
-| **Bases de datos / almacenamiento** | **ElastiCache Redis**, utilizado por la arquitectura como caché de perfiles y cotizaciones. |
+| **Bases de datos / almacenamiento** | PostgreSQL y ElastiCache Redis, utilizado por la arquitectura como caché de perfiles y cotizaciones. |
 | **Herramientas de análisis** | **k6**, definido en la estrategia de pruebas para validar los escenarios de latencia y escalabilidad EC01-EC04. |
 | **Librerías** | **redis (redis-py)** para implementar la comunicación del servicio de Perfilamiento con ElastiCache Redis; **httpx** para las llamadas HTTP hacia los adaptadores/proveedores simulados; **pytest** y **pytest-asyncio** para automatizar los escenarios de cache hit, cache miss, expiración y respuesta de proveedores externos. |
 | **Frameworks de desarrollo** | **FastAPI**, framework definido para los servicios backend de Solventa. |
@@ -173,7 +173,7 @@
 |---|---|
 | **Lenguajes de programación** | **Python**, definido para los servicios backend de Solventa. |
 | **Plataforma de despliegue** | **AWS ECS Fargate**, plataforma de cómputo con autoescalado. |
-| **Bases de datos** | La base de datos no constituye el punto de sensibilidad principal de este experimento. La arquitectura general utiliza Aurora PostgreSQL y ElastiCache Redis. |
+| **Bases de datos** | PostgreSQL|
 | **Herramientas de análisis** | **k6**, definido para las pruebas de carga de EC01-EC04. Las métricas de AWS permitirán observar la cantidad de tareas y el comportamiento del escalamiento. |
 | **Librerías** | No se requiere una librería adicional específica definida actualmente en la arquitectura para realizar el experimento de autoescalado. |
 | **Frameworks de desarrollo** | **FastAPI**, framework utilizado para los servicios backend. |
@@ -213,10 +213,10 @@
 |---|---|
 | **Título del experimento** | Validación del aislamiento de cambios de proveedor mediante Puertos y Adaptadores |
 | **Propósito del experimento** | Validar si la utilización de Puertos y Adaptadores permite sustituir un proveedor KYC sin propagar cambios hacia el servicio de Identidad y los demás componentes consumidores. El punto de sensibilidad corresponde al contrato definido entre el dominio y el adaptador externo. |
-| **Resultados esperados** | El proveedor KYC debe poder sustituirse modificando o incorporando únicamente el adaptador correspondiente y su configuración, manteniendo **cero cambios en los componentes consumidores**, de acuerdo con el criterio disponible de EC06. |
+| **Resultados esperados** | El proveedor KYC debe poder sustituirse modificando o incorporando únicamente el adaptador correspondiente y su configuración, manteniendo cero cambios en los componentes consumidores, de acuerdo con el criterio disponible de EC06. |
 | **Recursos requeridos** | Servicio de Identidad, KYC y Consentimiento, puerto `IdentityVerificationProvider`, adaptador KYC, dos proveedores KYC simulados con contratos diferentes, Pytest y GitHub Actions para ejecutar las pruebas de regresión. |
 | **Elementos de arquitectura involucrados** | **ASR:** EC06 - Facilidad de modificación.<br><br>**Vistas involucradas:** Vista funcional general y Vista de despliegue.<br><br>**Elementos:** Identidad, KYC y Consentimiento; `IdentityVerificationProvider`; Adaptador KYC y proveedor KYC.<br><br>**Punto de sensibilidad:** estabilidad de la interfaz interna utilizada por el dominio frente al cambio de proveedor externo. |
-| **Esfuerzo estimado** | **24 horas-hombre como estimación inicial propuesta**, distribuidas entre los cuatro integrantes. El valor deberá ajustarse durante el refinamiento técnico. |
+| **Esfuerzo estimado** | **24 horas-hombre como estimación inicial propuesta**, distribuidas entre los cuatro integrantes.|
 
 ---
 
@@ -225,7 +225,7 @@
 | Elemento | Hipótesis de diseño |
 |---|---|
 | **Punto de sensibilidad** | Contrato del puerto `IdentityVerificationProvider` entre el servicio de Identidad y la implementación específica del proveedor KYC. |
-| **Hipótesis de diseño** | Si la integración de KYC se implementa mediante el patrón **Puertos y Adaptadores**, manteniendo una interfaz interna estable entre el dominio y los proveedores externos, entonces será posible sustituir un proveedor KYC sin modificar los componentes consumidores del dominio. |
+| **Hipótesis de diseño** | Si la integración de KYC se implementa mediante el patrón Puertos y Adaptadores, manteniendo una interfaz interna estable entre el dominio y los proveedores externos, entonces será posible sustituir un proveedor KYC sin modificar los componentes consumidores del dominio. |
 | **Historia de arquitectura asociada** | **EC06 - Facilidad de modificación:** cambio del proveedor KYC o de pagos por uno nuevo. |
 | **Nivel de incertidumbre** | **Alto.** La arquitectura establece interfaces y adaptadores para desacoplar los proveedores externos, pero debe comprobarse que el contrato diseñado realmente evita la propagación de cambios cuando el proveedor utiliza un contrato diferente. |
 
@@ -235,7 +235,7 @@
 
 | Patrón de Arquitectura asociado al experimento | Descripción |
 |---|---|
-| **Puertos y Adaptadores** | Los servicios del dominio utilizan puertos internos que expresan las operaciones requeridas por Solventa. Los adaptadores implementan estos contratos y traducen entre el modelo interno y las particularidades de cada proveedor externo. |
+| [[Patrón 3: Puertos y Adaptadores]] | Los servicios del dominio utilizan puertos internos que expresan las operaciones requeridas por Solventa. Los adaptadores implementan estos contratos y traducen entre el modelo interno y las particularidades de cada proveedor externo. |
 
 ---
 
@@ -246,8 +246,6 @@
 | **Hide information** | Las particularidades del proveedor KYC, como contratos, formatos, URL y mecanismos específicos de integración, permanecen ocultas dentro del adaptador y no son conocidas por el servicio consumidor. |
 | **Maintain existing interfaces** | El servicio de Identidad continúa utilizando el mismo puerto `IdentityVerificationProvider` aunque cambie la implementación encargada de comunicarse con el proveedor externo. Esto busca evitar que el cambio se propague hacia los consumidores. |
 | **Use an intermediary** | El adaptador funciona como intermediario entre el servicio de dominio y el proveedor KYC, traduciendo el contrato externo al contrato interno de Solventa y absorbiendo las diferencias entre proveedores. |
-
-> *Software Architecture in Practice* incluye **Hide information**, **Maintain existing interfaces** y **Use an intermediary** dentro de las tácticas orientadas a prevenir el efecto dominó (*ripple effect*) de una modificación. El texto también presenta explícitamente al **adapter** como un mecanismo para mantener interfaces existentes.
 
 ---
 
@@ -279,9 +277,9 @@
 |---|---|
 | **Lenguajes de programación** | **Python**, lenguaje definido para los servicios backend y adaptadores de Solventa. |
 | **Plataforma de despliegue** | **AWS ECS Fargate** para los servicios de dominio y **AWS Lambda** para los adaptadores externos, según la vista de despliegue. |
-| **Bases de datos** | PostgreSQL pertenece a la arquitectura general, pero la persistencia no constituye el punto de sensibilidad evaluado en este experimento. |
+| **Bases de datos** | PostgreSQL. |
 | **Herramientas de análisis** | **Pytest** para verificar el comportamiento del servicio antes y después de sustituir el proveedor y **GitHub Actions** para ejecutar la regresión automatizada. |
-| **Librerías** | No se ha definido una librería específica para la implementación de los puertos y adaptadores. |
+| **Librerías** | **pytest** para las pruebas de regresión, **httpx** para la comunicación HTTP con los proveedores KYC simulados y **pytest-mock** para simular las dependencias externas durante el experimento. |
 | **Frameworks de desarrollo** | **FastAPI** para los servicios backend. Los contratos de las APIs se documentan mediante OpenAPI. |
 
 ---
@@ -307,7 +305,7 @@
 | **Fernando Parra** | Ejecutar la regresión, revisar los componentes modificados y consolidar la evidencia del experimento. | 6 h* |
 | **Total** | | **24 h*** |
 
-\* Estimación inicial propuesta para la planeación del experimento. Debe ser refinada por el equipo.
+> *Estimación inicial.
 
 ---
 
@@ -320,27 +318,6 @@
 | **Cambio de proveedor KYC** | EC06 | Puertos y Adaptadores | Hide information; Maintain existing interfaces; Use an intermediary |
 
 ---
+## Referencias Tácticas de Arquitectura
 
-## Referencia conceptual de tácticas
-
-Las tácticas utilizadas en los experimentos se basan en:
-
-**Bass, L.; Clements, P.; Kazman, R. _Software Architecture in Practice_, Second Edition. Chapter 5 - Achieving Qualities.**
-
-En particular:
-
-- **Performance Tactics**
-  - Resource Demand
-  - Resource Management
-    - Introduce concurrency
-    - Maintain multiple copies of data or computations
-    - Increase available resources
-  - Resource Arbitration
-
-- **Modifiability Tactics**
-  - Localize Modifications
-  - Prevent Ripple Effects
-    - Hide information
-    - Maintain existing interfaces
-    - Use an intermediary
-  - Defer Binding Time
+Software Architecture in Practice. 4th Edition. Len Bass, Paul Clements, Rick Kazman . SEI Series in Software Engineering. Adisson- Wesley. 2022.  ISBN-13: 978-0-13-688609-9 
