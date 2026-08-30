@@ -16,12 +16,12 @@
 
 ## 1.c Experiment de Arquitectura
 
-* [[Experimentos de arquitectura]]
+[[Experimentos de arquitectura]]
 
 
 # 2. Estrategia de pruebas 
 
-📄 [Estrategia-Pruebas-S4](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDIvkKzJb-WSbHKIotKOaBMASUZ3S9qYnZHLK9lCSleQwY?e=qFZmt3)
+[Estrategia-Pruebas-S4](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDIvkKzJb-WSbHKIotKOaBMASUZ3S9qYnZHLK9lCSleQwY?e=qFZmt3)
 
 **Disclaimer:** La estrategia de pruebas se mantiene sin modificaciones para la Semana 4, ya que continúa siendo pertinente y coherente con el alcance y las decisiones de arquitectura del proyecto.
 
