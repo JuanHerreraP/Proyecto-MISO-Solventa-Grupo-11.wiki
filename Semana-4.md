@@ -25,4 +25,8 @@
 
 **Disclaimer:** La estrategia de pruebas se mantiene sin modificaciones para la Semana 4, ya que continúa siendo pertinente y coherente con el alcance y las decisiones de arquitectura del proyecto.
 
+# 3. Plan de Trabajo y Tablero
+* [Plan de Trabajo](https://github.com/users/JuanHerreraP/projects/2)
+
+
 
