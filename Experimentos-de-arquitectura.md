@@ -144,7 +144,6 @@
 | **Maintain multiple copies of data or computations** | La táctica permite mantener múltiples copias de una computación para disminuir contención sobre un único recurso. En Solventa se materializa mediante varias réplicas del servicio de Cotización y Precio ejecutándose en ECS Fargate. |
 | **Increase available resources** | Consiste en aumentar los recursos disponibles para atender la demanda. En el experimento se aplica mediante ECS Auto Scaling, que incrementa la cantidad de tareas disponibles ante el crecimiento del tráfico. |
 
-> Estas tácticas pertenecen a la categoría de **Resource Management** de las tácticas de performance descritas en *Software Architecture in Practice*. Aunque EC03 está formulado como un escenario de escalabilidad, las decisiones experimentadas afectan directamente la capacidad de procesamiento, throughput y preservación de los tiempos de respuesta.
 
 ---
 
@@ -173,7 +172,7 @@
 | Tecnología asociada con el experimento | Justificación |
 |---|---|
 | **Lenguajes de programación** | **Python**, definido para los servicios backend de Solventa. |
-| **Plataforma de despliegue** | **AWS ECS Fargate**, definido en la vista de despliegue como plataforma de cómputo con autoescalado. |
+| **Plataforma de despliegue** | **AWS ECS Fargate**, plataforma de cómputo con autoescalado. |
 | **Bases de datos** | La base de datos no constituye el punto de sensibilidad principal de este experimento. La arquitectura general utiliza Aurora PostgreSQL y ElastiCache Redis. |
 | **Herramientas de análisis** | **k6**, definido para las pruebas de carga de EC01-EC04. Las métricas de AWS permitirán observar la cantidad de tareas y el comportamiento del escalamiento. |
 | **Librerías** | No se requiere una librería adicional específica definida actualmente en la arquitectura para realizar el experimento de autoescalado. |
@@ -202,7 +201,7 @@
 | **Fernando Parra** | Ejecutar el experimento, consolidar tiempos de escalamiento, p95, throughput y resultados. | 6 h* |
 | **Total** | | **24 h*** |
 
-\* Estimación inicial propuesta para la planeación del experimento. Debe ser refinada por el equipo.
+> * Estimación inicial.
 
 ---
 
