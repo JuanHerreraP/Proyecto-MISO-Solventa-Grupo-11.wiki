@@ -98,7 +98,7 @@
 | **Harold Virguez** | Preparar los servicios simulados de Open Finance/Open Data y los escenarios con diferentes tiempos de respuesta. | 6 h* |
 | **Fernando Parra** | Preparar el ambiente de ejecución y consolidar las métricas obtenidas durante las pruebas. | 6 h* |
 | **Total** | | **24 h*** |
-> * Estimación inicial
+> *Estimación inicial
 
 ---
 
@@ -201,7 +201,7 @@
 | **Fernando Parra** | Ejecutar el experimento, consolidar tiempos de escalamiento, p95, throughput y resultados. | 6 h* |
 | **Total** | | **24 h*** |
 
-> * Estimación inicial.
+> *Estimación inicial.
 
 ---
 
