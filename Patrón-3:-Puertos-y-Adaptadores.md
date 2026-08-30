@@ -45,17 +45,6 @@ También reduce el riesgo de que cambios regulatorios o tecnológicos se propagu
 - **EC14 – Facilidad de integración:** permite incorporar nuevas fuentes de Open Finance u Open Data sin afectar el motor de perfilamiento.
 - **EC13 – Integración de socios:** ayuda a traducir contratos externos al modelo interno de Solventa.
 
-### Relación con las historias de usuario
-
-El patrón soporta especialmente:
-
-- HU10: enriquecimiento del perfil con Open Finance y Open Data.
-- HU13: procesamiento del recaudo mediante pasarela de pagos.
-- HU14: firma electrónica.
-- HU15: desembolso de indemnizaciones.
-- HU20: recepción de eventos externos.
-- HU01: verificación de identidad biométrica.
-
 ### Ventajas 
 
 - Facilita sustituir proveedores.
