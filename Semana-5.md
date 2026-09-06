@@ -59,3 +59,7 @@ Los esfuerzos definidos para cada experimento se mantienen como el esfuerzo esti
 [Estrategia-Pruebas-S4](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDIvkKzJb-WSbHKIotKOaBMASUZ3S9qYnZHLK9lCSleQwY?e=qFZmt3)
 
 **Disclaimer:** La estrategia de pruebas se mantiene sin modificaciones para la Semana 4, ya que continúa siendo pertinente y coherente con el alcance y las decisiones de arquitectura del proyecto.
+
+# 4. Plan de Trabajo y Tablero
+* [Plan de Trabajo](https://github.com/users/JuanHerreraP/projects/2)
+* [Tablero](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?epics=visible&jql=type%20%3D%20Story%20AND%20labels%20%3D%20Seleccionado)
