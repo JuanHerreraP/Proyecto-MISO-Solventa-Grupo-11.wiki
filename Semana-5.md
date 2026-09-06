@@ -42,3 +42,29 @@ Como refinamiento, se explicita la asignación de componentes a cada nodo de eje
 | Zona de disponibilidad secundaria | Réplica en caliente | Mantener continuidad del servicio ante una falla en la zona principal. |
 
 **Refinamiento:** se aclara que los conectores externos ingresan por API Gateway y Load Balancer, mientras que SNS/SQS se usa exclusivamente para flujos asíncronos. Esto diferencia las comunicaciones síncronas de las orientadas a eventos.
+
+
+## 1.c Vista de información: modelos, flujos, estructuras y réplica
+
+Se mantiene el modelo de información definido durante la Semana 4, compuesto por las entidades de cliente, consentimiento, perfil de riesgo, cotización, suscripción, póliza, factura, recaudo, siniestro, evidencia, indemnización y notificación.
+
+[Modelos de Arquitectura](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Modelos-de-Arquitectura)
+
+Como refinamiento, se documentan los flujos principales de información:
+
+| Flujo | Información involucrada | Control aplicado |
+|---|---|---|
+| Perfilamiento y cotización | Cliente, Consentimiento Habeas Data, Perfil de Riesgo Individual y Cotización | El consentimiento habilita el uso de datos para generar el perfil y la cotización. |
+| Emisión de póliza | Cotización, Suscripción, Póliza, Endoso, Factura y Recaudo | La cotización se evalúa en suscripción; una suscripción aprobada emite una póliza. |
+| Gestión de siniestros | Póliza, Siniestro, Evidencia Digital, Evento Externo e Indemnización | Un evento externo puede gatillar un siniestro; sus evidencias soportan la evaluación y posible indemnización. |
+| Comunicación con el cliente | Cliente Asegurado y Notificación | Se registra el estado de entrega de avisos sobre pagos, pólizas y siniestros. |
+
+La estructura de datos diferencia información sensible, como identificación, biometría, consentimiento, señales de Open Finance/Open Data y contenido de notificaciones. Estos datos requieren cifrado, control de acceso y trazabilidad de uso.
+
+La estrategia de réplica se mantiene así:
+
+- Aurora PostgreSQL Multi-AZ conserva la información transaccional principal y mantiene una réplica en una zona de disponibilidad secundaria para failover.
+- Redis conserva datos temporales de caché e idempotencia; no reemplaza la persistencia transaccional de PostgreSQL.
+- El almacenamiento local cifrado de Android permite uso offline y se sincroniza posteriormente con los servicios de Solventa; no se considera la fuente principal de información.
+
+**Refinamiento:** se documenta explícitamente que PostgreSQL es la fuente de verdad, Redis es temporal y el almacenamiento local móvil es una copia limitada para soportar conectividad intermitente.
