@@ -38,8 +38,23 @@ Se mantienen los patrones detallados de la Semana 4 y su relación con los ASR d
 
 Los modelos y patrones se conservarán bajo revisión durante las siguientes iteraciones, según la evidencia obtenida de los experimentos y del desarrollo del proyecto.
 
+# 2. Diseño final de experimentos de arquitectura
 
-# 2. Estrategia de pruebas 
+Los experimentos de arquitectura definidos durante la Semana 4 se mantienen como diseño final para la validación o refutación de las hipótesis de diseño de Solventa.
+
+Cada experimento incluye propósito, respuesta esperada, interpretación de resultados, tecnologías asociadas y esfuerzo estimado para su ejecución. No se proponen experimentos adicionales, dado que los experimentos definidos cubren los ASR priorizados del proyecto.
+
+[Experimentos de arquitectura](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Experimentos-de-arquitectura)
+
+| Experimento | ASR asociado | Patrón validado |
+|---|---|---|
+|**Latencia del perfilamiento mediante Cache-Aside** | **EC02 — Latencia** | **Cache-Aside** |
+| Escalabilidad del servicio de cotización | EC03 — Escalabilidad | Redundancia Multi-AZ y Autoescalado |
+| Facilidad de modificación mediante Puertos y Adaptadores | EC06 — Facilidad de modificación | Puertos y Adaptadores |
+
+Los esfuerzos definidos para cada experimento se mantienen como el esfuerzo estimado para su ejecución y se distribuyen entre los integrantes del equipo según la planificación documentada.
+
+# 3. Estrategia de pruebas 
 
 [Estrategia-Pruebas-S4](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDIvkKzJb-WSbHKIotKOaBMASUZ3S9qYnZHLK9lCSleQwY?e=qFZmt3)
 
