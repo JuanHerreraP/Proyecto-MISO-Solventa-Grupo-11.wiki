@@ -65,5 +65,5 @@ Los esfuerzos definidos para cada experimento se mantienen como el esfuerzo esti
 * [Tablero](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?epics=visible&jql=type%20%3D%20Story%20AND%20labels%20%3D%20Seleccionado)
 
 # 4. Showcase
-[Video Semana 4](https://voicethread.com/myvoice/thread/34186424/195344130)
-[Video Semana 5](https://voicethread.com/myvoice/thread/34186424/195344130)
+- [Video Semana 4](https://voicethread.com/myvoice/thread/34186424/195344130)
+- [Video Semana 5](https://voicethread.com/myvoice/thread/34186424/195344130)
