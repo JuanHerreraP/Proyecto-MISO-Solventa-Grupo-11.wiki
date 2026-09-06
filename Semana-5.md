@@ -67,3 +67,6 @@ Los esfuerzos definidos para cada experimento se mantienen como el esfuerzo esti
 # 4. Showcase
 - [Video Semana 4](https://voicethread.com/myvoice/thread/34186424/195344130)
 - [Video Semana 5](https://voicethread.com/myvoice/thread/34186424/195344130)
+
+# Semana 6
+> **Nota de avance hacia la Semana 6:** El equipo inició la preparación del experimento de latencia del perfilamiento mediante Cache-Aside. Asimismo, se asignó el experimento de facilidad de modificación mediante Puertos y Adaptadores para comenzar su implementación y recolección de evidencias durante la Semana 6.
