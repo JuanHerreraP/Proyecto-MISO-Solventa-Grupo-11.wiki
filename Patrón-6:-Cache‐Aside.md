@@ -1,5 +1,3 @@
-## Patrón 6: Cache-Aside
-
 ### Problema
 
 La cotización y el perfilamiento consultan proveedores externos que pueden responder lentamente o dejar de funcionar. Esto podría aumentar la latencia o bloquear el recorrido de compra.
