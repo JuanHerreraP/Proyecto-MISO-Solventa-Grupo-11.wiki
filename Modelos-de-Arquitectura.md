@@ -9,109 +9,116 @@ Los tres canales ingresan mediante un API Gateway. Desde allí, las solicitudes 
 **Diagrama**
 ```mermaid
 flowchart TD
+subgraph Canales["Canales"]
+    Web["Portal Web"]
+    Movil["App Móvil (cámara, GPS, biometría, modo offline)"]
+    Socios["Sistemas de socios (embedded)"]
+end
 
-    subgraph Canales["Canales"]
-        Web["Portal Web"]
-        Movil["App Móvil (cámara, GPS, biometría, modo offline)"]
-        Socios["Sistemas de socios (embedded)"]
-    end
+subgraph Gateway["API y Ruteo"]
+    ApiGW["API Gateway (auth, rate limiting, scopes)"]
+    BFF_Web["BFF Web"]
+    BFF_Movil["BFF Móvil"]
+end
 
-    subgraph Gateway["API y Ruteo"]
-        ApiGW["API Gateway (auth, rate limiting, scopes)"]
-        BFF_Web["BFF Web"]
-        BFF_Movil["BFF Móvil"]
-    end
+subgraph Core["Servicios de Dominio"]
+    MS_Auth["Identidad, KYC y Consentimiento"]
+    MS_Risk["Perfilamiento de Riesgo"]
+    MS_Rating["Cotización y Precio"]
+    MS_Under["Suscripción"]
+    MS_Policy["Emisión y Ciclo de Vida"]
+    MS_Pay["Cobros y Pagos"]
+    MS_Claims["Siniestros"]
+    MS_Partners["Distribución y Socios"]
+end
 
-    subgraph Core["Servicios de Dominio"]
-        MS_Auth["Identidad, KYC y Consentimiento"]
-        MS_Risk["Perfilamiento de Riesgo"]
-        MS_Rating["Cotización y Precio"]
-        MS_Under["Suscripción"]
-        MS_Policy["Emisión y Ciclo de Vida"]
-        MS_Pay["Cobros y Pagos"]
-        MS_Claims["Siniestros"]
-        MS_Partners["Distribución y Socios"]
-    end
+EventBus["Event Bus"]
 
-    EventBus["Event Bus"]
+subgraph Adaptadores["Adaptadores (aislamiento de terceros)"]
+    Ad_OF["Adaptador Open Finance"]
+    Ad_OD["Adaptador Open Data"]
+    Ad_KYC["Adaptador KYC / AML"]
+    Ad_Pay["Adaptador Pagos"]
+    Ad_Sign["Adaptador Firma Electrónica"]
+    Ad_Tele["Adaptador Telemetría"]
+end
 
-    subgraph Adaptadores["Adaptadores (aislamiento de terceros)"]
-        Ad_OF["Adaptador Open Finance"]
-        Ad_OD["Adaptador Open Data"]
-        Ad_KYC["Adaptador KYC / AML"]
-        Ad_Pay["Adaptador Pagos"]
-        Ad_Sign["Adaptador Firma Electrónica"]
-        Ad_Tele["Adaptador Telemetría"]
-    end
+subgraph Externos["Proveedores Externos"]
+    Ext_OF["Open Finance"]
+    Ext_OD["Open Data"]
+    Ext_KYC["Proveedor KYC / AML"]
+    Ext_Pay["Pasarela de Pagos"]
+    Ext_Sign["Firma Electrónica"]
+    Ext_Tele["Telemetría / IoT"]
+end
 
-    subgraph Externos["Proveedores Externos"]
-        Ext_OF["Open Finance"]
-        Ext_OD["Open Data"]
-        Ext_KYC["Proveedor KYC / AML"]
-        Ext_Pay["Pasarela de Pagos"]
-        Ext_Sign["Firma Electrónica"]
-        Ext_Tele["Telemetría / IoT"]
-    end
+%% Conectores Capa 1 a Capa 2
+Web -->|HTTPS / REST| ApiGW
+Movil -->|HTTPS / REST| ApiGW
+Socios -->|HTTPS / REST| ApiGW
 
-    Web --> ApiGW
-    Movil --> ApiGW
-    Socios --> ApiGW
+%% Conectores Internos de Capa 2
+ApiGW -->|Filtro & Enrutamiento Seguro| BFF_Web
+ApiGW -->|Filtro & Enrutamiento Seguro| BFF_Movil
 
-    ApiGW --> BFF_Web
-    ApiGW --> BFF_Movil
+%% Flujo de Control: BFF Web hacia el Core
+BFF_Web -->|1. Solicitar Emisión| MS_Policy
+BFF_Web -->|2. Evaluar Viabilidad| MS_Under
+BFF_Web -->|3. Consultar Tarifas| MS_Rating
+BFF_Web -->|4. Sincronizar Alianzas| MS_Partners
 
-    BFF_Web --> MS_Policy
-    BFF_Web --> MS_Under
-    BFF_Web --> MS_Rating
-    BFF_Web --> MS_Partners
+%% Flujo de Control: BFF Móvil hacia el Core
+BFF_Movil -->|1. Reportar Reclamación| MS_Claims
+BFF_Movil -->|2. Autenticación Biométrica| MS_Auth
+BFF_Movil -->|3. Consultar Cotización| MS_Rating
+BFF_Movil -->|4. Descargar Certificados| MS_Policy
 
-    BFF_Movil --> MS_Claims
-    BFF_Movil --> MS_Auth
-    BFF_Movil --> MS_Rating
-    BFF_Movil --> MS_Policy
+%% Flujo de Control Interno del Core transaccional
+MS_Partners -->|Cargar Parámetros del Socio| MS_Rating
+MS_Risk -->|Suministrar Perfil para Tarifación| MS_Rating
+MS_Rating -->|Enviar Prima Calculada| MS_Under
+MS_Under -->|Aprobar Riesgo Técnico| MS_Policy
+MS_Policy -->|Gatillar Cobro de Cobertura| MS_Pay
+MS_Claims -->|Dispersar Pago de Indemnización| MS_Pay
 
-    MS_Partners --> MS_Rating
-    MS_Risk --> MS_Rating
-    MS_Rating --> MS_Under
-    MS_Under --> MS_Policy
-    MS_Policy --> MS_Pay
-    MS_Claims --> MS_Pay
+%% Conexiones con el Event Bus (Siniestralidad Paramétrica)
+MS_Claims -.->|Publicar evento paramétrico asíncrono| EventBus
+EventBus -.->|Disparar pago automático asíncrono| MS_Pay
 
-    MS_Claims -.->|evento paramétrico| EventBus
-    EventBus -.->|pago automático| MS_Pay
+%% Conexiones e Integración de Adaptadores del Core
+MS_Risk -->|Verificar Historial Financiero| Ad_OF
+MS_Rating -->|Enriquecer Análisis con Open Finance| Ad_OF
+Ad_OF -->|Llamada API Externa HTTPS / TLS 1.3| Ext_OF
 
-    MS_Risk --> Ad_OF
-    MS_Rating --> Ad_OF
-    Ad_OF --> Ext_OF
+MS_Risk -->|Consultar Datos Públicos y Prediales| Ad_OD
+Ad_OD -->|Consulta Abierta HTTPS| Ext_OD
 
-    MS_Risk --> Ad_OD
-    Ad_OD --> Ext_OD
+MS_Auth -->|Validar Identidad en Onboarding| Ad_KYC
+Ad_KYC -->|Onboarding Síncrono HTTPS| Ext_KYC
 
-    MS_Auth --> Ad_KYC
-    Ad_KYC --> Ext_KYC
+MS_Pay -->|Procesar Recaudo / Indemnizaciones| Ad_Pay
+Ad_Pay -->|Pasarela Segura HTTPS / Estándar PCI-DSS| Ext_Pay
 
-    MS_Pay --> Ad_Pay
-    Ad_Pay --> Ext_Pay
+MS_Policy -->|Firmar Póliza Emitida| Ad_Sign
+Ad_Sign -->|Firma Digital XML Criptográfica| Ext_Sign
 
-    MS_Policy --> Ad_Sign
-    Ad_Sign --> Ext_Sign
+MS_Claims -->|Monitorear Telemetría Satelital / Vuelos| Ad_Tele
+Ad_Tele -->|Conexión Activa de Escucha / Webhook| Ext_Tele
 
-    MS_Claims --> Ad_Tele
-    Ad_Tele --> Ext_Tele
+%% Clases de Estilo de Colores Originales
+classDef canal fill:#eef2f8,stroke:#5b6b8c,stroke-width:1.5px,color:#233047;
+classDef gateway fill:#eaf1fb,stroke:#3866a3,stroke-width:1.5px,color:#173252;
+classDef core fill:#eefaf1,stroke:#2f8f52,stroke-width:1.5px,color:#144d28;
+classDef msg fill:#fdf3e7,stroke:#c98a2b,stroke-width:1.5px,color:#5c3d0e,stroke-dasharray: 4 3;
+classDef adapter fill:#f3eefb,stroke:#7a52b8,stroke-width:1.5px,color:#3b1f66;
+classDef ext fill:#f7f7f8,stroke:#8a8f98,stroke-width:1.5px,color:#3a3d42;
 
-    classDef canal fill:#eef2f8,stroke:#5b6b8c,stroke-width:1.5px,color:#233047;
-    classDef gateway fill:#eaf1fb,stroke:#3866a3,stroke-width:1.5px,color:#173252;
-    classDef core fill:#eefaf1,stroke:#2f8f52,stroke-width:1.5px,color:#144d28;
-    classDef msg fill:#fdf3e7,stroke:#c98a2b,stroke-width:1.5px,color:#5c3d0e,stroke-dasharray: 4 3;
-    classDef adapter fill:#f3eefb,stroke:#7a52b8,stroke-width:1.5px,color:#3b1f66;
-    classDef ext fill:#f7f7f8,stroke:#8a8f98,stroke-width:1.5px,color:#3a3d42;
-
-    class Web,Movil,Socios canal;
-    class ApiGW,BFF_Web,BFF_Movil gateway;
-    class MS_Auth,MS_Risk,MS_Rating,MS_Under,MS_Policy,MS_Pay,MS_Claims,MS_Partners core;
-    class EventBus msg;
-    class Ad_OF,Ad_OD,Ad_KYC,Ad_Pay,Ad_Sign,Ad_Tele adapter;
-    class Ext_OF,Ext_OD,Ext_KYC,Ext_Pay,Ext_Sign,Ext_Tele ext;
+class Web,Movil,Socios canal;
+class ApiGW,BFF_Web,BFF_Movil gateway;
+class MS_Auth,MS_Risk,MS_Rating,MS_Under,MS_Policy,MS_Pay,MS_Claims,MS_Partners core;
+class EventBus msg;
+class Ad_OF,Ad_OD,Ad_KYC,Ad_Pay,Ad_Sign,Ad_Tele adapter;
+class Ext_OF,Ext_OD,Ext_KYC,Ext_Pay,Ext_Sign,Ext_Tele ext;
 ```
 
 ### [Patrón 1: API Gateway para centralizar el acceso](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-1:-API-Gateway-para-centralizar-el-acceso)
