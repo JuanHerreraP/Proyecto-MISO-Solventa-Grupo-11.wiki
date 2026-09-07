@@ -139,44 +139,47 @@ Cuando no existe conexión, la información se guarda localmente y se sincroniza
 
 ```mermaid
 flowchart TD
+ApiGW["API Gateway"]
+BFF_Movil["BFF Móvil"]
 
-    ApiGW["API Gateway"]
-    BFF_Movil["BFF Móvil"]
+subgraph AppMovil["App Móvil Nativa (Android)"]
+    UI["Interfaz de Usuario"]
 
-    subgraph AppMovil["App Móvil Nativa (Android)"]
-        UI["Interfaz de Usuario"]
-
-        subgraph OnDevice["Capacidades locales (on-device)"]
-            Cam["Cámara"]
-            GPS["Geolocalización / GPS"]
-            Bio["Biometría (Face ID / Touch ID)"]
-            Push["Notificaciones push"]
-        end
-
-        DB_Off["Almacenamiento local (modo offline)"]
-        Sync["Sincronizador offline"]
+    subgraph OnDevice["Capacidades locales (on-device)"]
+        Cam["Cámara"]
+        GPS["Geolocalización / GPS"]
+        Bio["Biometría (Face ID / Touch ID)"]
+        Push["Notificaciones push"]
     end
 
-    UI --> OnDevice
-    UI --> DB_Off
-    DB_Off --> Sync
+    DB_Off["Almacenamiento local (modo offline)"]
+    Sync["Sincronizador offline"]
+end
 
-    UI -->|"operación en línea"| ApiGW
-    Sync -.->|"sincroniza al reconectar"| ApiGW
-    ApiGW --> BFF_Movil
+%% Conexiones locales del dispositivo (On-Device)
+UI -->|Llamada nativa de API del sistema operativo| OnDevice
+UI -->|Lectura y escritura de datos locales síncrona| DB_Off
+DB_Off -->|Lectura de transacciones encoladas| Sync
 
-    Cam -.->|"evidencia de siniestro"| BFF_Movil
-    GPS -.->|"asistencia y prestadores cercanos"| BFF_Movil
-    Bio -.->|"onboarding y autenticación"| BFF_Movil
-    Push -.->|"aviso de pago / estado de siniestro"| BFF_Movil
+%% Flujo de comunicación transaccional y de sincronización hacia el backend
+UI -->|Peticiones transaccionales síncronas HTTPS REST| ApiGW
+Sync -.->|Envío diferido de transacciones por lotes HTTPS| ApiGW
+ApiGW -->|Ruteo y propagación de token de seguridad JWT| BFF_Movil
 
-    classDef canal fill:#eef2f8,stroke:#5b6b8c,stroke-width:1.5px,color:#233047;
-    classDef ondevice fill:#f4f7fb,stroke:#7c8aa8,stroke-width:1.5px,color:#2d3752;
-    classDef gateway fill:#eaf1fb,stroke:#3866a3,stroke-width:1.5px,color:#173252;
+%% Flujos de datos lógicos desde capacidades locales al backend
+Cam -.->|Carga de imágenes multipart/form-data HTTPS| BFF_Movil
+GPS -.->|Envío de coordenadas de ubicación geográfica HTTPS| BFF_Movil
+Bio -.->|Envío de firma criptográfica y token de autenticación HTTPS| BFF_Movil
+Push -.->|Suscripción de token de dispositivo y registro de alertas HTTPS| BFF_Movil
 
-    class UI,DB_Off,Sync canal;
-    class Cam,GPS,Bio,Push ondevice;
-    class ApiGW,BFF_Movil gateway;
+%% Definición de estilos originales
+classDef canal fill:#eef2f8,stroke:#5b6b8c,stroke-width:1.5px,color:#233047;
+classDef ondevice fill:#f4f7fb,stroke:#7c8aa8,stroke-width:1.5px,color:#2d3752;
+classDef gateway fill:#eaf1fb,stroke:#3866a3,stroke-width:1.5px,color:#173252;
+
+class UI,DB_Off,Sync canal;
+class Cam,GPS,Bio,Push ondevice;
+class ApiGW,BFF_Movil gateway;
 
 ```
 
