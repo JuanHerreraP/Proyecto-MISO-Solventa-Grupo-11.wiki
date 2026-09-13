@@ -57,6 +57,13 @@ La experiencia Web está pensada para consultar y gestionar información más ex
 
 La experiencia Mobile prioriza acciones rápidas y frecuentes, como consultar una póliza, reportar un siniestro, adjuntar evidencia o pedir ayuda. También considera el acceso a información con conectividad limitada.
 
+<img width="1038" height="432" alt="Screenshot 2026-09-13 at 12 57 03 PM" src="https://github.com/user-attachments/assets/b4dc1789-6a7d-42c5-a08a-476fa447d03b" />
+
+---
+
+<img width="1027" height="595" alt="Screenshot 2026-09-13 at 12 56 08 PM" src="https://github.com/user-attachments/assets/fa9abe44-e7a8-472f-919f-8de01994eedb" />
+
+
 ## Nota
 
 Este style tile define una dirección visual inicial para Solventa. No representa la interfaz final del producto; los componentes, contenidos y flujos podrán ajustarse con la validación de usuarios, el alcance funcional y las decisiones de implementación.
