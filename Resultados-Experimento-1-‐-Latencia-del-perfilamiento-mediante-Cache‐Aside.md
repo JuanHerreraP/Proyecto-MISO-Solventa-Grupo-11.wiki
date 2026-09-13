@@ -1,5 +1,3 @@
-# Resultados del Experimento 1 - Latencia del perfilamiento mediante Cache-Aside
-
 ## 1. Resumen del experimento
 
 El experimento busca validar el efecto del patrón **Cache-Aside** sobre la latencia del proceso de perfilamiento de riesgo de Solventa.
