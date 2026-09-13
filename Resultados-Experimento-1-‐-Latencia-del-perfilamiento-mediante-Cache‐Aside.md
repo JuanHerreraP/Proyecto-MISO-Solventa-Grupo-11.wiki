@@ -24,11 +24,13 @@ El escenario de calidad evaluado corresponde a **EC02 - Latencia**, cuyos criter
 
 ## 2. Hipótesis de diseño
 
-La hipótesis definida establece que, si Solventa utiliza el patrón **Cache-Aside** con ElastiCache Redis para reutilizar perfiles de riesgo vigentes, entonces el proceso de perfilamiento podrá disminuir la dependencia de las consultas a Open Finance y Open Data y mejorar sus tiempos de respuesta, buscando cumplir los límites establecidos por EC02 de **p95 ≤ 400 ms y p99 ≤ 800 ms**.
 
-El punto de sensibilidad evaluado corresponde a la consulta y reutilización del perfil almacenado en Redis antes de realizar llamadas a los proveedores externos.
-
----
+Elemento | Hipótesis de diseño
+-- | --
+Punto de sensibilidad | Uso del perfil almacenado en ElastiCache Redis antes de realizar nuevas consultas a Open Finance y Open Data.
+Hipótesis de diseño | Si Solventa utiliza el patrón Cache-Aside con  ElastiCache Redis para reutilizar perfiles de riesgo vigentes, entonces  el proceso de perfilamiento podrá cumplir EC02, manteniendo p95 ≤ 400 ms y p99 ≤ 800 ms, al disminuir las consultas que dependen directamente de los proveedores externos.
+Historia de arquitectura asociada | EC02 - Latencia: perfilamiento y personalización dentro del recorrido de compra del seguro de vida hipotecario.
+Nivel de incertidumbre | Alto. La arquitectura contempla el uso de caché para  reducir la dependencia de los proveedores externos, pero aún no se  cuenta con resultados experimentales que demuestren que esta decisión  permite alcanzar los percentiles definidos en EC02.
 
 ## 3. Ambiente de ejecución
 
