@@ -6,6 +6,9 @@
 
 Se definió una guía visual inicial para las experiencias Web y Mobile de Solventa. El objetivo es mantener una identidad coherente entre ambos canales, sin definir todavía pantallas finales ni flujos completos.
 
+* [Style Tile Solventa - Web](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDsm5H871f3R5rq-S9VBdUiASnXXcvVhATvI3ij24tCOfw?e=TbqOrx)
+* [Style Tile Solventa - Android](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDoGR1x0MRLTqgZyHp6w-O4AfDneE480iW-3hQA8bncgzg?e=dyUofi)
+
 ## Color
 
 Se utiliza una paleta sobria y confiable, alineada con un producto de seguros y servicios financieros. Los tonos principales transmiten seguridad y claridad, mientras que los colores de estado ayudan a comunicar acciones exitosas, alertas o errores de forma inmediata.
