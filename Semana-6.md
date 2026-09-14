@@ -46,3 +46,6 @@ Se mantienen los patrones detallados de la Semana 4 y su relación con los ASR d
 - [Patrón 7: Redundancia Multi-AZ y Autoescalado](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patr%C3%B3n-7:-Redundancia-Multi%E2%80%90AZ-y-Autoescalado)
 
 Los modelos y patrones se conservarán bajo revisión durante las siguientes iteraciones, según la evidencia obtenida de los experimentos y del desarrollo del proyecto.
+
+# 4. Video Voice Thread
+[Video entrega semana 6](https://voicethread.com/myvoice/thread/34255166/195822649)
