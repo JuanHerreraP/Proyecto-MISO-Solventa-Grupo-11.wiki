@@ -45,16 +45,16 @@ Decisiones de diseño visual - Solventa: [Style Tile - UX/UI](https://github.com
 ## 2.a Evidencias de la experimentación
 
 * [Resultados Experimento 1 - Latencia del perfilamiento mediante Cache-Aside](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-1-%E2%80%90-Latencia-del-perfilamiento-mediante-Cache%E2%80%90Aside)
-* [Resultados Experimento 2 - Redundancia Multi-AZ y Autoescalado](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-2-%E2%80%90-Escalabilidad-del-servicio-de-cotizaci%C3%B3n)
+* [Resultados Experimento 2 - Escalabilidad del servicio de cotización](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-2-%E2%80%90-Escalabilidad-del-servicio-de-cotizaci%C3%B3n)
 * [Resultados Experimento 3 - Facilidad de modificación mediante Puertos y Adaptadores](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-3-%E2%80%90-Facilidad-de-modificación-mediante-Puertos-y-Adaptadores)
 
 ## 2.b Análisis de resultados
 [Pendiente]
 
 # 3. Documento de arquitectura ajustado
-La arquitectura definida durante la Semana 5 se mantiene vigente para la Semana 6. Esto corresponde a que los experimentos realizados cumplieron con las hipótesis esperadas reforzando así nuestras decisiones arquitectónicas de semanas anteriores.
+Gran parte de la arquitectura definida durante la Semana 6 se mantiene vigente para la Semana 7. Únicamente la vista de despliegue refleja un cambio el cual corresponde a los hallazgos del experimento 2, principalmente debido a que no se cumplieron con las hipótesis esperadas obligando a este cambio en la arquitectura para cumplir con el ASR definido de picos de carga.
 
-A pesar de que no se realizaron cambios adicionales a la arquitectura. Las decisiones documentadas permanecen abiertas a refinamiento posterior, especialmente a partir de los resultados del experimento de arquitectura restante y de la implementación.
+Este cambio corresponde a un trade-off que se realiza con el fin de evitar costos desorbitados debido a la gran cantidad de VCPUs que debe escalar el sistema para hacer frente a las 50.000 peticiones por minuto, lo que nos lleva a sacrificar la latencia durante estos picos de peticiones, pero asegurando la robustez del sistema evitando pérdidas de peticiones haciendo uso de colas de mensajería.
 
 ## 3.a Vista funcional
 
