@@ -1,4 +1,9 @@
 # 1. Versión final del prototipo
+## 1.a Versión web
+* [Figma - Mockup Web](https://www.figma.com/design/WfWpJkBrdidUfZjplclpfj/Solventa-Mockups-Web?node-id=0-1&t=fRkdMYH4BLlraAoU-1)
+
+## 1.b Versión móvil
+* [Figma - Mockup Web](https://www.figma.com/design/ibu2T0pX4DMuA0j0jCf7hS/Solventa-Mockups-Mobile?node-id=0-1&t=BaJqFBDEWeYFXrC4-1)
 
 # 2. Resultados finales de experimentación
 ## 2.a Evidencias de la experimentación
