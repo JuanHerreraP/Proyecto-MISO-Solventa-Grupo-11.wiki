@@ -1,0 +1,5 @@
+- [[Semana 2 ‐ 1. Documento del alcance]]
+- [[Semana 2 ‐ 2. Hoja de trabajo]]
+- [[Semana 2 ‐ 3. Documento de estrategia de pruebas]]
+- [[Semana 2 ‐ 4. Visión de arquitectura]]
+- [[Semana 2 ‐ 5. Video consolidado]]
