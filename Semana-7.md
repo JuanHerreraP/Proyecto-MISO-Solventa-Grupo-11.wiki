@@ -20,7 +20,6 @@ Decisiones de diseño visual - Solventa: [Style Tile - UX/UI](https://github.com
 | HU24 – Onboarding técnico de socios | `08  Portal de socios` |
 | HU25 – Historial de transacciones y movimientos | `07  Panel de inicio`, `11  Mis pólizas`, `13  Pagos` |
 
-> La pantalla web se identifica como `10  Estado de siniestro (HU15, HU20)`. HU16 no se incluye porque no cuenta con una pantalla explícita en el prototipo web.
 
 ## 1.b Versión Móvil
 [Figma - Mockup Móvil](https://www.figma.com/design/ibu2T0pX4DMuA0j0jCf7hS/Solventa-Mockups-Mobile?node-id=0-1&t=BaJqFBDEWeYFXrC4-1)
@@ -40,6 +39,7 @@ Decisiones de diseño visual - Solventa: [Style Tile - UX/UI](https://github.com
 | HU22 – Renovar o cancelar póliza | `22  Renovar póliza`, `23  Renovación exitosa`, `24  Cancelar póliza`, `25  Cancelación exitosa` |
 | HU23 – Aceptar cotización, pagar, firmar y emitir | `10  Resumen de compra`, `11  Medio de pago`, `12  Pago aprobado`, `13  Pago rechazado`, `14  Firma electrónica`, `15  Póliza emitida` |
 | Transversal | `27  Perfil` y `39  Idioma y moneda` complementan la experiencia, pero no corresponden a una HU móvil específica. |
+
 # 2. Resultados finales de experimentación
 ## 2.a Evidencias de la experimentación
 * [Resultados Experimento 1 - Latencia del perfilamiento mediante Cache-Aside](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-1-%E2%80%90-Latencia-del-perfilamiento-mediante-Cache%E2%80%90Aside)
