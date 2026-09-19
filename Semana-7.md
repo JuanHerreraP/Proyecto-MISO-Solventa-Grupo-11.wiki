@@ -1,9 +1,28 @@
 # 1. Versión final del prototipo
+
+Decisiones de diseño visual - Solventa: [Style Tile - UX/UI](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Style-Tile-%E2%80%90-UX-UI)
+
 ## 1.a Versión web
 * [Figma - Mockup Web](https://www.figma.com/design/WfWpJkBrdidUfZjplclpfj/Solventa-Mockups-Web?node-id=0-1&t=fRkdMYH4BLlraAoU-1)
 
 ## 1.b Versión móvil
 * [Figma - Mockup Web](https://www.figma.com/design/ibu2T0pX4DMuA0j0jCf7hS/Solventa-Mockups-Mobile?node-id=0-1&t=BaJqFBDEWeYFXrC4-1)
+
+| HU | Relación con las pantallas en Figma |
+|---|---|
+| HU01 – Registro con verificación biométrica | `00 · Bienvenida`, `03 · Crear cuenta`, `04 · Verificación de identidad`, `05 · Registro exitoso`, `37 · Datos personales` |
+| HU02 – Ingreso biométrico | `00 · Bienvenida`, `01 · Ingreso biométrico`, `02 · Acceso con credenciales`, `38 · Seguridad y privacidad` |
+| HU03 – Cotizar un seguro | `07 · Selección de ramo`, `08 · Datos de cotización`, `09 · Resultado de cotización` |
+| HU04 – Reportar siniestro con evidencias | `28 · Reportar siniestro`, `29 · Evidencias`, `30 · Borrador offline`, `31 · Siniestro registrado`, `32 · Seguimiento` |
+| HU05 – Notificaciones push | `06 · Inicio`, `26 · Notificaciones`, `38 · Seguridad y privacidad` |
+| HU06 – Buscar prestadores y solicitar asistencia | `33 · Prestadores cercanos`, `34 · Detalle de prestador`, `35 · Asistencia activa`, `36 · Asistencia cancelada` |
+| HU07 – Billetera de pólizas | `06 · Inicio`, `16 · Billetera digital`, `18 · Detalle de póliza`, `19 · Certificado digital`, `20 · Historial de póliza` |
+| HU08 – Billetera offline y sincronización | `06 · Inicio`, `17 · Billetera offline`, `38 · Seguridad y privacidad` |
+| HU09 – Consultar detalle de póliza | `18 · Detalle de póliza`, `19 · Certificado digital`, `20 · Historial de póliza` |
+| HU21 – Pagar prima pendiente | `21 · Prima pendiente` y reutilización del flujo de pago de las pantallas `11–13` |
+| HU22 – Renovar o cancelar póliza | `22 · Renovar póliza`, `23 · Renovación exitosa`, `24 · Cancelar póliza`, `25 · Cancelación exitosa` |
+| HU23 – Aceptar cotización, pagar, firmar y emitir | `10 · Resumen de compra`, `11 · Medio de pago`, `12 · Pago aprobado`, `13 · Pago rechazado`, `14 · Firma electrónica`, `15 · Póliza emitida` |
+| Transversal | `27 · Perfil` y `39 · Idioma y moneda` complementan la experiencia, pero no corresponden a una HU móvil específica. |
 
 # 2. Resultados finales de experimentación
 ## 2.a Evidencias de la experimentación
