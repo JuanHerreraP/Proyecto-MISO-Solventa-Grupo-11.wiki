@@ -12,7 +12,7 @@ Decisiones de diseño visual - Solventa: [Style Tile - UX/UI](https://github.com
 | HU12 – Generación y envío de la póliza | `06  Póliza emitida` |
 | HU13 – Procesamiento del recaudo inicial | `05  Pago y firma`, `13  Pagos` |
 | HU14 – Firma electrónica del contrato | `05  Pago y firma` |
-| HU15 – Desembolso automatizado de indemnizaciones | `10  Estado de siniestro`, que muestra la etapa de desembolso |
+| HU15 – Desembolso automatizado de indemnizaciones | `10  Estado de siniestro` |
 | HU17 – Renovación automática de pólizas | `11  Mis pólizas`, `12  Gestionar póliza` |
 | HU18 – Gestión de cancelación de póliza | `11  Mis pólizas`, `12  Gestionar póliza` |
 | HU19 – Registro, onboarding y autenticación | `00  Inicio de sesión`, `01  Crear cuenta`, `02  Consentimiento`, `14  Perfil y preferencias` |
@@ -35,10 +35,10 @@ Decisiones de diseño visual - Solventa: [Style Tile - UX/UI](https://github.com
 | HU07 – Billetera de pólizas | `06  Inicio`, `16  Billetera digital`, `18  Detalle de póliza`, `19  Certificado digital`, `20  Historial de póliza` |
 | HU08 – Billetera offline y sincronización | `06  Inicio`, `17  Billetera offline`, `38  Seguridad y privacidad` |
 | HU09 – Consultar detalle de póliza | `18  Detalle de póliza`, `19  Certificado digital`, `20  Historial de póliza` |
-| HU21 – Pagar prima pendiente | `21  Prima pendiente` y reutilización del flujo de pago de las pantallas `11–13` |
+| HU21 – Pagar prima pendiente | `21  Prima pendiente`, `11  Medio de pago`, `12  Pago aprobado`, `13  Pago rechazado` |
 | HU22 – Renovar o cancelar póliza | `22  Renovar póliza`, `23  Renovación exitosa`, `24  Cancelar póliza`, `25  Cancelación exitosa` |
 | HU23 – Aceptar cotización, pagar, firmar y emitir | `10  Resumen de compra`, `11  Medio de pago`, `12  Pago aprobado`, `13  Pago rechazado`, `14  Firma electrónica`, `15  Póliza emitida` |
-| Transversal | `27  Perfil` y `39  Idioma y moneda` complementan la experiencia, pero no corresponden a una HU móvil específica. |
+| Transversal | `27  Perfil` y `39  Idioma y moneda`  |
 
 # 2. Resultados finales de experimentación
 ## 2.a Evidencias de la experimentación
