@@ -1,12 +1,3 @@
-# Reporte de Experimento de Capacidad y Escalabilidad: EC03
-
-**Fecha:** 19 de septiembre de 2026  
-**Proyecto:** Sistema de Cotización y Perfilamiento  
-**Autor:** Juan Esteban Herrera Polania  
-**Estado:** No Exitoso (Límite de Capacidad Alcanzado) — *Requiere Rediseño Arquitectónico*
-
----
-
 ## 1. Objetivo del Experimento
 Validar si la arquitectura actual basada en contenedores desplegados en **AWS ECS Fargate** puede soportar una rampa de carga masiva correspondiente al objetivo del experimento **EC03**:
 
