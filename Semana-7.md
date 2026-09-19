@@ -45,10 +45,11 @@ Decisiones de diseño visual - Solventa: [Style Tile - UX/UI](https://github.com
 ## 2.a Evidencias de la experimentación
 
 * [Resultados Experimento 1 - Latencia del perfilamiento mediante Cache-Aside](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-1-%E2%80%90-Latencia-del-perfilamiento-mediante-Cache%E2%80%90Aside)
-* [Resultados Experimento 2 - Redundancia Multi-AZ y Autoescalado](pendiente)
+* [Resultados Experimento 2 - Redundancia Multi-AZ y Autoescalado]
 * [Resultados Experimento 3 - Facilidad de modificación mediante Puertos y Adaptadores](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-3-%E2%80%90-Facilidad-de-modificación-mediante-Puertos-y-Adaptadores)
 
 ## 2.b Análisis de resultados
+[Pendiente]
 
 # 3. Documento de arquitectura ajustado
 La arquitectura definida durante la Semana 5 se mantiene vigente para la Semana 6. Esto corresponde a que los experimentos realizados cumplieron con las hipótesis esperadas reforzando así nuestras decisiones arquitectónicas de semanas anteriores.
