@@ -38,7 +38,7 @@ Decisiones de diseño visual - Solventa: [Style Tile - UX/UI](https://github.com
 | HU21 – Pagar prima pendiente | `21  Prima pendiente`, `11  Medio de pago`, `12  Pago aprobado`, `13  Pago rechazado` |
 | HU22 – Renovar o cancelar póliza | `22  Renovar póliza`, `23  Renovación exitosa`, `24  Cancelar póliza`, `25  Cancelación exitosa` |
 | HU23 – Aceptar cotización, pagar, firmar y emitir | `10  Resumen de compra`, `11  Medio de pago`, `12  Pago aprobado`, `13  Pago rechazado`, `14  Firma electrónica`, `15  Póliza emitida` |
-| Transversal | `27  Perfil` y `39  Idioma y moneda`  |
+| Transversal | `27  Perfil`, `39  Idioma y moneda`  |
 
 # 2. Resultados finales de experimentación
 ## 2.a Evidencias de la experimentación
