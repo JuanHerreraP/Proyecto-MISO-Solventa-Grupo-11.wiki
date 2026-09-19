@@ -3,7 +3,7 @@ Validar si la arquitectura actual basada en contenedores desplegados en **AWS EC
 
 * **Throughput Objetivo:** 50,000 peticiones/minuto (~834 req/s).
 * **Criterio de Latencia:** p95 $\le 1.0$ segundo en respuestas exitosas.
-* **Criterio de Escalabilidad:** Autoescalado dinámico de tareas ($\le 60$s) hasta un máximo de 20 tareas.
+* **Criterio de Escalabilidad:** Autoescalado dinámico de tareas hasta un máximo de 10 tareas.
 * **Tolerancia a Errores:** `http_req_failed < 1%`.
 
 ---
@@ -18,11 +18,11 @@ Validar si la arquitectura actual basada en contenedores desplegados en **AWS EC
   * `open-data` (`:8002`)
 * **Infraestructura:**
   * **AWS ECS Fargate:** Asignación inicial de 1 vCPU / 2 GB RAM por tarea.
-  * **Application Load Balancer (ALB):** Integrado con ECS Target Group para balanceo dinámico en capa 7.
-  * **Auto Scaling:** Política basada en Target Tracking sobre el promedio de uso de CPU (`ECSServiceAverageCPUUtilization` al 60%).
+  * **Application Load Balancer (ALB):** Integrado con ECS Target Group para balanceo dinámico.
+  * **Auto Scaling:** Política basada en número de peticiones por destino (`ALBRequestCountPerTarget` de 25).
 * **Stack de Aplicación:**
   * Framework: **FastAPI**
-  * Servidor ASGI: **Uvicorn** (`--workers 2`, `--backlog 4096`)
+  * Servidor ASGI: **Uvicorn** (`--workers 2`, `--backlog 2048`)
   * Cliente HTTP Interno: **`httpx.AsyncClient`** persistente con reutilización de pool de sockets TCP.
 
 ### 2.2. Herramienta de Pruebas de Carga
