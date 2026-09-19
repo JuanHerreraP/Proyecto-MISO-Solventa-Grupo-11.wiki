@@ -53,12 +53,14 @@ La estrategia de experimentación de Solventa permitió evaluar empíricamente l
 . Las pruebas demostraron que los patrones de diseño aplicados en los Experimentos 1 y 3 cumplieron con los escenarios de calidad previstos
 . Por el contrario, el Experimento 2 identificó limitaciones en el empaquetamiento inicial de los servicios, lo que motivó un ajuste en la topología de despliegue y en la integración de componentes
 
-**1. Experimento 1:** Latencia del perfilamiento mediante Cache-Aside (EC02) Evaluó el uso de Amazon ElastiCache Redis para almacenar perfiles de riesgo y evitar llamadas síncronas repetidas a fuentes externas de Open Finance y Open Data
-. Los resultados en el escenario de Cache Hit confirmaron la hipótesis al mantener de forma consistente la latencia dentro del criterio EC02 (p95 ≤ 400 ms y p99 ≤ 800 ms) en todas las ejecuciones
-**2. Experimento 2:** Escalabilidad del servicio de cotización (EC03) Buscó validar si la infraestructura en AWS ECS Fargate soportaba picos de carga de 50.000 cotizaciones/minuto
-. La co-ubicación de múltiples microservicios dentro de una misma definición de tarea (Task Definition) generó cuellos de botella de procesamiento bajo alta concurrencia, impidiendo sostener el throughput y la latencia exigidos por el ASR. Ante este hallazgo, se rediseñó la arquitectura de despliegue para incorporar colas de mensajería (Amazon SQS) para gestionar el flujo asíncrono entre la cotización y el perfilamiento
-**3. Experimento 3:** Facilidad de modificación mediante Puertos y Adaptadores (EC06) Evaluó el aislamiento arquitectónico al sustituir el proveedor de verificación de identidad (KYC)
-. Se logró alternar entre dos proveedores distintos mediante la configuración de variables de entorno sin modificar el servicio consumidor ni la interfaz del puerto, superando con éxito el 100% de la suite de regresión y confirmando el cumplimiento de EC06
+**Experimento 1:** Latencia del perfilamiento mediante Cache-Aside (EC02) Evaluó el uso de Amazon ElastiCache Redis para almacenar perfiles de riesgo y evitar llamadas síncronas repetidas a fuentes externas de Open Finance y Open Data
+. Los resultados en el escenario de Cache Hit confirmaron la hipótesis al mantener de forma consistente la latencia dentro del criterio EC02 (p95 ≤ 400 ms y p99 ≤ 800 ms) en todas las ejecuciones.
+
+**Experimento 2:** Escalabilidad del servicio de cotización (EC03) Buscó validar si la infraestructura en AWS ECS Fargate soportaba picos de carga de 50.000 cotizaciones/minuto
+. La co-ubicación de múltiples microservicios dentro de una misma definición de tarea (Task Definition) generó cuellos de botella de procesamiento bajo alta concurrencia, impidiendo sostener el throughput y la latencia exigidos por el ASR. Ante este hallazgo, se rediseñó la arquitectura de despliegue para incorporar colas de mensajería (Amazon SQS) para gestionar el flujo asíncrono entre la cotización y el perfilamiento.
+
+**Experimento 3:** Facilidad de modificación mediante Puertos y Adaptadores (EC06) Evaluó el aislamiento arquitectónico al sustituir el proveedor de verificación de identidad (KYC)
+. Se logró alternar entre dos proveedores distintos mediante la configuración de variables de entorno sin modificar el servicio consumidor ni la interfaz del puerto, superando con éxito el 100% de la suite de regresión y confirmando el cumplimiento de EC06.
 
 # 3. Documento de arquitectura ajustado
 Gran parte de la arquitectura definida durante la Semana 6 se mantiene vigente para la Semana 7. Únicamente la vista de despliegue refleja un cambio el cual corresponde a los hallazgos del experimento 2, principalmente debido a que no se cumplieron con las hipótesis esperadas obligando a este cambio en la arquitectura para cumplir con el ASR definido de picos de carga.
