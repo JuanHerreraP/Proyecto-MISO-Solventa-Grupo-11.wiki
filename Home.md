@@ -25,3 +25,6 @@ Cada sección agrupa los documentos, análisis y evidencias correspondientes a l
 
 ## Semana 6
 - [Semana 6](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-6)
+
+## Semana 7
+- [Semana 7](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-7)
