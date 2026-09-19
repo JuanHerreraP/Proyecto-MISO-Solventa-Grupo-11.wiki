@@ -1,5 +1,5 @@
 ## 1. Objetivo del Experimento
-Validar si la arquitectura actual basada en contenedores desplegados en **AWS ECS Fargate** puede soportar una rampa de carga masiva correspondiente al objetivo del experimento **EC03**:
+Validar si la arquitectura actual basada en contenedores desplegados en **AWS ECS Fargate** puede soportar una rampa de carga masiva correspondiente al objetivo del ASR **EC03**:
 
 * **Throughput Objetivo:** 50,000 peticiones/minuto (~834 req/s).
 * **Criterio de Latencia:** p95 $\le 1.0$ segundo en respuestas exitosas.
