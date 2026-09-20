@@ -114,3 +114,4 @@ Los modelos y patrones se conservarán bajo revisión durante las siguientes ite
 - [Video Semana 4](https://voicethread.com/myvoice/thread/34186424/195344130)
 - [Video Semana 5](https://voicethread.com/myvoice/thread/34225634/195603264)
 - [Video Semana 6](https://voicethread.com/myvoice/thread/34255166/195822649)
+- [Video Semana 7](https://voicethread.com/myvoice/thread/34405086/196392793)
