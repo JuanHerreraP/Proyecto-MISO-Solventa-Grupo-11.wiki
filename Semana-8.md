@@ -32,3 +32,11 @@ Los experimentos de arquitectura se diseñaron para validar las principales deci
 * [Resultados Experimento 1 - Latencia del perfilamiento mediante Cache-Aside](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-1-%E2%80%90-Latencia-del-perfilamiento-mediante-Cache%E2%80%90Aside)
 * [Resultados Experimento 2 - Escalabilidad del servicio de cotización](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-2-%E2%80%90-Escalabilidad-del-servicio-de-cotizaci%C3%B3n)
 * [Resultados Experimento 3 - Facilidad de modificación mediante Puertos y Adaptadores](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-3-%E2%80%90-Facilidad-de-modificación-mediante-Puertos-y-Adaptadores)
+
+# 2. Historias de Usuario - Sprint 1
+
+El Sprint 1 del Proyecto Final tiene las historias de usuario y actividades de arquitectura priorizadas para iniciar el desarrollo de Solventa. Estas incluyen funcionalidades de onboarding, autenticación, perfilamiento de riesgo, incorporación de socios y los ASR asociados.
+
+Las historias están detalladas, estimadas y organizadas en el tablero de Jira del proyecto:
+# 4. Versión inicial del plan de trabajo
+[Sprint 1](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?jql=labels%20IN%20%28ASR%2C%20Seleccionado%29)
