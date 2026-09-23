@@ -37,6 +37,4 @@ Los experimentos de arquitectura se diseñaron para validar las principales deci
 
 El Sprint 1 del Proyecto Final tiene las historias de usuario y actividades de arquitectura priorizadas para iniciar el desarrollo de Solventa. Estas incluyen funcionalidades de onboarding, autenticación, perfilamiento de riesgo, incorporación de socios y los ASR asociados.
 
-Las historias están detalladas, estimadas y organizadas en el tablero de Jira del proyecto:
-# 4. Versión inicial del plan de trabajo
-[Sprint 1](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?jql=labels%20IN%20%28ASR%2C%20Seleccionado%29)
+Las historias están detalladas, estimadas y organizadas en el [tablero de Jira](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?jql=labels%20IN%20%28ASR%2C%20Seleccionado%29) del proyecto.
