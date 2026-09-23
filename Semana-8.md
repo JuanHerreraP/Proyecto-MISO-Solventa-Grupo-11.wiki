@@ -26,3 +26,9 @@ Los patrones de diseño definen las soluciones estructurales utilizadas en Solve
 - [Patrón 7: Redundancia Multi-AZ y Autoescalado](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patr%C3%B3n-7:-Redundancia-Multi%E2%80%90AZ-y-Autoescalado)
 
 ## 1.c Experimentos de Arquitectura
+
+Los experimentos de arquitectura se diseñaron para validar las principales decisiones técnicas de Solventa mediante evidencia observable. En conjunto, evalúan el comportamiento del caché, la capacidad de respuesta ante picos de carga y la facilidad de integración con proveedores externos mediante el patrón de Puertos y Adaptadores.
+
+* [Resultados Experimento 1 - Latencia del perfilamiento mediante Cache-Aside](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-1-%E2%80%90-Latencia-del-perfilamiento-mediante-Cache%E2%80%90Aside)
+* [Resultados Experimento 2 - Escalabilidad del servicio de cotización](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-2-%E2%80%90-Escalabilidad-del-servicio-de-cotizaci%C3%B3n)
+* [Resultados Experimento 3 - Facilidad de modificación mediante Puertos y Adaptadores](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Resultados-Experimento-3-%E2%80%90-Facilidad-de-modificación-mediante-Puertos-y-Adaptadores)
