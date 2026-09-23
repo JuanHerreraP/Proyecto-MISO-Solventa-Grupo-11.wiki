@@ -42,6 +42,7 @@ Las historias están detalladas, estimadas y organizadas en el [tablero de Jira]
 # 3. Mockup Final Web/Móvil
 Esta sección presenta la versión final de los prototipos web y móvil de Solventa, junto con la documentación técnica y la guía de usuario que explican su estructura, funcionamiento y navegación.
 
+## 3.a Prototipo Final
 - **Style Tile – UX/UI:** define la identidad visual de Solventa, incluyendo colores, tipografías, iconografía, botones, campos y otros elementos reutilizables de la interfaz.  
   [Style Tile – UX/UI](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Style-Tile-%E2%80%90-UX-UI)
 
@@ -50,6 +51,10 @@ Esta sección presenta la versión final de los prototipos web y móvil de Solve
 
 - **Mockup móvil:** presenta el prototipo final de la aplicación Android, incluyendo la navegación móvil y los flujos principales para los clientes.  
   [Mockup Móvil en Figma](https://www.figma.com/design/ibu2T0pX4DMuA0j0jCf7hS/Solventa-Mockups-Mobile?node-id=0-1&t=BaJqFBDEWeYFXrC4-1)
+
+## 3.b Documentación Técnica
+
+## 3.c Guía de Usuario
 
 # 4. Lecciones Aprendidas
 
