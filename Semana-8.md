@@ -50,3 +50,17 @@ Esta sección presenta la versión final de los prototipos web y móvil de Solve
 
 - **Mockup móvil:** presenta el prototipo final de la aplicación Android, incluyendo la navegación móvil y los flujos principales para los clientes.  
   [Ver Mockup Móvil en Figma](https://www.figma.com/design/ibu2T0pX4DMuA0j0jCf7hS/Solventa-Mockups-Mobile?node-id=0-1&t=BaJqFBDEWeYFXrC4-1)
+
+# 4. Lecciones Aprendidas
+
+
+# 5. Plan de Trabajo y Tablero
+* [Plan de Trabajo](https://github.com/users/JuanHerreraP/projects/2)
+* [Tablero](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?epics=visible&jql=type%20%3D%20Story%20AND%20labels%20%3D%20Seleccionado)
+
+# 6. Showcase
+- [Video Semana 4](https://voicethread.com/myvoice/thread/34186424/195344130)
+- [Video Semana 5](https://voicethread.com/myvoice/thread/34225634/195603264)
+- [Video Semana 6](https://voicethread.com/myvoice/thread/34255166/195822649)
+- [Video Semana 7](https://voicethread.com/myvoice/thread/34405086/196392793)
+- [PENDIENTE - Video Semana 8]()
