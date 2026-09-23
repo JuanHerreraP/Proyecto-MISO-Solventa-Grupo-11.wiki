@@ -103,8 +103,7 @@ Los modelos y patrones se conservarán bajo revisión durante las siguientes ite
 
 
 # 4. Versión inicial del plan de trabajo
-## 4.a Versión inicial del plan de trabajo para los sprints 1, 2 y 3
-## 4.b Versión inicial del detalle de historias de usuario
+[Backlog Solventa](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?jql=labels%20IN%20%28ASR%2C%20Seleccionado%29)
 
 # 5. Plan de Trabajo y Tablero
 * [Plan de Trabajo](https://github.com/users/JuanHerreraP/projects/2)
