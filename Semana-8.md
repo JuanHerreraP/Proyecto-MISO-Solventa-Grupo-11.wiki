@@ -54,7 +54,7 @@ Esta sección presenta la versión final de los prototipos web y móvil de Solve
 
 ## 3.b Documentación Técnica
 
-La documentación técnica tiene cómo están organizados los prototipos web y móvil de Solventa, qué elementos comparten y cómo se estructuran sus pantallas y flujos de navegación.
+La [documentación técnica](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Documentación-Técnica) tiene cómo están organizados los prototipos web y móvil de Solventa, qué elementos comparten y cómo se estructuran sus pantallas y flujos de navegación.
 
 ## 3.c Guía de Usuario
 
