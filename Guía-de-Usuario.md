@@ -107,3 +107,50 @@ Para reportar un siniestro:
 
 La pantalla de seguimiento muestra el número del caso y las etapas del proceso: reporte recibido, validación, control, aprobación y desembolso.
 
+## 1.8 Perfil y preferencias
+
+Desde **Perfil** se puede consultar y actualizar:
+
+- Nombre.
+- Correo electrónico.
+- Teléfono.
+- Idioma y formato regional.
+- Preferencia de alto contraste.
+
+## 1.9 Portal de socios
+
+El portal de socios permite administrar las credenciales utilizadas para integrar otros sistemas con las APIs autorizadas de Solventa.
+
+El socio puede:
+
+1. Registrar el nombre de su aplicación.
+2. Seleccionar el ambiente.
+3. Definir los alcances autorizados.
+4. Generar las credenciales de acceso.
+5. Consultar los tokens activos.
+6. Revocar un token cuando ya no deba utilizarse.
+
+El secreto generado debe guardarse en el momento de su creación, ya que después no se muestra completo.
+
+---
+
+# 2. Guía del prototipo móvil
+
+El prototipo móvil está orientado a acciones rápidas del cliente asegurado. Su navegación principal se realiza mediante las opciones **Inicio**, **Pólizas**, **Siniestros** y **Perfil**, ubicadas en la barra inferior.
+
+## 2.1 Registro e ingreso
+
+Desde la pantalla de bienvenida se puede ingresar o crear una cuenta.
+
+Para registrarse:
+
+1. Selecciona **Crear una cuenta**.
+2. Completa los datos personales y de contacto.
+3. Crea una contraseña.
+4. Acepta los términos, la política de privacidad y el tratamiento de datos.
+5. Selecciona **Continuar**.
+6. Realiza la prueba de vida para verificar la identidad.
+7. Al terminar, selecciona **Ir al inicio** o **Ingresar con biometría**.
+
+Para ingresar posteriormente se puede utilizar la huella o seleccionar **Usar correo y contraseña**.
+
