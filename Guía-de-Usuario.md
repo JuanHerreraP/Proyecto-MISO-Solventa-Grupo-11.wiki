@@ -44,3 +44,28 @@ Después del registro, Solventa presenta la información que requiere autorizaci
 
 La autorización puede retirarse posteriormente desde el perfil del usuario.
 
+## 1.3 Cotización, pago y firma
+
+En la pantalla de cotización se presentan los planes disponibles, sus valores y coberturas.
+
+1. Compara los planes Básico, Recomendado y Amplio.
+2. Selecciona el plan deseado.
+3. Presiona **Aceptar cotización**.
+4. Selecciona el método de pago.
+5. Revisa y acepta la autorización de firma electrónica.
+6. Selecciona **Firmar y emitir póliza**.
+
+Cuando el proceso termina, se muestra el número de la póliza, la fecha de emisión y el valor de la prima. Desde esta pantalla se puede descargar el documento o ingresar al panel principal.
+
+## 1.4 Panel principal
+
+El panel muestra un resumen de la cuenta del usuario:
+
+- Póliza activa.
+- Próximo pago.
+- Siniestros abiertos.
+- Historial reciente.
+- Acciones rápidas.
+
+Desde las acciones rápidas se puede reportar un siniestro, consultar su estado o iniciar una nueva cotización.
+
