@@ -229,3 +229,83 @@ Cuando una póliza tiene un pago pendiente:
 
 También es posible regresar al detalle de la póliza.
 
+## 2.8 Renovación y cancelación
+
+Para renovar una póliza:
+
+1. Revisa la nueva vigencia, las coberturas y la prima.
+2. Selecciona **Confirmar y pagar**.
+3. Consulta la confirmación de la renovación.
+
+Para cancelar una póliza:
+
+1. Revisa las consecuencias de la cancelación.
+2. Selecciona el motivo.
+3. Consulta el saldo estimado a favor.
+4. Selecciona **Confirmar cancelación**.
+
+Si el usuario cambia de decisión, puede seleccionar **Conservar mi póliza**.
+
+## 2.9 Reportar un siniestro
+
+Para reportar un siniestro:
+
+1. Selecciona **Reportar siniestro**.
+2. Elige la póliza afectada.
+3. Registra la fecha, el tipo y la descripción del evento.
+4. Selecciona **Agregar evidencias**.
+5. Toma una foto, graba un video o selecciona un archivo.
+6. Selecciona **Enviar reporte**.
+
+Si no hay conexión, se puede seleccionar **Guardar borrador offline**. Los datos y las evidencias permanecerán guardados en el dispositivo hasta que sea posible enviarlos.
+
+Después del envío, se muestra el número del caso y la opción **Ver seguimiento**.
+
+## 2.10 Seguimiento del siniestro
+
+La pantalla de seguimiento presenta:
+
+- Número del caso.
+- Estado actual.
+- Póliza relacionada.
+- Porcentaje de avance.
+- Etapas completadas.
+- Próxima actividad del proceso.
+
+Los cambios importantes también se comunican mediante notificaciones.
+
+## 2.11 Solicitar asistencia
+
+Para solicitar asistencia:
+
+1. Ingresa a **Pedir asistencia**.
+2. Consulta los prestadores cercanos.
+3. Selecciona **Ver prestador**.
+4. Revisa el servicio, el horario y el tiempo estimado.
+5. Selecciona **Solicitar asistencia**.
+
+Durante la atención se muestra el estado del prestador y el tiempo estimado de llegada. También se puede contactar al prestador o cancelar la solicitud.
+
+## 2.12 Notificaciones
+
+La sección **Notificaciones** reúne novedades relacionadas con:
+
+- Estado de los siniestros.
+- Vencimiento de pólizas.
+- Movimientos de pago.
+
+Las notificaciones permanecen disponibles dentro de la aplicación.
+
+## 2.13 Perfil y configuración
+
+Desde **Perfil** se puede acceder a:
+
+- Datos personales.
+- Seguridad y privacidad.
+- Idioma y moneda.
+- Preferencias de notificaciones.
+- Cierre de sesión y eliminación de datos locales.
+
+En **Seguridad y privacidad** se puede administrar el ingreso biométrico, la visualización de datos sensibles, las notificaciones push y las copias guardadas en el dispositivo.
+
+En **Idioma y moneda** se puede seleccionar el idioma, el país o región y la moneda de visualización. Este cambio no modifica la moneda contractual de las pólizas.
