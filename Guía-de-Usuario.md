@@ -69,3 +69,41 @@ El panel muestra un resumen de la cuenta del usuario:
 
 Desde las acciones rápidas se puede reportar un siniestro, consultar su estado o iniciar una nueva cotización.
 
+## 1.5 Administración de pólizas
+
+Desde **Mis pólizas** se puede consultar:
+
+- Número y estado de la póliza.
+- Saldo asegurado.
+- Prima mensual.
+- Vigencia.
+- Beneficiario.
+- Coberturas incluidas.
+
+La opción **Gestionar renovación o cancelación** permite consultar el estado de la renovación automática o solicitar la cancelación indicando el motivo.
+
+## 1.6 Pagos
+
+La sección **Pagos** permite consultar:
+
+- Método de pago registrado.
+- Próximo cobro.
+- Historial de pagos.
+- Valor y estado de cada transacción.
+- Comprobantes disponibles.
+
+También incluye la opción para actualizar el método de pago.
+
+## 1.7 Reporte y seguimiento de siniestros
+
+Para reportar un siniestro:
+
+1. Ingresa a **Siniestros**.
+2. Selecciona la póliza relacionada.
+3. Indica el tipo de siniestro, la fecha y la ciudad.
+4. Describe lo ocurrido.
+5. Adjunta la evidencia disponible.
+6. Selecciona **Enviar reporte**.
+
+La pantalla de seguimiento muestra el número del caso y las etapas del proceso: reporte recibido, validación, control, aprobación y desembolso.
+
