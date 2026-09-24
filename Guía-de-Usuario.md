@@ -154,3 +154,78 @@ Para registrarse:
 
 Para ingresar posteriormente se puede utilizar la huella o seleccionar **Usar correo y contraseña**.
 
+## 2.2 Pantalla de inicio
+
+La pantalla de inicio presenta:
+
+- Cantidad de pólizas activas.
+- Estado de actualización de la información.
+- Acceso para cotizar un nuevo seguro.
+- Reporte de siniestros.
+- Consulta de coberturas.
+- Solicitud de asistencia.
+- Notificaciones.
+- Disponibilidad de datos sin conexión.
+
+## 2.3 Cotizar un seguro
+
+Para realizar una cotización:
+
+1. Selecciona **Cotizar un nuevo seguro**.
+2. Elige qué deseas proteger.
+3. Completa los datos solicitados.
+4. Selecciona **Calcular cotización**.
+5. Revisa el valor, la vigencia y las coberturas.
+6. Selecciona **Aceptar y continuar**.
+
+La cotización también permite regresar y crear una nueva solicitud.
+
+## 2.4 Comprar una póliza
+
+Después de aceptar la cotización:
+
+1. Revisa el resumen de la compra.
+2. Selecciona **Ir al pago**.
+3. Escoge el medio de pago.
+4. Confirma la transacción.
+5. Si el pago es aprobado, continúa con la firma.
+6. Revisa el contrato.
+7. Ingresa el código de verificación.
+8. Selecciona **Aceptar y firmar**.
+
+Cuando el proceso termina, la póliza queda disponible en la billetera digital.
+
+Si el pago es rechazado, el prototipo permite reintentarlo o regresar al inicio.
+
+## 2.5 Billetera y consulta de pólizas
+
+Desde **Pólizas** se pueden consultar las pólizas vigentes y vencidas.
+
+Al seleccionar una póliza se muestra:
+
+- Número de póliza.
+- Vigencia.
+- Coberturas.
+- Exclusiones principales.
+- Certificado digital.
+- Historial de movimientos.
+- Opciones de renovación y cancelación.
+
+El certificado digital puede consultarse y compartirse. La pantalla también presenta un código QR para verificar la vigencia y autenticidad de la póliza.
+
+## 2.6 Uso sin conexión
+
+Cuando no hay conexión, la billetera muestra las copias guardadas en el dispositivo e indica la fecha de la última actualización.
+
+La aplicación informa cuándo los datos están desactualizados y señala que la sincronización se realizará automáticamente cuando se recupere la conexión.
+
+## 2.7 Pago de una prima pendiente
+
+Cuando una póliza tiene un pago pendiente:
+
+1. Revisa el valor y la fecha límite.
+2. Selecciona **Seleccionar medio de pago**.
+3. Continúa con el flujo de pago.
+
+También es posible regresar al detalle de la póliza.
+
