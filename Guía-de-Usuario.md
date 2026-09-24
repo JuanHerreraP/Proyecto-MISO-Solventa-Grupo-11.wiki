@@ -9,7 +9,7 @@ Los prototipos son una representación interactiva realizada en Figma. Los boton
 ## Acceso a los prototipos
 
 - [Mockup Web](https://www.figma.com/design/WfWpJkBrdidUfZjplclpfj/Solventa-Mockups-Web?node-id=0-1&t=fRkdMYH4BLlraAoU-1)
-- [ockup Móvil](https://www.figma.com/design/ibu2T0pX4DMuA0j0jCf7hS/Solventa-Mockups-Mobile?node-id=0-1&t=BaJqFBDEWeYFXrC4-1)
+- [Mockup Móvil](https://www.figma.com/design/ibu2T0pX4DMuA0j0jCf7hS/Solventa-Mockups-Mobile?node-id=0-1&t=BaJqFBDEWeYFXrC4-1)
 
 ---
 
