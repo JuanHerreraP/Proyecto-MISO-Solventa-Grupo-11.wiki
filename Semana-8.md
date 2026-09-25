@@ -62,6 +62,10 @@ La guía de usuario explica de forma clara cómo navegar y utilizar las principa
 
 # 4. Lecciones Aprendidas
 
+A continuación presentamos tres aprendizajes del proyecto relacionados con la escalabilidad, los experimentos de arquitectura y la coordinación del equipo.
+
+- [PDF de lecciones aprendidas](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQBYnWe6cofCQKWzyK83hCIaAa4TLcxcmia51buVI71YPA8?e=NjFpo3)
+- [Video de sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/f_parrav_uniandes_edu_co/IQCQyCP7k8iiQomHJGVs9Y2XARa-4tv1Y5LsuUv-KQ0stdE?e=ZbEZjC)
 
 # 5. Plan de Trabajo y Tablero
 * [Plan de Trabajo](https://github.com/users/JuanHerreraP/projects/2)
