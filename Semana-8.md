@@ -81,4 +81,4 @@ A continuación presentamos tres aprendizajes del proyecto relacionados con la e
 - [Video Semana 5](https://voicethread.com/myvoice/thread/34225634/195603264)
 - [Video Semana 6](https://voicethread.com/myvoice/thread/34255166/195822649)
 - [Video Semana 7](https://voicethread.com/myvoice/thread/34405086/196392793)
-- [PENDIENTE - Video Semana 8]()
+- [Video Semana 8](https://voicethread.com/myvoice/thread/34445874/196657942)
