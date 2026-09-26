@@ -6,7 +6,7 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 
 - Ana María Solano
 - Harold Virgüez
-- Juan Herrera
+- Juan Sebastian Herrera
 - Fernando Parra
 
 ## [[Semana 1]]
