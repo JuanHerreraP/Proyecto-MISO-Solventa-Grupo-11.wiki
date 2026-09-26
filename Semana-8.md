@@ -60,20 +60,20 @@ La [documentación técnica](https://github.com/JuanHerreraP/Proyecto-MISO-Solve
 
 La [guía de usuario](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Guía-de-Usuario) explica de forma clara cómo navegar y utilizar las principales funcionalidades de los prototipos web y móvil de Solventa.
 
-# 4. Lecciones Aprendidas
+# 4. Estrategia de pruebas 
+
+La [estrategia pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDIvkKzJb-WSbHKIotKOaBMASUZ3S9qYnZHLK9lCSleQwY?e=qFZmt3) define cómo se validará la calidad de Solventa, incluyendo el alcance, los tipos de prueba y los componentes a evaluar.
+
+# 5. Lecciones Aprendidas
 
 A continuación presentamos tres aprendizajes del proyecto relacionados con la escalabilidad, los experimentos de arquitectura y la coordinación del equipo.
 
 - [PDF de lecciones aprendidas](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQBYnWe6cofCQKWzyK83hCIaAa4TLcxcmia51buVI71YPA8?e=NjFpo3)
 - [Video de sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/f_parrav_uniandes_edu_co/IQCQyCP7k8iiQomHJGVs9Y2XARa-4tv1Y5LsuUv-KQ0stdE?e=ZbEZjC)
 
-# 5. Plan de Trabajo y Tablero
+# 6. Plan de Trabajo y Tablero
 * [Plan de Trabajo](https://github.com/users/JuanHerreraP/projects/2)
 * [Tablero](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?epics=visible&jql=type%20%3D%20Story%20AND%20labels%20%3D%20Seleccionado)
-
-# 6. Estrategia de pruebas 
-
-[Estrategia-Pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDIvkKzJb-WSbHKIotKOaBMASUZ3S9qYnZHLK9lCSleQwY?e=qFZmt3)
 
 # 7. Showcase
 
