@@ -1,21 +1,42 @@
 # Proyecto Solventa
 
-Bienvenido a la Wiki del Proyecto Solventa. Este espacio centraliza la documentación y los entregables desarrollados durante el proyecto, organizados por semana para facilitar su consulta, seguimiento y revisión.
+Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentación y los entregables desarrollados durante el proyecto, organizados por semana.
 
-Cada sección agrupa los documentos, análisis y evidencias correspondientes a las actividades realizadas durante la semana, permitiendo mantener un registro estructurado de la evolución y los avances del proyecto.
+## Integrantes
+
+- Ana María Solano
+- Harold Virgüez
+- Juan Herrera
+- Fernando Parra
 
 ## [[Semana 1]]
 
-## [Semana 2](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-2)
+Definimos el punto de partida del proyecto: épicas e historias de usuario para web y móvil, acta de constitución y tablero de trabajo.
 
-## [Semana 3](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-3)
+## [[Semana 2]]
 
-## [Semana 4](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-4)
+Delimitamos el alcance, los requisitos de calidad, la estrategia de pruebas y la visión inicial de arquitectura.
 
-## [Semana 5](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-5)
+## [[Semana 3]]
 
-## [Semana 6](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-6)
+Detallamos los escenarios de calidad, las historias funcionales y de arquitectura, su priorización, capacidad del equipo y ambientes de desarrollo.
 
-## [Semana 7](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-7)
+## [[Semana 4]]
 
-## [Semana 8](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Semana-8)
+Avanzamos en los modelos de arquitectura, los patrones de diseño y la propuesta de experimentos para validar los ASR.
+
+## [[Semana 5]]
+
+Refinamos el documento de arquitectura y definimos el diseño final de los experimentos.
+
+## [[Semana 6]]
+
+Ejecutamos los experimentos de arquitectura, analizamos sus resultados y avanzamos en los prototipos web y móvil.
+
+## [[Semana 7]]
+
+Consolidamos los prototipos finales, los resultados de experimentación, los ajustes de arquitectura y el plan inicial del Proyecto Final 2.
+
+## [[Semana 8]]
+
+Cerramos el Proyecto Final 1 con la arquitectura final, los prototipos, la documentación técnica, la guía de usuario, las lecciones aprendidas y el cierre del tablero.
