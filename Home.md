@@ -2,7 +2,7 @@
 
 Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentación y los entregables desarrollados durante el proyecto, organizados por semana.
 
-## Integrantes
+## Integrantes - Grupo 11
 
 - Ana María Solano
 - Harold Virgüez
