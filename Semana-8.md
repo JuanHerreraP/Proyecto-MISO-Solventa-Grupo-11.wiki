@@ -71,7 +71,12 @@ A continuación presentamos tres aprendizajes del proyecto relacionados con la e
 * [Plan de Trabajo](https://github.com/users/JuanHerreraP/projects/2)
 * [Tablero](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog?epics=visible&jql=type%20%3D%20Story%20AND%20labels%20%3D%20Seleccionado)
 
-# 6. Showcase
+# 6. Estrategia de pruebas 
+
+[Estrategia-Pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/f_parrav_uniandes_edu_co/IQDIvkKzJb-WSbHKIotKOaBMASUZ3S9qYnZHLK9lCSleQwY?e=qFZmt3)
+
+# 7. Showcase
+
 - [Video Semana 4](https://voicethread.com/myvoice/thread/34186424/195344130)
 - [Video Semana 5](https://voicethread.com/myvoice/thread/34225634/195603264)
 - [Video Semana 6](https://voicethread.com/myvoice/thread/34255166/195822649)
