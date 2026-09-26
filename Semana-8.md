@@ -58,7 +58,7 @@ La [documentación técnica](https://github.com/JuanHerreraP/Proyecto-MISO-Solve
 
 ## 3.c Guía de Usuario
 
-La guía de usuario explica de forma clara cómo navegar y utilizar las principales funcionalidades de los prototipos web y móvil de Solventa.
+La [guía de usuario](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Guía-de-Usuario) explica de forma clara cómo navegar y utilizar las principales funcionalidades de los prototipos web y móvil de Solventa.
 
 # 4. Lecciones Aprendidas
 
