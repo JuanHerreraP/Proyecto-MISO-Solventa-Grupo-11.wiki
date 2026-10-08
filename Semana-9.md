@@ -1,4 +1,10 @@
+## Burndown Chart
 
+## Velocity Chart
+
+## Value Chart
+
+## Estrategias DevOps
 
 ### Revisión automática de código
 
