@@ -9,34 +9,37 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 - Juan Sebastian Herrera
 - Fernando Parra
 
-## [[Semana 1]]
+## [[Semana 9]]
 
-Definimos el punto de partida del proyecto: épicas e historias de usuario para web y móvil, acta de constitución y tablero de trabajo.
 
-## [[Semana 2]]
+## [[Semana 8]]
 
-Delimitamos el alcance, los requisitos de calidad, la estrategia de pruebas y la visión inicial de arquitectura.
-
-## [[Semana 3]]
-
-Detallamos los escenarios de calidad, las historias funcionales y de arquitectura, su priorización, capacidad del equipo y ambientes de desarrollo.
-
-## [[Semana 4]]
-
-Avanzamos en los modelos de arquitectura, los patrones de diseño y la propuesta de experimentos para validar los ASR.
-
-## [[Semana 5]]
-
-Refinamos el documento de arquitectura y definimos el diseño final de los experimentos.
-
-## [[Semana 6]]
-
-Ejecutamos los experimentos de arquitectura, analizamos sus resultados y avanzamos en los prototipos web y móvil.
+Cerramos el Proyecto Final 1 con la arquitectura final, los prototipos, la documentación técnica, la guía de usuario, las lecciones aprendidas y el cierre del tablero.
 
 ## [[Semana 7]]
 
 Consolidamos los prototipos finales, los resultados de experimentación, los ajustes de arquitectura y el plan inicial del Proyecto Final 2.
 
-## [[Semana 8]]
+## [[Semana 6]]
 
-Cerramos el Proyecto Final 1 con la arquitectura final, los prototipos, la documentación técnica, la guía de usuario, las lecciones aprendidas y el cierre del tablero.
+Ejecutamos los experimentos de arquitectura, analizamos sus resultados y avanzamos en los prototipos web y móvil.
+
+## [[Semana 5]]
+
+Refinamos el documento de arquitectura y definimos el diseño final de los experimentos.
+
+## [[Semana 4]]
+
+Avanzamos en los modelos de arquitectura, los patrones de diseño y la propuesta de experimentos para validar los ASR.
+
+## [[Semana 3]]
+
+Detallamos los escenarios de calidad, las historias funcionales y de arquitectura, su priorización, capacidad del equipo y ambientes de desarrollo.
+
+## [[Semana 2]]
+
+Delimitamos el alcance, los requisitos de calidad, la estrategia de pruebas y la visión inicial de arquitectura.
+
+## [[Semana 1]]
+
+Definimos el punto de partida del proyecto: épicas e historias de usuario para web y móvil, acta de constitución y tablero de trabajo.
