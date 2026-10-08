@@ -8,7 +8,7 @@
 
 ### Revisión automática de código
 
-El proyecto cuenta con revisión automática de código mediante el pipeline de Integración Continua en GitHub Actions.
+El proyecto cuenta con [revisión automática](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Revisión-automática-de-código) de código mediante el pipeline de Integración Continua en GitHub Actions.
 
 Para el backend, el workflow ejecuta:
 
@@ -23,7 +23,7 @@ Estas validaciones se ejecutan en cada Pull Request y en cada push a `main`, per
 
 #### Ejemplo de hallazgos detectados
 
-<img alt="Screenshot 2026-10-08 at 11 44 47 AM" src="https://github.com/user-attachments/assets/aa6cc465-dd45-459b-93c5-dc60d88b0047" />
+<img src="https://github.com/user-attachments/assets/aa6cc465-dd45-459b-93c5-dc60d88b0047" />
 
 En una ejecución del pipeline, Ruff identificó dos tipos de hallazgos antes de integrar cambios:
 
