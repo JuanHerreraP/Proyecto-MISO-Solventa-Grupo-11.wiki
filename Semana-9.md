@@ -97,10 +97,10 @@ Cada historia está desglosada en 10 u 11 subtareas en Jira.
 
 | Integrante | Commits (5–10 oct) | Pull requests |
 |---|---:|---|
-| Ana María Solano | 14 | [#66](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/66) HU19, abierto |
-| Fernando Parra | 8 | [#65](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/65) HU24, abierto |
+| Ana María Solano | 14 | [#66](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/66) HU19, cerrado|
+| Fernando Parra | 8 | [#65](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/65) HU24, cerrado|
 | Harold Virgüez | 3 | [#63](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/63) HU11 y [#64](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/64) HU10, fusionados |
-| Juan Esteban Herrera | 1 | PENDIENTE: abrir PR de `feature/Registro-biometrico` |
+| Juan Esteban Herrera | 8 | [#67](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/67) HU01, cerrado |
 
 - [Histórico de commits](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/commits/main)
 - [Pull requests](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pulls?q=is%3Apr)
