@@ -158,7 +158,7 @@ Los pull requests #63 y #64 fueron fusionados por una integrante distinta a su a
 
 ## Video con evidencias
 
-<!-- PENDIENTE: enlace al video -->
+[Video Semana 1](https://voicethread.com/myvoice/thread/34541994/197413022)
 
 
 * ### [Sprint 1 Backlog](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)
