@@ -190,14 +190,15 @@ Durante el Sprint se utilizaron ramas de corta duración y pull requests hacia `
 | [#76](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/76) | Fernando Parra | Registro web de socios — BPM-142 | Fusionado |
 | [#77](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/77) | Fernando Parra | Alta de socio embebido — BPM-87 | Fusionado |
 | [#78](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/78) | Juan Esteban Herrera | Registro Android con selfie KYC y validación de campos — BPM-22 | Fusionado |
-| [#79](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/79) | Ana María Solano | Ajustes HU19 — roles, seguridad y frontend web | En revisión al corte del 16 oct |
+| [#79](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/79) | Ana María Solano | Ajustes HU19 — roles, seguridad y frontend web | Fusionado |
+| [#80](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/79) | Fernando Parra | EC07 Finalizado | Fusionado |
 
 ### Distribución de Pull Requests
 
 | Integrante | Pull requests relacionados |
 |---|---|
 | Ana María Solano | #66, #79 |
-| Fernando Parra | #65, #76, #77 |
+| Fernando Parra | #65, #76, #77, #80 |
 | Harold Virgüez | #63, #64, #75 |
 | Juan Esteban Herrera | #67, #78 |
 
