@@ -264,6 +264,7 @@ Los pull requests #75 y #79 fueron fusionados por una integrante distinta a su a
 [Tablero del Sprint 1 en Jira](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3)
 
 ## Video con evidencias
+[Video Entrega 2](https://voicethread.com/myvoice/thread/34567776/197565877)
 
 
 
