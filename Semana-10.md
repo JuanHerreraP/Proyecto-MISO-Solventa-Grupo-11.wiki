@@ -223,3 +223,36 @@ Documento completo: [CONTRIBUTING.md](https://github.com/JuanHerreraP/Proyecto-M
 | Cierre del Sprint 3 | `v0.3.0` |
 | Entrega final | `v1.0.0` |
 
+### Ejecución de pruebas
+
+[Estrategia de pruebas](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas)
+
+Las pruebas unitarias y de API del backend se ejecutan con Pytest dentro del pipeline, que publica el reporte JUnit y el de cobertura como artefactos de cada ejecución.
+
+<img width="919" height="674" alt="image" src="https://github.com/user-attachments/assets/65e41eff-904e-4d54-a72e-9db95814c9cd" />
+
+### Peer review
+
+Los pull requests #75 y #79 fueron fusionados por una integrante distinta a su autor.
+
+<img width="1323" height="925" alt="imagen" src="https://github.com/user-attachments/assets/72533c49-cb13-4c90-a651-89ee925087b3" />
+
+<img width="1323" height="925" alt="imagen" src="https://github.com/user-attachments/assets/579f2580-3d69-4225-8ff1-b0b5711ad7f1" />
+
+
+### Revisión automática de código
+
+[Revisión automática de código](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Revisión-automática-de-código): Ruff analiza el backend en cada pull request.
+
+## Tablero del proyecto
+
+[Tablero del Sprint 1 en Jira](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3)
+
+## Video con evidencias
+
+
+
+* ### [Sprint 1 Backlog](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)
+* ### [Prácticas CI/CD](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Prácticas-CI-CD)
+* ### [Revisión automática de código](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Revisión-automática-de-código)
+* ### [Estrategia de pruebas](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas)
