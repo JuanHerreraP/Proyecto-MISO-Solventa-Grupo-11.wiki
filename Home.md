@@ -9,6 +9,11 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 - Juan Sebastian Herrera
 - Fernando Parra
 
+
+## [[Semana 10]]
+
+Cierre Sprint 1 del Proyecto Final
+
 ## [[Semana 9]]
 
 Inicia Sprint 1 del Proyecto Final, organizando el backlog, distribuyendo las historias de usuario y poniendo en práctica el flujo de trabajo, pruebas e integración continua del equipo.
