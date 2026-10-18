@@ -242,6 +242,10 @@ Las pruebas unitarias y de API del backend se ejecutan con Pytest dentro del pip
 
 <img width="919" height="674" alt="image" src="https://github.com/user-attachments/assets/65e41eff-904e-4d54-a72e-9db95814c9cd" />
 
+Las pruebas de Android se ejecutan con testDebugUnitTest 
+<img width="1511" height="282" alt="image" src="https://github.com/user-attachments/assets/28405d9a-24a3-409a-b5ac-ab007efbfe40" />
+
+
 ### Peer review
 
 Los pull requests #75 y #79 fueron fusionados por una integrante distinta a su autor.
