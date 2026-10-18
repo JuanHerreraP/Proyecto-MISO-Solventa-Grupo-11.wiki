@@ -143,7 +143,6 @@ El equipo completó las seis historias comprometidas y cerró el Sprint sin punt
 | Android | ... | ...% |
 ---
 
----
 
 ## Resumen de cumplimiento
 
