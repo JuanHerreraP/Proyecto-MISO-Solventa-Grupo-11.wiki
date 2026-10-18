@@ -156,6 +156,17 @@ El equipo completó las seis historias comprometidas y cerró el Sprint sin punt
 El equipo consiguió completar el alcance funcional comprometido antes del cierre formal del Sprint.
 
 ---
+## Retrospectiva
+### ¿Qué salió bien?
+El equipo logró completar todas las historias comprometidas antes de la fecha de cierre. El trabajo con ramas separadas y pull requests permitió que cada integrante avanzara de forma independiente en sus HU sin bloquear el trabajo de los demás, para posteriormente integrar los cambios de manera controlada. Además, el uso de CI fue positivo, ya que el pipeline permitió detectar errores de formato, pruebas y otros inconvenientes antes de llevar los cambios a main. En términos generales, todos los integrantes cumplieron con lo asignado y se logró cerrar satisfactoriamente el alcance del Sprint.
+
+### ¿Qué no salió tan bien?
+Uno de los principales aspectos por mejorar fue la gestión de los Escenarios de Calidad, ya que en varios casos se revisaron al final del desarrollo. Esto generó reprocesos, pues fue necesario volver sobre funcionalidades que ya se consideraban terminadas. Por otra parte, se presentó un desbalance en la carga de trabajo debido a las diferencias en puntos y complejidad entre las historias asignadas. Asimismo, en algunas ocasiones no se ejecutó Ruff o no se revisó completamente el pipeline antes de subir los cambios, lo que ocasionó correcciones adicionales. Finalmente, algunas aprobaciones de pull requests tardaron más de lo esperado y retrasaron temporalmente la integración de ciertos cambios.
+
+### ¿Cómo mejorar en el siguiente Sprint?
+Para el siguiente Sprint se propone trabajar los EC en paralelo con cada HU, evitando dejarlos para la etapa final. También se buscará distribuir mejor la carga desde la planeación, considerando tanto los puntos como la complejidad de cada historia. Adicionalmente, se pretende agilizar la revisión de los pull requests y realizar, antes de subir cambios, una validación de formato, lint, pruebas y cobertura con el fin de reducir reprocesos.
+
+---
 ## Estrategias DevOps
 
 ### Sprint Backlog y asignación por integrante
