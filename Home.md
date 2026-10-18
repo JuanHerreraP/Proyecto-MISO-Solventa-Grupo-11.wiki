@@ -12,7 +12,7 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 
 ## [[Semana 10]]
 
-Cierre Sprint 1 del Proyecto Final
+Cierre Sprint 1 del Proyecto Final 2: del 5 al 18 de octubre de 2026. Finalizadas asl 100% las 6 historias de usuario comprometidas, 39 puntos de historia y 28 puntos de valor de negocio.
 
 ## [[Semana 9]]
 
