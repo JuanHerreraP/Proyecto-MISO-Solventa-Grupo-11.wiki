@@ -4,7 +4,7 @@ Sprint 1 del Proyecto Final 2: del 5 al 18 de octubre de 2026.
 
 El compromiso del sprint fue de 6 historias de usuario, 39 puntos de historia y 28 puntos de valor de negocio.
 
-Al cierre funcional del 16 de octubre se completaron las seis historias comprometidas, alcanzando **39 de 39 puntos (100%)** y **28 de 28 puntos de valor de negocio (100%)**.
+Al cierre funcional del 16 de octubre se completaron las seis historias comprometidas, alcanzando 39 de 39 puntos (100%) y 28 de 28 puntos de valor de negocio (100%).
 
 
 ---
