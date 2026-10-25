@@ -51,14 +51,14 @@ xychart-beta
     title "Sprint 2 — Velocidad semana 1 (puntos)"
     x-axis ["Planeado (ideal)", "Listo en Jira", "Integrado en main"]
     y-axis "Puntos" 0 --> 20
-    bar [18, 5, 18]
+    bar [18, 10, 18]
 ```
 
 | Semana | Puntos planeados | Listo en Jira | Integrado en `main` |
 |--------|-----------------:|--------------:|--------------------:|
-| Semana 1 (19–25 oct) | 18 | 5 | 18 |
+| Semana 1 (19–25 oct) | 18 | 10 | 18 |
 | Semana 2 (26 oct–1 nov) | 21 | — | — |
-| **Sprint 2** | **39** | **5 (13%)** | **18 (46%)** |
+| **Sprint 2** | **39** | **10 (26%)** | **18 (46%)** |
 
 Como referencia, la velocidad del Sprint 1 fue de 39 puntos, por lo que el compromiso del Sprint 2 es igual a la velocidad demostrada.
 
@@ -72,7 +72,7 @@ xychart-beta
     x-axis ["Inicio", "Semana 1 (25 oct)"]
     y-axis "Valor acumulado" 0 --> 35
     line [0, 15]
-    line [0, 3]
+    line [0, 8]
     line [0, 15]
 ```
 
@@ -87,7 +87,7 @@ Primera línea: valor planeado a mitad de sprint (15 de 35). Segunda: valor en *
 | HU14 Firma electrónica | BPM-60 | 5 | 4 | En curso | Sin código en el repositorio |
 | HU12 Generación de la póliza | BPM-61 | 5 | 5 | Por hacer, sin responsable | Sin código en el repositorio |
 | HU20 Registro de siniestro | BPM-62 | 3 | 4 | En revisión | Sin código en el repositorio |
-| **Total Sprint 2** | | **39** | **35** | **5 pts / 3 de valor en Listo** | **18 pts / 15 de valor integrados** |
+| **Total Sprint 2** | | **39** | **35** | **10 pts / 8 de valor en Listo** | **18 pts / 15 de valor integrados** |
 
 * * *
 
@@ -100,7 +100,7 @@ xychart-beta
     title "Release Burndown — Sprints 1 y 2"
     x-axis ["Inicio Sprint 1", "Cierre Sprint 1", "Mitad Sprint 2"]
     y-axis "Puntos pendientes" 0 --> 80
-    line [78, 39, 34]
+    line [78, 39, 29]
     line [78, 39, 21]
 ```
 
@@ -108,7 +108,7 @@ xychart-beta
 |---------|---------------------:|---------------------------------:|
 | Inicio Sprint 1 (5 oct) | 78 | 78 |
 | Cierre Sprint 1 (18 oct) | 39 | 39 |
-| Mitad Sprint 2 (25 oct) | 34 | 21 |
+| Mitad Sprint 2 (25 oct) | 29 | 21 |
 
 * * *
 
@@ -141,8 +141,8 @@ Los módulos nuevos del sprint (`cotizaciones`, `pagos`, `polizas`) tienen 100% 
 | Indicador | Comprometido | Listo en Jira | Integrado en `main` |
 |-----------|-------------:|--------------:|--------------------:|
 | Historias de usuario | 7 | 1 | 3 |
-| Puntos de historia | 39 | 5 (13%) | 18 (46%) |
-| Valor de negocio | 35 | 3 (9%) | 15 (43%) |
+| Puntos de historia | 39 | 10 (26%) | 18 (46%) |
+| Valor de negocio | 35 | 8 (23%) | 15 (43%) |
 | Escenarios de calidad | 3 | 1 | 1 |
 
 * * *
