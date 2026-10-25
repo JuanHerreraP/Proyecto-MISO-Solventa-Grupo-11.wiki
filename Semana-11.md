@@ -26,7 +26,7 @@ xychart-beta
     x-axis ["19 oct", "20 oct", "21 oct", "22 oct", "23 oct", "24 oct", "25 oct"]
     y-axis "Puntos restantes" 0 --> 40
     line [39, 36, 33, 30, 27, 24, 21]
-    line [39, 39, 39, 39, 34, 34, 34]
+    line [39, 39, 39, 39, 34, 34, 29]
     line [39, 39, 39, 26, 26, 21, 21]
 ```
 
@@ -38,7 +38,7 @@ xychart-beta
 | 22 oct | 30 | 39 | 26 | Android de cotización (#88) y billetera HU07 (#87) integrados en `main` |
 | 23 oct | 27 | 34 | 26 | HU07 pasa a *Listo* en Jira |
 | 24 oct | 24 | 34 | 21 | Recaudo idempotente HU13 integrado (#89); PR #90 de HU23 abierto |
-| 25 oct | 21 | 34 | 21 | Corte de mitad de sprint |
+| 25 oct | 21 | 29 | 21 | Corte de mitad de sprint |
 
 El código integrado va exactamente sobre la línea ideal (21 puntos pendientes el 25 de octubre). El tablero de Jira va 13 puntos por detrás de ese avance porque HU03 y HU13 están integradas pero siguen en *En revisión*.
 
