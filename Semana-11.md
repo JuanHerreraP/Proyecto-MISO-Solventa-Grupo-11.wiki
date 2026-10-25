@@ -82,7 +82,7 @@ Primera línea: valor planeado a mitad de sprint (15 de 35). Segunda: valor en *
 |----------|------|-------:|------:|----------------|-------------------|
 | HU03 Cotizar un seguro | BPM-25 | 8 | 7 | En revisión (10/10 subtareas en Listo) | Integrada: backend #85, Android #88 |
 | HU07 Billetera digital de pólizas | BPM-31 | 5 | 3 | **Listo** | Integrada: #87 |
-| HU13 Recaudo inicial idempotente | BPM-59 | 5 | 5 | En revisión | Integrada: #89 |
+| HU13 Recaudo inicial idempotente | BPM-59 | 5 | 5 | **Listo** | Integrada: #89 |
 | HU23 Aceptar, pagar y firmar | BPM-26 | 8 | 7 | En revisión | PR #90 abierto; cubre cotizar, aceptar y pagar; falta firma y emisión |
 | HU14 Firma electrónica | BPM-60 | 5 | 4 | En curso | Sin código en el repositorio |
 | HU12 Generación de la póliza | BPM-61 | 5 | 5 | Por hacer, sin responsable | Sin código en el repositorio |
