@@ -9,6 +9,9 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 - Juan Sebastian Herrera
 - Fernando Parra
 
+## [[Semana 11]]
+
+Mitad del Sprint 2 del Proyecto Final 2 (19 de octubre al 1 de noviembre de 2026). Ya están integradas en `main` HU03 (cotizar un seguro), HU07 (billetera digital) y HU13 (recaudo inicial idempotente), con 18 de 39 puntos y 15 de 35 de valor de negocio, al ritmo de la línea ideal. Todo el CI de la semana pasó. Para la segunda semana quedan la firma electrónica (HU14), la emisión de la póliza (HU12), el cierre del flujo de compra (HU23, PR #90 abierto) y el registro de siniestros (HU20).
 
 ## [[Semana 10]]
 
