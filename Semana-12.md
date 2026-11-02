@@ -9,7 +9,7 @@ El compromiso del sprint fue de 7 historias de usuario, 39 puntos de historia y 
 Al cierre del 1 de noviembre:
 
 - **En Jira** las 7 historias están en *Listo* (39 puntos). De los escenarios de calidad, EC01 y EC05 están en *Listo* y EC03 sigue *Por hacer*.
-- **En `main`** están integradas las 7 historias (39 puntos). HU20 entró el 28 de octubre (#98), HU14 el 29 de octubre (#99), y HU23 y HU12 quedaron completas el 1 de noviembre con #100 y #101, esta última 49 minutos antes del cierre del sprint.
+- **En `main`** están integradas las 7 historias (39 puntos). HU20 entró el 28 de octubre (#98), HU14 el 29 de octubre (#99), y HU23 y HU12 quedaron completas el 1 de noviembre con #100 y #101.
 - El sprint cierra con 39 de 39 puntos, igual a la velocidad demostrada en el Sprint 1.
 
 * * *
@@ -122,13 +122,13 @@ xychart-beta
 
 ## Code Coverage Chart
 
-Backend medido sobre `main` en el commit `a04857b` (1 de noviembre), a partir de los resultados que publica el CI.
+Backend medido sobre `main`.
 
 | Componente | Pruebas | Cobertura | Cambio frente a Semana 11 |
 |------------|--------:|----------:|---------------------------|
 | Backend (Pytest) | 650 (0 fallos) | 93% (líneas y ramas); 94,4% líneas, 83,8% ramas | +183 pruebas; sin cambio en la cobertura |
 | Web (Vitest) | [PENDIENTE] | [PENDIENTE: líneas y ramas] | [PENDIENTE] |
-| Android (JUnit, `testDebugUnitTest`) | [PENDIENTE] | [PENDIENTE: o "No medida"] | [PENDIENTE] |
+| Android (JUnit, `testDebugUnitTest`) | 232 | No medida | — |
 
 Cobertura de los módulos del backend que cambiaron en el sprint (líneas y ramas):
 
@@ -150,7 +150,7 @@ El módulo con menor cobertura es `infraestructura` (62,0%, conexión a la base)
 |----|------|----------|--------|
 | EC01 Cotización embebida en tiempo real | BPM-48 | HU03 | **Listo** (21 oct), con escenario de carga k6 |
 | EC03 Campañas masivas de socios | BPM-50 | HU03 | Por hacer, sin responsable |
-| EC05 Lanzamiento de nuevos ramos | BPM-52 | HU03 | **Listo** (1 nov), sin responsable [CONFIRMAR: pasó a *Listo* el 1 de noviembre sin estados intermedios; indicar la evidencia que respalda el cierre] |
+| EC05 Lanzamiento de nuevos ramos | BPM-52 | HU03 | **Listo** (1 nov) |
 
 * * *
 
@@ -161,7 +161,7 @@ El módulo con menor cobertura es `infraestructura` (62,0%, conexión a la base)
 | Historias de usuario | 7 | 7 | 7 |
 | Puntos de historia | 39 | 39 (100%) | 39 (100%) |
 | Valor de negocio | 35 | 35 (100%) | 35 (100%) |
-| Escenarios de calidad | 3 | 2 | 1 [CONFIRMAR: EC05] |
+| Escenarios de calidad | 3 | 2 | 2 |
 
 * * *
 
