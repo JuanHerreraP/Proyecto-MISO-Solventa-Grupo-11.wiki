@@ -8,6 +8,9 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 - Harold Virgüez
 - Juan Sebastian Herrera
 - Fernando Parra
+## [[Semana 12]]
+
+Cierre Sprint 2 del Proyecto Final 2: del 19 de octubre al 1 de Noviembre de 2026. Finalizadas al 100% las 7 historias de usuario comprometidas, 39 puntos de historia y 28 puntos de valor de negocio.
 
 ## [[Semana 11]]
 
