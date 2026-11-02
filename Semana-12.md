@@ -127,8 +127,8 @@ Backend medido sobre `main`.
 | Componente | Pruebas | Cobertura | Cambio frente a Semana 11 |
 |------------|--------:|----------:|---------------------------|
 | Backend (Pytest) | 650 (0 fallos) | 93% (líneas y ramas); 94,4% líneas, 83,8% ramas | +183 pruebas; sin cambio en la cobertura |
-| Web (Vitest) | [PENDIENTE] | [PENDIENTE: líneas y ramas] | [PENDIENTE] |
-| Android (JUnit, `testDebugUnitTest`) | 232 | No medida | — |
+| Web (Vitest) | 186 (0 fallos) | 94,87 % líneas, 81,9 % ramas | +85 pruebas; −2,7 puntos en líneas y −8,4 en ramas |
+| Android (JUnit, `testDebugUnitTest`) | 281 | No medida | +49 pruebas |
 
 Cobertura de los módulos del backend que cambiaron en el sprint (líneas y ramas):
 
@@ -182,19 +182,6 @@ El módulo con menor cobertura es `infraestructura` (62,0%, conexión a la base)
 |--------------|-------------|------------------------------|
 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
 
-* * *
-
-## Riesgos y plan para el Sprint 3 (2–23 nov)
-
-1. **Proveedores simulados.** La pasarela de pagos (con PSE), el proveedor de firma (SMS y correo del OTP), el correo de bienvenida y la notificación de la póliza son simulados. Falta conectar los proveedores reales, empezando por un adaptador de correo (SES o SMTP).
-2. **Secretos del despliegue en AWS.** El stack no define `PAGOS_WEBHOOK_SECRET` ni `FIRMA_OTP_SECRET`. El primero es obligatorio para el endpoint de confirmaciones de la pasarela.
-3. **PDF de la póliza en S3 sin probar en AWS.** El almacenamiento se probó con un S3 simulado y contra un endpoint caído, pero no contra el bucket desplegado. El workflow `AWS Infra` ahora es manual y necesita los secrets de AWS del repositorio.
-4. **Entrega del correo sin reintentos.** Si falla el envío, queda pendiente hasta el siguiente intento manual. Requiere una cola con reintentos (SQS, según la arquitectura).
-5. **Higiene del repositorio.** `main` sigue versionando `solventa.db` en la raíz y 28 archivos de `web/coverage/`, que no deberían versionarse.
-6. **Revisión de PR.** #86, #89 y #101 se fusionaron sin aprobación registrada, y #100 tiene una sola. #101 se fusionó dos minutos después de abrirse. Para el Sprint 3, ningún PR debería fusionarse sin la aprobación de otro integrante.
-7. **EC03 y EC05.** EC03 sigue sin responsable ni inicio. EC05 está en *Listo* sin responsable: confirmar su evidencia.
-8. **Vista de pólizas del asesor.** El endpoint de descarga ya existe, pero el portal aún no tiene la vista.
-9. **Alcance del Sprint 3.** [PENDIENTE: objetivo, historias y valor comprometido del *BPM Sprint 3*, del 2 al 23 de noviembre.]
 
 * * *
 
@@ -239,7 +226,6 @@ Las fechas corresponden a la hora de Colombia.
 
 - **Con aprobación formal de otro integrante:** #90, #98, #99 y #100.
 - **Fusionado sin aprobación registrada en GitHub:** #101, fusionado por su propio autor.
-- **Concentración de la revisión:** Juan Esteban Herrera aprobó 4 de los 5 PR de la semana (#90, #98, #99 y #100) y fusionó los 5, incluido el suyo. Harold Virgüez aprobó 2 (#90 y #98) y Fernando Parra 1 (#99).
 
 ### Ejecución de pruebas
 
@@ -260,6 +246,12 @@ El workflow `aws-infra.yml`, que en la semana 11 solo existía en `feat/cloud-de
 ## Tablero del proyecto
 
 [Tablero del Sprint 2 en Jira](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3)
+
+## HUs detalladas sprint 3
+[Backlog con HUs detalladas](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)
+
+## Video de la semana
+[Video VoiceThread](https://voicethread.com/myvoice/thread/34651532/197977951)
 
 - ### [Sprint 2 Backlog](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)
 - ### [Prácticas CI/CD](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Pr%C3%A1cticas-CI-CD)
