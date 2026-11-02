@@ -169,7 +169,7 @@ El módulo con menor cobertura es `infraestructura` (62,0%, conexión a la base)
 
 | Compromiso | Avance al cierre del Sprint 2 |
 |------------|-------------------------------|
-| Trabajar los EC en paralelo con cada HU | Parcial. EC01 se cerró el mismo día que la HU03 backend. EC05 pasó a *Listo* el último día [CONFIRMAR evidencia] y EC03 no se inició. |
+| Trabajar los EC en paralelo con cada HU | Parcial. EC01 se cerró el mismo día que la HU03 backend. EC05 pasó a *Listo* el último día y EC03 no se inició. |
 | Distribuir mejor la carga desde la planeación | Parcial. HU12 pasó a *En curso* el 28 de octubre, pero la cadena HU14 → HU12 → HU23 se cerró en los últimos tres días: 24 puntos pasaron a *Listo* el 29 de octubre y HU12 el 1 de noviembre. |
 | Agilizar la revisión de PR | Cumplido en tiempos: #99 y #100 se integraron el mismo día; #90 y #98 tardaron entre 2 y 4 días. Pendiente en formalidad: #86, #89 y #101 se fusionaron sin aprobación registrada. |
 | Validar formato, lint, pruebas y cobertura antes de subir | Cumplido: de las 10 ejecuciones de CI de la semana, 9 pasaron en verde y 1 fue cancelada por un nuevo push (#65, reemplazada por #66 dos minutos después). `main` cierra con 650 pruebas de backend en verde. |
