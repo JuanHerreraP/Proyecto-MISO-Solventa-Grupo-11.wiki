@@ -22,6 +22,7 @@ Las 7 historias comprometidas están integradas en `main`.
 | HU20 Registro estructurado de siniestro | BPM-62 | 3 | Listo | PR #98 |
 | HU12 Generación instantánea y envío del documento de la póliza | BPM-61 | 5 | Listo | PR #101 |
 
+
 - **Puntos de historia:** 39 de 39 integrados en `main` y en *Listo* en Jira. [PENDIENTE: confirmar contra el burndown de Jira al cierre.]
 - **Valor de negocio:** [PENDIENTE: valor integrado de 35 comprometidos. En la semana 11 eran 15 de 35 con HU03, HU07 y HU13; falta el valor de HU14, HU12, HU23 y HU20.]
 - **Burndown:** [PENDIENTE: imagen o tabla del burndown al cierre.]
