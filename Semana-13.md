@@ -279,3 +279,6 @@ El workflow manual `AWS Infra` se ejecutó dos veces, el 4 de noviembre (#4) y e
 - [`docs/desembolsos.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/desembolsos.md) (HU15).
 - [`docs/evidencias/hu15/README.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu15/README.md) (prueba manual de HU15).
 - [`docs/ciclo-vida-poliza.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/ciclo-vida-poliza.md) (HU22: renovación y cancelación de pólizas).
+
+## Vídeo entrega parcial Sprint 3
+[Vídeo entrega semana 5](https://voicethread.com/myvoice/thread/34677475)
