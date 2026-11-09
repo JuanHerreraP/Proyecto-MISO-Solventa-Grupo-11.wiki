@@ -8,8 +8,8 @@ El compromiso del sprint es de 12 historias de usuario, 62 puntos de historia y 
 
 Al 8 de noviembre:
 
-- **En Jira** hay 2 historias en *Listo* (HU16 y HU08, 13 puntos) y 2 en *En revisión* (HU15 y HU09, 10 puntos). Las 8 restantes y los 3 escenarios de calidad siguen en *Por hacer*.
-- **En `main`** están integradas HU16 (#102) y HU08 (#104), las dos el 7 de noviembre, y la parte de backend de HU09 (#105) el 8 de noviembre. HU15 (#106) y la parte Android de HU09 (#107 y #108) tienen el PR abierto.
+- **En Jira** hay 2 historias en *Listo* (HU16 y HU08, 13 puntos) y 2 en *En revisión* (HU15 y HU09, 10 puntos). HU22 está *En curso* (Jira, desde el 8 de noviembre). Las 7 restantes y los 3 escenarios de calidad siguen en *Por hacer*.
+- **En `main`** están integradas HU16 (#102) y HU08 (#104), las dos el 7 de noviembre, y la parte de backend de HU09 (#105) el 8 de noviembre. HU15 (#106) y la parte Android de HU09 (#107 y #108) tienen el PR abierto. El backend de HU22 (#110, cancelación y renovación de pólizas) se integró el 8 de noviembre; su parte Android sigue pendiente, por eso la historia aún no está en *Listo*.
 - El sprint va en 13 de 62 puntos frente a 18,6 de la línea ideal. Si se integran HU15 y HU09 quedaría en 23 puntos, por encima de la línea.
 
 * * *
@@ -38,7 +38,7 @@ xychart-beta
 | 5 nov | 52,7 | 62 | 62 | Sin integraciones |
 | 6 nov | 49,6 | 62 | 62 | Infraestructura de secretos y URL pública integrada (#103); despliegue en AWS (`AWS Infra` #5) |
 | 7 nov | 46,5 | 49 | 49 | HU16 (#102) y HU08 (#104) integradas en `main` y en *Listo* el mismo día (13 puntos); PR #106 de HU15 abierto y HU15 pasa a *En revisión* |
-| 8 nov | 43,4 | 49 | 49 | Backend de HU09 integrado (#105); PR #107 y #108 de HU09 Android abiertos; HU09 pasa a *En revisión* |
+| 8 nov | 43,4 | 49 | 49 | Backend de HU09 integrado (#105); PR #107 y #108 de HU09 Android abiertos; HU09 pasa a *En revisión*; backend de HU22 integrado (#110) y HU22 en *En curso*, sin sumar puntos hasta terminar Android |
 
 Jira y el código integrado coinciden en todo el periodo: cada historia pasó a *Listo* un minuto después de fusionar su PR. El avance de la semana se concentró en un solo día (7 de noviembre), y el sprint va 5,6 puntos por detrás de la línea ideal.
 
@@ -88,7 +88,7 @@ Primera línea: valor planeado (11,1 de 37 al 8 de noviembre y 37 al cierre). Se
 | HU18 Cancelación de póliza | BPM-70 | 3 | 2 | Por hacer | Sin iniciar |
 | HU04 Reportar siniestro con evidencia | BPM-27 | 8 | 5 | Por hacer | Sin iniciar |
 | HU21 Pagar prima de póliza | BPM-36 | 5 | 4 | Por hacer | Sin iniciar |
-| HU22 Renovar o cancelar póliza | BPM-35 | 5 | 3 | Por hacer | Sin iniciar |
+| HU22 Renovar o cancelar póliza | BPM-35 | 5 | 3 | En curso | Backend integrado (#110); Android pendiente |
 | HU06 Prestadores cercanos y asistencia | BPM-30 | 8 | 3 | Por hacer | Sin iniciar |
 | HU17 Renovación automática | BPM-69 | 3 | 3 | Por hacer | Sin iniciar |
 | HU05 Notificaciones push | BPM-29 | 5 | 2 | Por hacer | Sin iniciar |
@@ -126,7 +126,7 @@ Van 91 de 140 puntos (65 %) a dos semanas del cierre del proyecto.
 
 ## Code Coverage Chart
 
-Medido sobre `main` en el commit `72b4727` (8 de noviembre, después de integrar #105). No incluye los PR abiertos.
+Medido sobre `main` en el commit `72b4727` (8 de noviembre, después de integrar #105). No incluye los PR abiertos ni el backend de HU22 (#110), integrado después de la medición: aporta 117 pruebas nuevas (46 de cancelación y 71 de renovación) y sus 11 módulos nuevos tienen 96 % de cobertura (líneas y ramas), medida con sus propias pruebas.
 
 | Componente | Pruebas | Cobertura | Cambio frente a Semana 12 |
 |------------|--------:|----------:|---------------------------|
@@ -182,7 +182,7 @@ EC03, que quedó *Por hacer* en la página de la Semana 12, pasó a *Listo* el 3
 
 | Compromiso | Avance al 8 de noviembre |
 |------------|--------------------------|
-| 1. Activar la protección de `main`: al menos una aprobación de otro integrante y el CI en verde. Nadie fusiona su propio PR. | **No cumplido.** 3 de los 4 PR fusionados en la semana los fusionó su propio autor (#102, #103 y #105). #103 se fusionó 2 minutos después de abrirse, sin aprobación y con el CI fallido. |
+| 1. Activar la protección de `main`: al menos una aprobación de otro integrante y el CI en verde. Nadie fusiona su propio PR. | **No cumplido.** 3 de los 4 PR fusionados en la semana los fusionó su propio autor (#102, #103 y #105). #103 se fusionó 2 minutos después de abrirse, sin aprobación y con el CI fallido. El #110 (HU22, 8 de noviembre) también lo fusionó su propio autor, sin aprobación y con el CI en verde. |
 | 2. Rotar los revisores. | **Parcial.** Aprobaron Fernando Parra (#102) y Harold Virgüez (#104 y #105); en el Sprint 2 Juan Esteban Herrera aprobó 4 de 5. Ana María Solano tiene revisiones solicitadas en #104 y #108 sin responder. |
 | 3. Terminar la última historia dos días antes del cierre y pasar cada historia a *Listo* al fusionar su PR. | **Cumplido en lo que va.** HU16 y HU08 pasaron a *Listo* un minuto después de fusionarse. La primera parte se mide al cierre. |
 | 4. Asignar responsable a cada escenario de calidad desde la planeación y cerrarlo con evidencia en Jira. | **No cumplido.** EC04, EC10 y EC11 siguen sin responsable. |
@@ -194,7 +194,7 @@ EC03, que quedó *Por hacer* en la página de la Semana 12, pasó a *Listo* el 3
 
 | Qué funcionó | Qué mejorar | Acciones para la semana 2 |
 |--------------|-------------|---------------------------|
-| **Historias completas.** HU16 y HU08 se integraron con aprobación de otro integrante, pruebas y evidencia de prueba manual (`docs/evidencias/hu16`).<br><br>**Jira al día con el código.** Las historias integradas pasaron a *Listo* el mismo día.<br><br>**Más pruebas.** +63 en backend, +21 en web y +42 en Android. Las últimas 5 ejecuciones de CI terminaron en verde. | **Fusión del propio PR.** 3 de 4 PR, uno de ellos sin revisión y con el CI fallido.<br><br>**Carga concentrada.** Solo 2 integrantes tienen historias. Juan Esteban Herrera trabajó en infraestructura y Ana María Solano no tiene ítems del sprint.<br><br>**Alcance sin dueño.** 7 historias (36 puntos) y los 3 escenarios de calidad no tienen responsable a dos semanas del cierre.<br><br>**HU20 (BPM-62) reabierta.** Está *En curso* pero solo pertenece al Sprint 2, que ya se cerró. | 1. Revisar e integrar #106 (HU15) y #108 (HU09), con un revisor distinto del autor, y cerrar #107, cuyo contenido ya está en #108.<br>2. Activar la protección de `main` en GitHub.<br>3. Asignar HU04, HU21, HU22, HU06, HU17, HU05 y HU25 entre los cuatro integrantes, empezando por Juan Esteban Herrera y Ana María Solano.<br>4. Asignar EC04, EC10 y EC11 y definir la evidencia de cada uno.<br>5. Decidir si HU20 entra al Sprint 3 o se vuelve a cerrar.<br>6. Subir la cobertura de ramas de `PagosPage`, la más baja de la web. |
+| **Historias completas.** HU16 y HU08 se integraron con aprobación de otro integrante, pruebas y evidencia de prueba manual (`docs/evidencias/hu16`).<br><br>**Jira al día con el código.** Las historias integradas pasaron a *Listo* el mismo día.<br><br>**Más pruebas.** +63 en backend, +21 en web y +42 en Android. Las últimas 5 ejecuciones de CI terminaron en verde.<br><br>**HU22 con el backend integrado.** Cancelación y renovación de pólizas en `main` (#110), con 117 pruebas nuevas y documentación en `docs/ciclo-vida-poliza.md`; falta la parte Android. | **Fusión del propio PR.** 3 de 4 PR, uno de ellos sin revisión y con el CI fallido; además el #110 (HU22), sin revisión y con el CI en verde.<br><br>**Carga concentrada.** Solo 3 integrantes tienen historias. Juan Esteban Herrera trabajó en infraestructura y asumió HU22; Ana María Solano no tiene ítems del sprint.<br><br>**Alcance sin dueño.** 6 historias (31 puntos) y los 3 escenarios de calidad no tienen responsable a dos semanas del cierre.<br><br>**HU20 (BPM-62) reabierta.** Está *En curso* pero solo pertenece al Sprint 2, que ya se cerró. | 1. Revisar e integrar #106 (HU15) y #108 (HU09), con un revisor distinto del autor, y cerrar #107, cuyo contenido ya está en #108.<br>2. Activar la protección de `main` en GitHub.<br>3. Asignar HU04, HU21, HU06, HU17, HU05 y HU25 entre los cuatro integrantes, empezando por Juan Esteban Herrera y Ana María Solano (HU22 ya la tiene Juan Esteban Herrera).<br>4. Asignar EC04, EC10 y EC11 y definir la evidencia de cada uno.<br>5. Decidir si HU20 entra al Sprint 3 o se vuelve a cerrar.<br>6. Subir la cobertura de ramas de `PagosPage`, la más baja de la web.<br>7. Terminar la parte Android de HU22 (pantallas de renovar y cancelar póliza) y pasarla a *Listo*. |
 
 * * *
 
@@ -214,7 +214,7 @@ EC03, que quedó *Por hacer* en la página de la Semana 12, pasó a *Listo* el 3
 | HU04 Reportar siniestro con evidencia | BPM-27 | Sin asignar | 8 | Por hacer |
 | HU06 Prestadores cercanos y asistencia | BPM-30 | Sin asignar | 8 | Por hacer |
 | HU21 Pagar prima de póliza | BPM-36 | Sin asignar | 5 | Por hacer |
-| HU22 Renovar o cancelar póliza | BPM-35 | Sin asignar | 5 | Por hacer |
+| HU22 Renovar o cancelar póliza | BPM-35 | Juan Esteban Herrera | 5 | En curso (backend integrado en #110) |
 | HU05 Notificaciones push | BPM-29 | Sin asignar | 5 | Por hacer |
 | HU17 Renovación automática | BPM-69 | Sin asignar | 3 | Por hacer |
 | HU25 Historial de transacciones | BPM-72 | Sin asignar | 2 | Por hacer |
@@ -232,6 +232,7 @@ Las fechas corresponden a la hora de Colombia.
 | [#106](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/106) | Harold Virgüez | HU15 — Desembolso automatizado e idempotente de indemnizaciones, con evidencias | Pendiente | – | Abierto desde 7 nov 22:01 |
 | [#107](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/107) | Fernando Parra | HU09 — Pantalla de detalle de póliza en Android y caché offline del detalle | Pendiente | – | Abierto desde 8 nov 09:49 |
 | [#108](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/108) | Fernando Parra | Contiene #107, más barra de navegación persistente e iconografía en Android | Pendiente (solicitada a Ana María Solano) | – | Abierto desde 8 nov 10:56 |
+| [#110](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/110) | Juan Esteban Herrera | HU22 — Cancelación y renovación de pólizas (backend): endpoints, pago aprobado que renueva la póliza, 117 pruebas y documentación | Sin aprobación registrada | Juan Esteban Herrera | Fusionado 8 nov 20:13, con el CI en verde |
 
 ### Distribución de Pull Requests
 
@@ -240,12 +241,12 @@ Las fechas corresponden a la hora de Colombia.
 | Ana María Solano | — |
 | Fernando Parra | #104, #105, #107, #108 (revisó #102) |
 | Harold Virgüez | #102, #106 (revisó #104 y #105) |
-| Juan Esteban Herrera | #103 |
+| Juan Esteban Herrera | #103, #110 |
 
 ### Peer review
 
 - **Con aprobación formal de otro integrante:** #102, #104 y #105.
-- **Fusionado sin aprobación registrada en GitHub:** #103, fusionado por su propio autor.
+- **Fusionados sin aprobación registrada en GitHub:** #103 y #110, fusionados por su propio autor.
 - **Fusionados por su propio autor, aunque tenían aprobación:** #102 y #105.
 - **Abiertos sin revisión:** #106, #107 y #108.
 
@@ -269,6 +270,7 @@ El workflow manual `AWS Infra` se ejecutó dos veces, el 4 de noviembre (#4) y e
 
 - [`docs/endosos.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/endosos.md) (HU16).
 - [`docs/evidencias/hu16/README.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu16/README.md) (prueba manual de HU16).
+- [`docs/ciclo-vida-poliza.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/ciclo-vida-poliza.md) (HU22: renovación y cancelación de pólizas).
 - Actualización de [`docs/recaudo-pagos.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/recaudo-pagos.md).
 - Actualización de [`infra/aws/DESPLIEGUE.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/DESPLIEGUE.md) y [`infra/aws/README.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/README.md) con los secretos y la URL pública.
 - En el PR #106, pendiente de integrar: `docs/desembolsos.md` y `docs/evidencias/hu15/README.md` (HU15).
