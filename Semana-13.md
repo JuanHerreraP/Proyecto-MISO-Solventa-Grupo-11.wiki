@@ -1,21 +1,4 @@
-<html><head></head><body><h1><span>Semana 13 — Sprint 3, semana 1 (avance parcial)</span></h1><p><span>Sprint 3 del Proyecto Final 2: del 2 al 22 de noviembre de 2026 (en Jira, </span><em><span>BPM Sprint 3</span></em><span>, iniciado el 2 de noviembre). Esta página es el corte al domingo 8 de noviembre, primera de las tres semanas del sprint.</span></p><p><strong><span>Objetivo del sprint:</span></strong><span> un cliente puede gestionar el ciclo de vida completo de su póliza (pagos, renovación, endosos, cancelación e historial), reportar siniestros con evidencia desde el móvil y recibir su indemnización, con acceso offline, notificaciones y asistencia en sitio.</span></p><p><span>El compromiso del sprint es de 12 historias de usuario, 62 puntos de historia y 37 puntos de valor de negocio, más los escenarios de calidad EC04, EC10 y EC11.</span></p><p><span>Al 8 de noviembre:</span></p><ul><li><p><strong><span>En Jira</span></strong><span> hay 4 historias en </span><em><span>Listo</span></em><span> (HU16, HU08, HU15 y HU09, 23 puntos). HU22 está </span><em><span>En curso</span></em><span> (Jira, desde el 8 de noviembre). Las 7 restantes y los 3 escenarios de calidad siguen en </span><em><span>Por hacer</span></em><span>.</span></p></li><li><p><strong><span>En </span></strong><code><strong><span>main</span></strong></code><span> están integradas HU16 (#102), HU08 (#104), HU09 (#105, #107 y #108) y HU15 (#106). El backend de HU22 (#110, cancelación y renovación de pólizas) también se integró el 8 de noviembre; su parte Android sigue pendiente, por eso la historia aún no está en </span><em><span>Listo</span></em><span>.</span></p></li><li><p><span>El sprint va en 23 de 62 puntos frente a 18,6 de la línea ideal, por lo que se encuentra 4,4 puntos por encima del avance esperado para el cierre de la primera semana.</span></p></li></ul><div><hr></div><h2><span>Burndown Chart</span></h2><p><span>El sprint inició con 62 puntos pendientes.</span></p><p><span>La primera línea es el avance ideal, la segunda el avance según Jira (solo historias en </span><em><span>Listo</span></em><span>) y la tercera los puntos cuyo código ya está integrado en </span><code><span>main</span></code><span>. La línea ideal baja 3,1 puntos por día y llega a 0 el 22 de noviembre.</span></p><pre><code><span>xychart-beta
-    title "Sprint 3 — Burndown (puntos restantes) al 8 nov"
-    x-axis <span>["2 nov", "3 nov", "4 nov", "5 nov", "6 nov", "7 nov", "8 nov"]</span>
-    y-axis "Puntos restantes" 0 --&gt; 65
-    line <span>[62, 58.9, 55.8, 52.7, 49.6, 46.5, 43.4]</span>
-    line <span>[62, 62, 62, 62, 62, 49, 39]</span>
-    line <span>[62, 62, 62, 62, 62, 49, 39]</span></span></code></pre>
-Día | Ideal | Jira (Listo) | Integrado en main | Evento principal
--- | -- | -- | -- | --
-2 nov | 62 | 62 | 62 | Inicio del Sprint 3 en Jira
-3 nov | 58,9 | 62 | 62 | Cierre del Sprint 2 en Jira; EC03 pasa a Listo
-4 nov | 55,8 | 62 | 62 | PR #102 de HU16 (endosos) abierto; despliegue manual en AWS (AWS Infra #4)
-5 nov | 52,7 | 62 | 62 | Sin integraciones
-6 nov | 49,6 | 62 | 62 | Infraestructura de secretos y URL pública integrada (#103); despliegue en AWS (AWS Infra #5)
-7 nov | 46,5 | 49 | 49 | HU16 (#102) y HU08 (#104) integradas en main y en Listo el mismo día (13 puntos); PR #106 de HU15 abierto y HU15 pasa a En revisión
-8 nov | 43,4 | 39 | 39 | HU09 queda integrada con backend (#105) y Android (#107 y #108); HU15 se integra mediante #106. HU22 mantiene su backend integrado (#110) y continúa En curso por la parte Android pendiente
-
-<p><span>Las 5 ejecuciones desde la #77 terminaron en verde. Los PR #106, #107 y #108 quedaron posteriormente integrados con sus comprobaciones de GitHub en verde.</span></p><p><span>El workflow manual </span><code><span>AWS Infra</span></code><span> se ejecutó dos veces, el 4 de noviembre (#4) y el 6 de noviembre (#5), las dos con éxito.</span></p><h3><span>Documentación técnica agregada</span></h3><ul><li><p><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/endosos.md"><code><span>docs/endosos.md</span></code></a><span> (HU16).</span></p></li><li><p><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu16/README.md"><code><span>docs/evidencias/hu16/README.md</span></code></a><span> (prueba manual de HU16).</span></p></li><li><p><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/desembolsos.md"><code><span>docs/desembolsos.md</span></code></a><span> (HU15).</span></p></li><li><p><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu15/README.md"><code><span>docs/evidencias/hu15/README.md</span></code></a><span> (prueba manual de HU15).</span></p></li><li><p><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/ciclo-vida-poliza.md"><code><span>docs/ciclo-vida-poliza.md</span></code></a><span> (HU22: renovación y cancelación de pólizas).</span></p></li><li><p><span>Actualización de </span><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/recaudo-pagos.md"><code><span>docs/recaudo-pagos.md</span></code></a><span>.</span></p></li><li><p><span>Actualización de </span><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/DESPLIEGUE.md"><code><span>infra/aws/DESPLIEGUE.md</span></code></a><span> y </span><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/README.md"><code><span>infra/aws/README.md</span></code></a><span> con los secretos y la URL pública.</span></p></li></ul><h2><span>Tablero del proyecto</span></h2><p><a href="https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3"><span>Tablero del Sprint 3 en Jira</span></a></p><h2><span>Video de la semana</span></h2><p><a><span>Video VoiceThread</span></a></p><ul><li><p><br></p><h3><a href="https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog"><span>Sprint 3 Backlog</span></a></h3></li><li><p><br></p><h3><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Pr%C3%A1cticas-CI-CD"><span>Prácticas CI/CD</span></a></h3></li><li><p><br></p><h3><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Revisi%C3%B3n-autom%C3%A1tica-de-c%C3%B3digo"><span>Revisión automática de código</span></a></h3></li><li><p><br></p><h3><a href="https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas"><span>Estrategia de pruebas</span></a></h3></li></ul></body></html># Semana 13 — Sprint 3, semana 1 (avance parcial)
+# Semana 13 — Sprint 3, semana 1 (avance parcial)
 
 Sprint 3 del Proyecto Final 2: del 2 al 22 de noviembre de 2026 (en Jira, *BPM Sprint 3*, iniciado el 2 de noviembre). Esta página es el corte al domingo 8 de noviembre, primera de las tres semanas del sprint.
 
@@ -219,7 +202,7 @@ EC03, que quedó *Por hacer* en la página de la Semana 12, pasó a *Listo* el 3
 
 ### Sprint Backlog y asignación por integrante
 
-[[Sprint 3 Backlog en Jira](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)
+[Sprint 3 Backlog en Jira](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)
 
 | Historia | Jira | Responsable | Puntos | Estado al 8 nov |
 |----------|------|-------------|-------:|-----------------|
@@ -242,14 +225,14 @@ Las fechas corresponden a la hora de Colombia.
 
 | PR | Integrante | Trabajo realizado | Aprobación | Fusionado por | Resultado |
 |----|-----------|-------------------|------------|---------------|-----------|
-| [[#102](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/102)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/102) | Harold Virgüez | HU16 — Modificación de coberturas, beneficiarios y endosos, con evidencias de prueba manual | Fernando Parra | Harold Virgüez | Fusionado 7 nov 20:48 |
-| [[#103](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/103)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/103) | Juan Esteban Herrera | Infraestructura AWS: secretos de la aplicación y URL pública | Sin aprobación registrada | Juan Esteban Herrera | Fusionado 6 nov 00:13, con el CI fallido |
-| [[#104](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/104)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/104) | Fernando Parra | HU08 — Billetera offline en Android: caché cifrada, sincronización y aislamiento entre usuarios | Harold Virgüez | Harold Virgüez | Fusionado 7 nov 20:49 |
-| [[#105](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/105)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/105) | Fernando Parra | HU09 — Exclusiones principales de las pólizas (backend) | Harold Virgüez | Fernando Parra | Fusionado 8 nov 08:22 |
-| [[#106](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/106)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/106) | Harold Virgüez | HU15 — Desembolso automatizado e idempotente de indemnizaciones, con evidencias | Juan Esteban Herrera | No verificado | Fusionado 8 nov 14:52 |
-| [[#107](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/107)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/107) | Fernando Parra | HU09 — Pantalla de detalle de póliza en Android y caché offline del detalle | Sin aprobación registrada | No verificado | Fusionado 8 nov |
-| [[#108](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/108)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/108) | Fernando Parra | Contiene el detalle de póliza de HU09, más barra de navegación persistente e iconografía en Android | Juan Esteban Herrera | No verificado | Fusionado 8 nov 14:51 |
-| [[#110](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/110)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/110) | Juan Esteban Herrera | HU22 — Cancelación y renovación de pólizas (backend): endpoints, pago aprobado que renueva la póliza, 117 pruebas y documentación | Sin aprobación registrada | Juan Esteban Herrera | Fusionado 8 nov 20:13, con el CI en verde |
+| [#102](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/102) | Harold Virgüez | HU16 — Modificación de coberturas, beneficiarios y endosos, con evidencias de prueba manual | Fernando Parra | Harold Virgüez | Fusionado 7 nov 20:48 |
+| [#103](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/103) | Juan Esteban Herrera | Infraestructura AWS: secretos de la aplicación y URL pública | Sin aprobación registrada | Juan Esteban Herrera | Fusionado 6 nov 00:13, con el CI fallido |
+| [#104](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/104) | Fernando Parra | HU08 — Billetera offline en Android: caché cifrada, sincronización y aislamiento entre usuarios | Harold Virgüez | Harold Virgüez | Fusionado 7 nov 20:49 |
+| [#105](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/105) | Fernando Parra | HU09 — Exclusiones principales de las pólizas (backend) | Harold Virgüez | Fernando Parra | Fusionado 8 nov 08:22 |
+| [#106](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/106) | Harold Virgüez | HU15 — Desembolso automatizado e idempotente de indemnizaciones, con evidencias | Juan Esteban Herrera | No verificado | Fusionado 8 nov 14:52 |
+| [#107](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/107) | Fernando Parra | HU09 — Pantalla de detalle de póliza en Android y caché offline del detalle | Sin aprobación registrada | No verificado | Fusionado 8 nov |
+| [#108](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/108) | Fernando Parra | Contiene el detalle de póliza de HU09, más barra de navegación persistente e iconografía en Android | Juan Esteban Herrera | No verificado | Fusionado 8 nov 14:51 |
+| [#110](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/pull/110) | Juan Esteban Herrera | HU22 — Cancelación y renovación de pólizas (backend): endpoints, pago aprobado que renueva la póliza, 117 pruebas y documentación | Sin aprobación registrada | Juan Esteban Herrera | Fusionado 8 nov 20:13, con el CI en verde |
 
 ### Distribución de Pull Requests
 
@@ -268,7 +251,7 @@ Las fechas corresponden a la hora de Colombia.
 
 ### Ejecución de pruebas
 
-[[Estrategia de pruebas](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas)
+[Estrategia de pruebas](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas)
 
 El pipeline (`.github/workflows/ci.yml`) ejecuta Ruff y Pytest con cobertura en cada pull request y publica sus resultados como artefacto. El corte detallado de ejecuciones utilizado para esta sección corresponde a los runs #70 a #81: 8 en verde, 3 fallidas y 1 cancelada.
 
@@ -284,23 +267,23 @@ El workflow manual `AWS Infra` se ejecutó dos veces, el 4 de noviembre (#4) y e
 
 ### Documentación técnica agregada
 
-- [`[docs/endosos.md](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/endosos.md)`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/endosos.md) (HU16).
-- [`[docs/evidencias/hu16/README.md](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu16/README.md)`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu16/README.md) (prueba manual de HU16).
-- [`[docs/desembolsos.md](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/desembolsos.md)`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/desembolsos.md) (HU15).
-- [`[docs/evidencias/hu15/README.md](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu15/README.md)`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu15/README.md) (prueba manual de HU15).
-- [`[docs/ciclo-vida-poliza.md](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/ciclo-vida-poliza.md)`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/ciclo-vida-poliza.md) (HU22: renovación y cancelación de pólizas).
-- Actualización de [`[docs/recaudo-pagos.md](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/recaudo-pagos.md)`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/recaudo-pagos.md).
-- Actualización de [`[infra/aws/DESPLIEGUE.md](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/DESPLIEGUE.md)`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/DESPLIEGUE.md) y [`[infra/aws/README.md](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/README.md)`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/README.md) con los secretos y la URL pública.
+- [`docs/endosos.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/endosos.md) (HU16).
+- [`docs/evidencias/hu16/README.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu16/README.md) (prueba manual de HU16).
+- [`docs/desembolsos.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/desembolsos.md) (HU15).
+- [`docs/evidencias/hu15/README.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu15/README.md) (prueba manual de HU15).
+- [`docs/ciclo-vida-poliza.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/ciclo-vida-poliza.md) (HU22: renovación y cancelación de pólizas).
+- Actualización de [`docs/recaudo-pagos.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/recaudo-pagos.md).
+- Actualización de [`infra/aws/DESPLIEGUE.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/DESPLIEGUE.md) y [`infra/aws/README.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/infra/aws/README.md) con los secretos y la URL pública.
 
 ## Tablero del proyecto
 
-[[Tablero del Sprint 3 en Jira](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3)](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3)
+[Tablero del Sprint 3 en Jira](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3)
 
 ## Video de la semana
 
 [Video VoiceThread](agregar-enlace)
 
-- ### [[Sprint 3 Backlog](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)
-- ### [[Prácticas CI/CD](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Pr%C3%A1cticas-CI-CD)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Pr%C3%A1cticas-CI-CD)
-- ### [[Revisión automática de código](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Revisi%C3%B3n-autom%C3%A1tica-de-c%C3%B3digo)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Revisi%C3%B3n-autom%C3%A1tica-de-c%C3%B3digo)
-- ### [[Estrategia de pruebas](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas)](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas)
+- ### [Sprint 3 Backlog](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog)
+- ### [Prácticas CI/CD](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Pr%C3%A1cticas-CI-CD)
+- ### [Revisión automática de código](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Revisi%C3%B3n-autom%C3%A1tica-de-c%C3%B3digo)
+- ### [Estrategia de pruebas](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas)
