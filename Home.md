@@ -8,6 +8,9 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 - Harold Virgüez
 - Juan Sebastian Herrera
 - Fernando Parra
+## [[Semana 14]]
+Avance Sprint 3 del Proyecto Final 2: del 9 al 15 de noviembre de 2026 (semana 2 de 3).
+
 ## [[Semana 13]]
 
 Avance Sprint 3 del Proyecto Final 2: del 2 al 8 de noviembre de 2026 (semana 1 de 3). Finalizadas 2 de las 12 historias de usuario comprometidas, 13 de 62 puntos de historia y 5 de 37 puntos de valor de negocio.
