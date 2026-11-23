@@ -9,7 +9,7 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 - Juan Sebastian Herrera
 - Fernando Parra
 ## [[Semana 15]]
-
+Cierre Sprint 3 del Proyecto Final 2: del 16 al 22 de noviembre de 2026. Esta página presenta el cierre del sprint, al domingo 22 de noviembre, y reúne las evidencias de la entrega final.
 
 ## [[Semana 14]]
 Avance Sprint 3 del Proyecto Final 2: del 9 al 15 de noviembre de 2026 (semana 2 de 3).
