@@ -8,6 +8,9 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 - Harold Virgüez
 - Juan Sebastian Herrera
 - Fernando Parra
+## [[Semana 15]]
+
+
 ## [[Semana 14]]
 Avance Sprint 3 del Proyecto Final 2: del 9 al 15 de noviembre de 2026 (semana 2 de 3).
 
