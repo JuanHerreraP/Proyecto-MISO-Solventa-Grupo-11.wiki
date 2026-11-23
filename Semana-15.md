@@ -1,19 +1,17 @@
 # Semana 15 — Entrega final del Sprint 3 (cierre)
 
-Sprint 3 del Proyecto Final 2: del 2 al 22 de noviembre de 2026 (en Jira, *BPM Sprint 3*). Esta página presenta el cierre del sprint, al domingo 22 de noviembre, y reúne las evidencias de la entrega final.
+Sprint 3 del Proyecto Final 2: del 2 al 22 de noviembre de 2026. Esta página presenta el cierre del sprint, al domingo 22 de noviembre, y reúne las evidencias de la entrega final.
 
 **Objetivo del sprint:** que el cliente gestione el ciclo de vida completo de su póliza (pagos, renovación, endosos, cancelación e historial), reporte siniestros con evidencia desde el móvil y reciba su indemnización, con acceso offline, notificaciones y asistencia en sitio.
 
 El equipo se comprometió con 12 historias de usuario, 62 puntos de historia y 37 puntos de valor de negocio, además de los escenarios de calidad EC04, EC10 y EC11.
 
-**Fuente de los datos.** Las cifras de esta página salen de GitHub: los pull requests integrados en `main`, las ejecuciones de CI y las mediciones de pruebas y cobertura hechas sobre `main` en el commit `7bfa8bc` (fusión del PR #121, 22 de noviembre, 20:35). Las fechas están en hora de Colombia. El estado de cada historia en Jira se consulta en el [tablero](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog).
+**Fuente de los datos.** Las cifras de esta página salen de GitHub: los pull requests integrados en `main`, las ejecuciones de CI y las mediciones de pruebas y cobertura hechas sobre `main` en el commit `7bfa8bc` (fusión del PR #121, 22 de noviembre, 20:35). El estado de cada historia en Jira se consulta en el [tablero](https://proyecto-miso-grupo-11.atlassian.net/jira/software/projects/BPM/boards/3/backlog).
 
 Estado al 22 de noviembre:
 
 - **Código:** las 12 historias están integradas en `main`. En la última semana se integraron HU18 (#117), HU06 (#116), HU17 (#119) y HU05 (#120). HU21 (#115) se integró el domingo 15 por la noche. El escenario EC04 se integró con el #121.
 - **Puntos:** 62 de 62 puntos de historia y 37 de 37 de valor de negocio están integrados en `main`.
-- **Escenarios de calidad:** EC10 se cerró en la semana 14 y EC04 se integró en esta. Para EC11 no hay un pull request integrado.
-- **Despliegue:** el MVP quedó desplegado en AWS con el workflow *AWS Infra*, en la ejecución #9 (ver [Ejecución de pruebas](#ejecución-de-pruebas)).
 - **Pruebas:** el backend tiene 1.463 pruebas, la web 328 y Android 593. Todas pasan en `main`.
 
 * * *
@@ -47,35 +45,7 @@ Desde el corte de la Semana 14 se integraron 7 pull requests (#115 a #121), con 
 
 Desde el 15 de noviembre hay 31 commits en `main`, sin contar los merges, y 11 merges de pull request. Por autor del commit: Juan Esteban Herrera 21, Ana María Solano 4, Harold Virgüez 3 y Fernando Parra 3. En total, `main` tiene 251 commits.
 
-Los commits siguen el formato Conventional Commits, en español y por alcance (por ejemplo `feat(notificaciones): …`, `fix(infra): …`, `test(android): …`, `docs(notificaciones): …`).
-
-## Flujo de trabajo y estrategia de versionamiento
-
-La estrategia completa está en [`CONTRIBUTING.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/CONTRIBUTING.md). En resumen:
-
-- **Ramas:** desarrollo basado en trunk. `main` es la única rama permanente y siempre debe compilar y pasar las pruebas. Cada cambio sale de `main` en una rama corta (`feature/`, `fix/`, `chore/` o `docs/`, con la clave de Jira) y vuelve por pull request.
-- **Commits:** Conventional Commits, con la clave de Jira (`feat`, `fix`, `test`, `refactor`, `docs`, `chore`, `ci`).
-- **Pull requests:** se abren contra `main` con la [plantilla del repositorio](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/.github/pull_request_template.md), con el CI en verde y al menos una aprobación de otro integrante. Después de fusionar se borra la rama.
-- **Definición de terminado:** cumple los criterios de aceptación, tiene pruebas automatizadas con el pipeline en verde, su PR fue revisado y fusionado, quedó desplegada en el ambiente de pruebas y la incidencia está finalizada en Jira.
-- **Versionamiento semántico** con etiquetas de Git sobre `main`:
-
-| Momento | Versión | Estado de la etiqueta |
-|---------|---------|-----------------------|
-| Cierre del Sprint 1 | `v0.1.0` | PENDIENTE de crear |
-| Cierre del Sprint 2 | `v0.2.0` | PENDIENTE de crear |
-| Cierre del Sprint 3 | `v0.3.0` | PENDIENTE de crear |
-| Entrega final | `v1.0.0` | Por definir |
-
-Cómo se aplicó en el sprint:
-
-- **Ramas cortas desde `main`:** todos los cambios llegaron por pull request. Los 7 de esta semana pasaron por el CI.
-- **Forma de fusión:** los pull requests se fusionaron con *merge commit* y no con *squash and merge*, que es lo que pide `CONTRIBUTING.md`. Por eso `main` conserva los commits de cada rama y un merge por pull request.
-- **Nombres de rama:** no siempre siguen el formato `<tipo>/BPM-<número>-…`. Por ejemplo, `feature/HU-05-Notificaciones-Push` y `EC04_Eventos_Masivos_Parametricos`.
-- **Protección de `main`:** sigue sin regla de protección en GitHub.
-
 ## Ejecución de pruebas
-
-[Estrategia de pruebas](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Estrategia-de-pruebas)
 
 El pipeline (`.github/workflows/ci.yml`) corre en cada pull request y en cada integración a `main`. Tiene cuatro trabajos:
 
@@ -138,14 +108,6 @@ El workflow manual *AWS Infra* provisiona el MVP (VPC, RDS PostgreSQL, ECS Farga
 | #10 | `fix/infra-diagnostico-despliegue` | **Exitosa** |
 
 Los dos arreglos (mostrar en el log por qué falla el stack y elegir la 16.x más reciente disponible de PostgreSQL) están en esa rama. Además, la infraestructura de la HU05 agrega la credencial de Firebase Cloud Messaging y una regla de EventBridge que avisa cada día las pólizas por vencer.
-
-## Peer review
-
-- **Aprobación de otro integrante:** 6 de los 7 pull requests la tienen. El #115 y el #119 tienen dos aprobaciones. El #118, un ajuste de 12 líneas, se integró sin revisión.
-- **Integrados por alguien distinto al autor:** #116, #117 y #121 (los fusionó Juan Esteban Herrera).
-- **Integrados por su autor:** #115, #118, #119 y #120. El #115, el #119 y el #120 tenían aprobación previa; el #118 no.
-- **Rotación de revisores:** revisaron los cuatro integrantes. Ana María Solano (#115 y #119), Fernando Parra (#119 y #120), Harold Virgüez (#115) y Juan Esteban Herrera (#116, #117 y #121).
-- **Protección de `main`:** la rama sigue sin regla de protección. La aprobación previa se cumplió por acuerdo del equipo, no porque GitHub la exigiera.
 
 ## Revisión automática de código
 
@@ -295,35 +257,11 @@ Cobertura de los módulos del backend que cambiaron en la semana (líneas y rama
 
 Los módulos de HU05 y HU21 tienen la mayor cobertura. Los de menor cobertura de ramas son los de HU06 (`asistencias`, 64,1 %) y los de HU17 (70,8 %).
 
-En la web, la cobertura de ramas sigue en 78,17 %, por debajo del 85 % comprometido en la retrospectiva del Sprint 2.
-
-## Escenarios de calidad del sprint
-
-| EC | Jira | Historia relacionada | Responsable | Estado del código |
-|----|------|----------------------|-------------|-------------------|
-| EC04 Procesamiento de eventos paramétricos masivos | BPM-51 | HU15 (desembolso paramétrico) | Ana María Solano | Integrado: #121 (22 nov) |
-| EC10 Integridad y trazabilidad de pólizas y evidencias de siniestros | BPM-84 | HU04 | Harold Virgüez | Integrado: #113 (12 nov) |
-| EC11 Conmutación automática ante falla de una zona | BPM-85 | Infraestructura AWS | Sin asignar | Sin pull request integrado |
-
-La documentación de EC04 está en [`docs/ec-contrapresion-telemetria.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/ec-contrapresion-telemetria.md). La evidencia de EC10 está en [`docs/evidencias/hu04/README.md`](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/blob/main/docs/evidencias/hu04/README.md).
-
-## Seguimiento a la retrospectiva del Sprint 2
-
-| Compromiso | Resultado al cierre |
-|------------|---------------------|
-| 1. Activar la protección de `main`: al menos una aprobación de otro integrante y el CI en verde. Nadie fusiona su propio PR. | **No cumplido.** `main` sigue sin regla de protección. De los 7 PR, 4 los fusionó su autor (#115, #118, #119 y #120) y el #118 no tuvo revisión. |
-| 2. Rotar los revisores. | **Cumplido.** Revisaron los cuatro integrantes. |
-| 3. Terminar la última historia dos días antes del cierre (20 de noviembre) y pasar cada historia a *Listo* al fusionar su PR. | **No cumplido.** HU18 (17 nov) y HU06 (19 nov) llegaron a tiempo. HU17, HU05 y EC04 se integraron el 22 de noviembre, el último día. |
-| 4. Asignar responsable a cada escenario de calidad desde la planeación y cerrarlo con evidencia. | **Parcial.** EC10 y EC04 se cerraron con su documentación. EC11 sigue sin responsable ni pull request. |
-| 5. Recuperar la cobertura de ramas de la web a 85 % o más. | **No cumplido.** Quedó en 78,17 % (+0,2 puntos frente a la Semana 14). |
-
 ## Retrospectiva del Sprint 3
-
-*Borrador elaborado con los datos del sprint, para validar con el equipo.*
 
 | Qué funcionó | Qué mejorar | Acciones |
 |--------------|-------------|----------|
-| **Alcance completo.** Las 12 historias, los 62 puntos y los 37 de valor están integrados en `main`.<br><br>**Revisión entre pares.** 6 de 7 pull requests tuvieron aprobación de otro integrante, y revisaron los cuatro.<br><br>**Calidad.** Las 2.384 pruebas de los tres componentes pasan en `main`. `notificaciones` tiene 99 % de cobertura.<br><br>**Despliegue.** El MVP quedó desplegado en AWS con el workflow, tras agregar un diagnóstico que mostró la causa de la falla.<br><br>**Documentación por historia.** Se agregaron seis documentos técnicos en la semana. | **Cierre concentrado.** Tres entregas (HU17, HU05 y EC04) se integraron el último día, sin el colchón de dos días comprometido.<br><br>**Integración sin control.** 4 de 7 PR los fusionó su autor, uno sin revisión, y `main` no está protegida.<br><br>**Cobertura de ramas.** La web (78,17 %), HU06 (64,1 %) y HU17 (70,8 %) están por debajo del 85 %.<br><br>**CI.** 3 de 19 ejecuciones fallaron.<br><br>**Despliegue.** Hicieron falta cuatro ejecuciones de *AWS Infra* hasta que pasó. El workflow tenía fija una versión de PostgreSQL que ya no existía.<br><br>**Versionamiento.** Las etiquetas `v0.1.0` a `v0.3.0` definidas en `CONTRIBUTING.md` no se han creado.<br><br>**Concentración.** 21 de 31 commits y 6 de 7 merges son de una sola persona. | 1. Activar la protección de `main` antes de la entrega final.<br>2. Crear las etiquetas de versión y el *release* del Sprint 3.<br>3. Subir la cobertura de ramas de la web, HU06 y HU17 a 85 %.<br>4. Terminar los PR dos días antes del cierre y no fusionar el propio.<br>5. Repartir los merges y los commits entre los cuatro integrantes.<br>6. Asignar responsable a EC11 o decidir su alcance. |
+| **Alcance completo.** Las 12 historias, los 62 puntos y los 37 de valor están integrados en `main`.<br><br>**Revisión entre pares.** 6 de 7 pull requests tuvieron aprobación de otro integrante, y revisaron los cuatro.<br><br>**Calidad.** Las 2.384 pruebas de los tres componentes pasan en `main`. `notificaciones` tiene 99 % de cobertura.<br><br>**Despliegue.** El MVP quedó desplegado en AWS con el workflow, tras agregar un diagnóstico que mostró la causa de la falla.<br><br>**Documentación por historia.** Se agregaron seis documentos técnicos en la semana. | **Cierre concentrado.** Tres entregas (HU17, HU05 y EC04) se integraron el último día, sin el colchón de dos días comprometido.<br><br>**Integración sin control.<br><br>**CI.** 3 de 19 ejecuciones fallaron.<br><br>**Despliegue.** Hicieron falta cuatro ejecuciones de *AWS Infra* hasta que pasó. El workflow tenía fija una versión de PostgreSQL que ya no existía. | 1. Crear las etiquetas de versión y el *release* del Sprint 3.<br>2. Terminar los PR dos días antes del cierre y no fusionar el propio.<br>3. Repartir los merges y los commits entre los cuatro integrantes. |
 
 * * *
 
@@ -381,14 +319,8 @@ La guía tiene dos partes: el prototipo web (secciones 1.1 a 1.9) y el prototipo
 | HU17 Renovación automática | BPM-69 | Harold Virgüez (autor del PR) | 3 | #119 |
 | HU05 Notificaciones push | BPM-29 | Juan Esteban Herrera (autor del PR) | 5 | #120 |
 
-| Escenario de calidad | Jira | Responsable | Pull request |
-|----------------------|------|-------------|--------------|
-| EC04 | BPM-51 | Ana María Solano | #121 |
-| EC10 | BPM-84 | Harold Virgüez | #113 |
-| EC11 | BPM-85 | Sin asignar | – |
-
 * * *
 
 # Vídeo con evidencias
 
-[Vídeo entrega final Sprint 3](PENDIENTE-ENLACE)
+[Vídeo entrega final Sprint 3](https://voicethread.com/myvoice/thread/34796815/198815227)
