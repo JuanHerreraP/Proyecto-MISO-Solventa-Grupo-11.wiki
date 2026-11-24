@@ -59,11 +59,11 @@ Además, AWS API Gateway es un servicio administrado, por lo cual reduce el esfu
 - Con una sola ruta no hay límites ni políticas distintas por canal.
 - El gateway tiene además una URL directa, que se reserva para diagnóstico.
 
-### Decisión de arquitectura (Sprint 3)
+### Decisión de arquitectura
 
 - **Contexto:** el diseño inicial planteaba un gateway que validara la autenticación y los permisos, y que enrutara a un BFF Web, un BFF Móvil y Distribución y Socios.
 - **Decisión:** se mantuvo un gateway que enruta, limita y registra, con la autenticación y la autorización dentro de la API, y una API única para todos los canales.
-- **Razón:** se priorizó completar las 12 historias del sprint y mantener estable el MVP desplegado. Pasar la autenticación al gateway y crear los BFF exigía cambiar la web, Android, el backend y la infraestructura, con una estimación de 16 a 26 días-persona.
+- **Razón:** se priorizó completar las historias de usuario comprometidas y mantener estable el MVP desplegado. Pasar la autenticación al gateway y crear los BFF exigía cambiar la web, Android, el backend y la infraestructura, con una estimación de 16 a 26 días-persona.
 - **Consecuencias:** las limitaciones descritas arriba. La seguridad no se pierde, porque la API valida cada solicitud, pero queda en una sola capa.
 
 ### Evolución prevista

@@ -65,11 +65,11 @@ No se seleccionaron backends completamente independientes porque duplicarían re
 - Los cambios de un canal pueden afectar a los demás, porque comparten los endpoints comunes.
 - Con los BFF habría que mantener dos fachadas y vigilar que no dupliquen lógica.
 
-### Decisión de arquitectura (Sprint 3)
+### Decisión de arquitectura
 
 - **Contexto:** el diseño inicial planteaba un BFF Web y un BFF Móvil detrás del API Gateway.
 - **Decisión:** se mantuvo una API única compartida por todos los canales, con endpoints y sesión propios de cada uno.
-- **Razón:** se priorizó completar las 12 historias del sprint y mantener estable el MVP desplegado. Crear los BFF exigía cambiar la web, Android, el backend y la infraestructura, con una estimación de 16 a 26 días-persona.
+- **Razón:** se priorizó completar las historias de usuario comprometidas y mantener estable el MVP desplegado. Crear los BFF exigía cambiar la web, Android, el backend y la infraestructura, con una estimación de 16 a 26 días-persona.
 - **Consecuencias:** las limitaciones descritas arriba. El patrón queda documentado como evolución, no como una parte implementada.
 
 ### Evolución prevista
