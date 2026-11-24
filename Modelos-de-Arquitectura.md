@@ -4,7 +4,11 @@
 
 La vista funcional general muestra cómo se divide Solventa en componentes y cómo estos colaboran para atender el portal web, la aplicación Android y los sistemas de socios.
 
-Los tres canales ingresan mediante un API Gateway. Desde allí, las solicitudes se dirigen al BFF Web, al BFF Móvil o al componente de Distribución y Socios. Estos componentes utilizan los mismos servicios de dominio para evitar duplicar las reglas de cotización, perfilamiento, suscripción, pólizas, pagos y siniestros.
+Los tres canales ingresan mediante un API Gateway, que limita el consumo, registra los accesos y reenvía las solicitudes a la API de Solventa. La API es un monolito modular: los servicios de dominio son módulos de un mismo backend, que valida la autenticación, los roles y los scopes. Los BFF Web y Móvil son una evolución prevista (ver el Patrón 2).
+
+Los servicios de dominio reúnen las reglas de cotización, perfilamiento y suscripción, pólizas, pagos, siniestros y notificaciones, sin duplicarlas entre canales. El perfilamiento aporta a la cotización el dictamen de suscripción y la extraprima. El cliente cotiza, paga, firma el contrato y la póliza se emite al firmar.
+
+Los proveedores externos están detrás de puertos y adaptadores. En esta versión son simuladores, salvo Firebase Cloud Messaging, que entrega las notificaciones push. Los eventos de telemetría se encolan en Amazon SQS y los procesa un worker.
 
 **Diagrama**
 ```mermaid
@@ -16,96 +20,93 @@ subgraph Canales["Canales"]
 end
 
 subgraph Gateway["API y Ruteo"]
-    ApiGW["API Gateway (auth, rate limiting, scopes)"]
-    BFF_Web["BFF Web"]
-    BFF_Movil["BFF Móvil"]
+    ApiGW["API Gateway (límites de consumo, registro de accesos y ruteo)"]
 end
 
-subgraph Core["Servicios de Dominio"]
+subgraph Core["API de Solventa: backend único con servicios de dominio (autenticación, roles y scopes)"]
     MS_Auth["Identidad, KYC y Consentimiento"]
-    MS_Risk["Perfilamiento de Riesgo"]
+    MS_Risk["Perfilamiento de Riesgo y Suscripción (dictamen)"]
     MS_Rating["Cotización y Precio"]
-    MS_Under["Suscripción"]
-    MS_Policy["Emisión y Ciclo de Vida"]
-    MS_Pay["Cobros y Pagos"]
-    MS_Claims["Siniestros"]
+    MS_Pay["Cobros, Pagos y Desembolsos"]
+    MS_Policy["Emisión y Ciclo de Vida (firma y renovación automática)"]
+    MS_Claims["Siniestros y Asistencia"]
     MS_Partners["Distribución y Socios"]
+    MS_Notif["Notificaciones"]
+    MS_Ingesta["Ingesta de telemetría (API Key)"]
 end
 
-EventBus["Event Bus"]
+subgraph Asincrono["Procesamiento asíncrono y programado"]
+    Cola["Cola SQS de telemetría"]
+    Worker["Worker de telemetría"]
+    Programador["Programador diario (EventBridge)"]
+end
 
 subgraph Adaptadores["Adaptadores (aislamiento de terceros)"]
     Ad_OF["Adaptador Open Finance"]
     Ad_OD["Adaptador Open Data"]
-    Ad_KYC["Adaptador KYC / AML"]
+    Ad_KYC["Adaptador KYC"]
     Ad_Pay["Adaptador Pagos"]
     Ad_Sign["Adaptador Firma Electrónica"]
-    Ad_Tele["Adaptador Telemetría"]
+    Ad_Push["Adaptador Push"]
 end
 
 subgraph Externos["Proveedores Externos"]
-    Ext_OF["Open Finance"]
-    Ext_OD["Open Data"]
-    Ext_KYC["Proveedor KYC / AML"]
-    Ext_Pay["Pasarela de Pagos"]
-    Ext_Sign["Firma Electrónica"]
-    Ext_Tele["Telemetría / IoT"]
+    Ext_OF["Open Finance (simulado)"]
+    Ext_OD["Open Data (simulado)"]
+    Ext_KYC["Proveedor KYC (simulado)"]
+    Ext_Pay["Pasarela de Pagos (simulada)"]
+    Ext_Sign["Firma Electrónica (simulada)"]
+    Ext_Tele["Telemetría / IoT (simulada)"]
+    Ext_FCM["Firebase Cloud Messaging"]
 end
 
-%% Conectores Capa 1 a Capa 2
+Evolucion["Evolución prevista: BFF Web y Móvil, autorizador JWT en el gateway y rutas por canal"]
+
+%% Conectores de los canales
 Web -->|HTTPS / REST| ApiGW
 Movil -->|HTTPS / REST| ApiGW
-Socios -->|HTTPS / REST| ApiGW
+Socios -->|HTTPS / API versionada, credenciales y scopes| ApiGW
+Ext_Tele -->|Webhook con API Key| ApiGW
 
-%% Conectores Internos de Capa 2
-ApiGW -->|Filtro & Enrutamiento Seguro| BFF_Web
-ApiGW -->|Filtro & Enrutamiento Seguro| BFF_Movil
+%% Del gateway a la API
+ApiGW -->|Reenvía las solicitudes| Core
+ApiGW -.->|Hoja de ruta| Evolucion
 
-%% Flujo de Control: BFF Web hacia el Core
-BFF_Web -->|1. Solicitar Emisión| MS_Policy
-BFF_Web -->|2. Evaluar Viabilidad| MS_Under
-BFF_Web -->|3. Consultar Tarifas| MS_Rating
-BFF_Web -->|4. Sincronizar Alianzas| MS_Partners
+%% Flujo del core transaccional
+MS_Partners -->|Cotizar con credenciales del socio y registrar su origen| MS_Rating
+MS_Risk -->|Perfil, dictamen y extraprima| MS_Rating
+MS_Rating -->|Cotización aceptada: cobrar la prima| MS_Pay
+MS_Pay -->|Pago aprobado: contrato y firma| MS_Policy
+MS_Claims -->|Aprobar y desembolsar la indemnización| MS_Pay
+MS_Claims -->|Cambio de estado y pago paramétrico| MS_Notif
+MS_Policy -->|Avisos de vencimiento| MS_Notif
 
-%% Flujo de Control: BFF Móvil hacia el Core
-BFF_Movil -->|1. Reportar Reclamación| MS_Claims
-BFF_Movil -->|2. Autenticación Biométrica| MS_Auth
-BFF_Movil -->|3. Consultar Cotización| MS_Rating
-BFF_Movil -->|4. Descargar Certificados| MS_Policy
+%% Telemetría paramétrica
+MS_Ingesta -.->|Publicar evento| Cola
+Cola -.->|Consumir evento| Worker
+Worker -->|Crear el siniestro paramétrico| MS_Claims
+Programador -.->|Job diario de vencimientos| MS_Notif
 
-%% Flujo de Control Interno del Core transaccional
-MS_Partners -->|Cargar Parámetros del Socio| MS_Rating
-MS_Risk -->|Suministrar Perfil para Tarifación| MS_Rating
-MS_Rating -->|Enviar Prima Calculada| MS_Under
-MS_Under -->|Aprobar Riesgo Técnico| MS_Policy
-MS_Policy -->|Gatillar Cobro de Cobertura| MS_Pay
-MS_Claims -->|Dispersar Pago de Indemnización| MS_Pay
+%% Conexiones con los adaptadores
+MS_Risk -->|Verificar historial financiero| Ad_OF
+Ad_OF -->|HTTPS| Ext_OF
 
-%% Conexiones con el Event Bus (Siniestralidad Paramétrica)
-MS_Claims -.->|Publicar evento paramétrico asíncrono| EventBus
-EventBus -.->|Disparar pago automático asíncrono| MS_Pay
+MS_Risk -->|Consultar datos públicos| Ad_OD
+Ad_OD -->|HTTPS| Ext_OD
 
-%% Conexiones e Integración de Adaptadores del Core
-MS_Risk -->|Verificar Historial Financiero| Ad_OF
-MS_Rating -->|Enriquecer Análisis con Open Finance| Ad_OF
-Ad_OF -->|Llamada API Externa HTTPS / TLS 1.3| Ext_OF
+MS_Auth -->|Validar identidad en el registro| Ad_KYC
+Ad_KYC -->|HTTPS| Ext_KYC
 
-MS_Risk -->|Consultar Datos Públicos y Prediales| Ad_OD
-Ad_OD -->|Consulta Abierta HTTPS| Ext_OD
+MS_Pay -->|Procesar recaudo e indemnizaciones| Ad_Pay
+Ad_Pay -->|HTTPS y webhook firmado| Ext_Pay
 
-MS_Auth -->|Validar Identidad en Onboarding| Ad_KYC
-Ad_KYC -->|Onboarding Síncrono HTTPS| Ext_KYC
+MS_Policy -->|Firmar el contrato| Ad_Sign
+Ad_Sign -->|OTP y huella SHA-256| Ext_Sign
 
-MS_Pay -->|Procesar Recaudo / Indemnizaciones| Ad_Pay
-Ad_Pay -->|Pasarela Segura HTTPS / Estándar PCI-DSS| Ext_Pay
+MS_Notif -->|Enviar notificación push| Ad_Push
+Ad_Push -->|HTTPS API v1| Ext_FCM
 
-MS_Policy -->|Firmar Póliza Emitida| Ad_Sign
-Ad_Sign -->|Firma Digital XML Criptográfica| Ext_Sign
-
-MS_Claims -->|Monitorear Telemetría Satelital / Vuelos| Ad_Tele
-Ad_Tele -->|Conexión Activa de Escucha / Webhook| Ext_Tele
-
-%% Clases de Estilo de Colores Originales
+%% Clases de estilo
 classDef canal fill:#eef2f8,stroke:#5b6b8c,stroke-width:1.5px,color:#233047;
 classDef gateway fill:#eaf1fb,stroke:#3866a3,stroke-width:1.5px,color:#173252;
 classDef core fill:#eefaf1,stroke:#2f8f52,stroke-width:1.5px,color:#144d28;
@@ -114,11 +115,11 @@ classDef adapter fill:#f3eefb,stroke:#7a52b8,stroke-width:1.5px,color:#3b1f66;
 classDef ext fill:#f7f7f8,stroke:#8a8f98,stroke-width:1.5px,color:#3a3d42;
 
 class Web,Movil,Socios canal;
-class ApiGW,BFF_Web,BFF_Movil gateway;
-class MS_Auth,MS_Risk,MS_Rating,MS_Under,MS_Policy,MS_Pay,MS_Claims,MS_Partners core;
-class EventBus msg;
-class Ad_OF,Ad_OD,Ad_KYC,Ad_Pay,Ad_Sign,Ad_Tele adapter;
-class Ext_OF,Ext_OD,Ext_KYC,Ext_Pay,Ext_Sign,Ext_Tele ext;
+class ApiGW gateway;
+class MS_Auth,MS_Risk,MS_Rating,MS_Pay,MS_Policy,MS_Claims,MS_Partners,MS_Notif,MS_Ingesta core;
+class Cola,Worker,Programador,Evolucion msg;
+class Ad_OF,Ad_OD,Ad_KYC,Ad_Pay,Ad_Sign,Ad_Push adapter;
+class Ext_OF,Ext_OD,Ext_KYC,Ext_Pay,Ext_Sign,Ext_Tele,Ext_FCM ext;
 ```
 
 ### [Patrón 1: API Gateway para centralizar el acceso](https://github.com/JuanHerreraP/Proyecto-MISO-Solventa-Grupo-11/wiki/Patrón-1:-API-Gateway-para-centralizar-el-acceso)
