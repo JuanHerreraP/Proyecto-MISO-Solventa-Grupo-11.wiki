@@ -121,53 +121,67 @@ class Ext_OF,Ext_OD,Ext_KYC,Ext_Pay,Ext_Sign,Ext_Tele,Ext_FCM ext;
 
 La vista funcional móvil muestra cómo se organizan los componentes de la aplicación Android y cómo se comunican con los servicios de Solventa.
 
-La aplicación utiliza capacidades locales como cámara, GPS, biometría, notificaciones y almacenamiento offline. Las operaciones en línea ingresan mediante el API Gateway y son atendidas por el BFF Móvil.
+La aplicación utiliza capacidades locales como cámara, GPS, biometría, notificaciones y almacenamiento offline. Las operaciones en línea ingresan mediante el API Gateway y las atiende la API de Solventa. Los BFF son una evolución prevista (ver el Patrón 2).
 
-Cuando no existe conexión, la información se guarda localmente y se sincroniza automáticamente al recuperar el acceso a internet.
+La biometría se valida en el teléfono y desbloquea el refresh token guardado de forma cifrada: Solventa nunca recibe datos biométricos. Los avisos llegan desde Firebase Cloud Messaging, y la aplicación registra en el backend el token del teléfono.
+
+Sin conexión, la aplicación muestra las pólizas, los certificados y el historial guardados en su caché cifrada, y conserva los borradores de los reportes de siniestro. Al recuperar la conexión, vuelve a descargar las pólizas de forma automática. Los borradores los envía el cliente cuando tiene conexión.
 
 ```mermaid
 flowchart TD
 ApiGW["API Gateway"]
-BFF_Movil["BFF Móvil"]
+API["API de Solventa"]
+FCM["Firebase Cloud Messaging"]
 
 subgraph AppMovil["App Móvil Nativa (Android)"]
     UI["Interfaz de Usuario"]
 
     subgraph OnDevice["Capacidades locales (on-device)"]
-        Cam["Cámara"]
+        Cam["Cámara (evidencias y selfie del registro)"]
         GPS["Geolocalización / GPS"]
-        Bio["Biometría (Face ID / Touch ID)"]
+        Bio["Biometría (huella o rostro)"]
         Push["Notificaciones push"]
+        Share["Compartir y abrir documentos (QR y PDF)"]
     end
 
-    DB_Off["Almacenamiento local (modo offline)"]
-    Sync["Sincronizador offline"]
+    Vault["Bóveda de sesión (Android Keystore)"]
+    DB_Off["Almacenamiento local: caché cifrada de pólizas y borradores"]
+    Monitor["Monitor de conexión"]
+    Sync["Sincronizador de pólizas"]
 end
 
 %% Conexiones locales del dispositivo (On-Device)
 UI -->|Llamada nativa de API del sistema operativo| OnDevice
-UI -->|Lectura y escritura de datos locales síncrona| DB_Off
-DB_Off -->|Lectura de transacciones encoladas| Sync
+UI -->|Lectura y escritura de datos locales| DB_Off
+Bio -->|Desbloquea la llave| Vault
+Vault -->|Refresh token descifrado| UI
+Monitor -->|Red disponible| Sync
+Sync -->|Actualiza la caché| DB_Off
 
-%% Flujo de comunicación transaccional y de sincronización hacia el backend
-UI -->|Peticiones transaccionales síncronas HTTPS REST| ApiGW
-Sync -.->|Envío diferido de transacciones por lotes HTTPS| ApiGW
-ApiGW -->|Ruteo y propagación de token de seguridad JWT| BFF_Movil
+%% Comunicación con el backend
+UI -->|Peticiones HTTPS REST con token JWT| ApiGW
+Sync -.->|Descarga de pólizas HTTPS| ApiGW
+ApiGW -->|Reenvía las solicitudes| API
 
-%% Flujos de datos lógicos desde capacidades locales al backend
-Cam -.->|Carga de imágenes multipart/form-data HTTPS| BFF_Movil
-GPS -.->|Envío de coordenadas de ubicación geográfica HTTPS| BFF_Movil
-Bio -.->|Envío de firma criptográfica y token de autenticación HTTPS| BFF_Movil
-Push -.->|Suscripción de token de dispositivo y registro de alertas HTTPS| BFF_Movil
+%% Flujos de datos desde las capacidades locales al backend
+Cam -.->|Evidencias del siniestro y selfie del registro HTTPS| ApiGW
+GPS -.->|Ubicación de las evidencias y de la búsqueda de prestadores HTTPS| ApiGW
+Push -.->|Registro del token del teléfono HTTPS| ApiGW
 
-%% Definición de estilos originales
+%% Notificaciones push
+API -.->|Envía el aviso| FCM
+FCM -.->|Entrega la notificación| Push
+
+%% Definición de estilos
 classDef canal fill:#eef2f8,stroke:#5b6b8c,stroke-width:1.5px,color:#233047;
 classDef ondevice fill:#f4f7fb,stroke:#7c8aa8,stroke-width:1.5px,color:#2d3752;
 classDef gateway fill:#eaf1fb,stroke:#3866a3,stroke-width:1.5px,color:#173252;
+classDef ext fill:#f7f7f8,stroke:#8a8f98,stroke-width:1.5px,color:#3a3d42;
 
-class UI,DB_Off,Sync canal;
-class Cam,GPS,Bio,Push ondevice;
-class ApiGW,BFF_Movil gateway;
+class UI,DB_Off,Sync,Monitor,Vault canal;
+class Cam,GPS,Bio,Push,Share ondevice;
+class ApiGW,API gateway;
+class FCM ext;
 
 ```
 
