@@ -8,7 +8,7 @@ Los tres canales ingresan mediante un API Gateway, que limita el consumo, regist
 
 Los servicios de dominio reúnen las reglas de cotización, perfilamiento y suscripción, pólizas, pagos, siniestros y notificaciones, sin duplicarlas entre canales. El perfilamiento aporta a la cotización el dictamen de suscripción y la extraprima. El cliente cotiza, paga, firma el contrato y la póliza se emite al firmar.
 
-Los proveedores externos están detrás de puertos y adaptadores. En esta versión son simuladores, salvo Firebase Cloud Messaging, que entrega las notificaciones push. Los eventos de telemetría se encolan en Amazon SQS y los procesa un worker.
+Los proveedores externos están detrás de puertos y adaptadores. En esta versión son simuladores, salvo Firebase Cloud Messaging, que entrega las notificaciones push. Siniestros recibe los eventos de telemetría de los proveedores y crea los siniestros paramétricos.
 
 **Diagrama**
 ```mermaid
@@ -32,13 +32,6 @@ subgraph Core["API de Solventa: backend único con servicios de dominio (autenti
     MS_Claims["Siniestros y Asistencia"]
     MS_Partners["Distribución y Socios"]
     MS_Notif["Notificaciones"]
-    MS_Ingesta["Ingesta de telemetría (API Key)"]
-end
-
-subgraph Asincrono["Procesamiento asíncrono y programado"]
-    Cola["Cola SQS de telemetría"]
-    Worker["Worker de telemetría"]
-    Programador["Programador diario (EventBridge)"]
 end
 
 subgraph Adaptadores["Adaptadores (aislamiento de terceros)"]
@@ -81,12 +74,6 @@ MS_Claims -->|Aprobar y desembolsar la indemnización| MS_Pay
 MS_Claims -->|Cambio de estado y pago paramétrico| MS_Notif
 MS_Policy -->|Avisos de vencimiento| MS_Notif
 
-%% Telemetría paramétrica
-MS_Ingesta -.->|Publicar evento| Cola
-Cola -.->|Consumir evento| Worker
-Worker -->|Crear el siniestro paramétrico| MS_Claims
-Programador -.->|Job diario de vencimientos| MS_Notif
-
 %% Conexiones con los adaptadores
 MS_Risk -->|Verificar historial financiero| Ad_OF
 Ad_OF -->|HTTPS| Ext_OF
@@ -116,8 +103,8 @@ classDef ext fill:#f7f7f8,stroke:#8a8f98,stroke-width:1.5px,color:#3a3d42;
 
 class Web,Movil,Socios canal;
 class ApiGW gateway;
-class MS_Auth,MS_Risk,MS_Rating,MS_Pay,MS_Policy,MS_Claims,MS_Partners,MS_Notif,MS_Ingesta core;
-class Cola,Worker,Programador,Evolucion msg;
+class MS_Auth,MS_Risk,MS_Rating,MS_Pay,MS_Policy,MS_Claims,MS_Partners,MS_Notif core;
+class Evolucion msg;
 class Ad_OF,Ad_OD,Ad_KYC,Ad_Pay,Ad_Sign,Ad_Push adapter;
 class Ext_OF,Ext_OD,Ext_KYC,Ext_Pay,Ext_Sign,Ext_Tele,Ext_FCM ext;
 ```
