@@ -8,6 +8,9 @@ Bienvenido a la Wiki del Proyecto Solventa. Este espacio reúne la documentació
 - Harold Virgüez
 - Juan Sebastian Herrera
 - Fernando Parra
+
+## [[Semana 16]]
+
 ## [[Semana 15]]
 Cierre Sprint 3 del Proyecto Final 2: del 16 al 22 de noviembre de 2026. Esta página presenta el cierre del sprint, al domingo 22 de noviembre, y reúne las evidencias de la entrega final.
 
